@@ -1,0 +1,38 @@
+,l1_coef
+PreferedOrderCat_Laptop & Accessory,-0.8690178427745884
+AddressesPerTenureMonth,0.7071567089500796
+Complain,0.5202990611606005
+IsNewCustomer,0.44491737554904626
+CityTier,0.406477293591028
+PreferredLoginDevice_Mobile Phone,-0.30782582762609745
+NumberOfDeviceRegistered,0.26518482131481586
+SatisfactionScore,0.21973616768105608
+OrderCount,0.18896076218343633
+WarehouseToHome,0.16355857107691624
+Tenure,-0.15741719121288533
+PreferredPaymentMode_Credit Card,-0.14671011316898408
+NewAndComplained,0.1413080628248874
+missingindicator_CouponUsed,-0.12185905068083633
+NumberOfAddress,0.09566011278085515
+missingindicator_WarehouseToHome,0.09428192533458817
+DaySinceLastOrder,-0.09315202264286787
+missingindicator_OrderCount,-0.04806715689755446
+OrderAmountHikeFromlastYear,-0.04707791000269968
+CouponsPerOrder,-0.02888552041869062
+HourSpendOnApp,0.0
+CashbackPerOrder,0.0
+missingindicator_DaySinceLastOrder,0.0
+missingindicator_HourSpendOnApp,0.0
+missingindicator_OrderAmountHikeFromlastYear,0.0
+missingindicator_Tenure,0.0
+CashbackAmount,0.0
+CouponUsed,0.0
+TenureStage,0.0
+PreferredPaymentMode_Cash on Delivery,0.0
+PreferredPaymentMode_Debit Card,0.0
+PreferredPaymentMode_UPI,0.0
+PreferredPaymentMode_E wallet,0.0
+PreferedOrderCat_Fashion,0.0
+PreferedOrderCat_Grocery,0.0
+PreferedOrderCat_Mobile Phone,0.0
+PreferedOrderCat_Others,0.0

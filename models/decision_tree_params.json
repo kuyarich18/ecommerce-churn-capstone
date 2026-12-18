@@ -1,0 +1,5 @@
+{
+  "m__criterion": "entropy",
+  "m__max_depth": 6,
+  "m__min_samples_leaf": 22
+}

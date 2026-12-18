@@ -1,0 +1,38 @@
+,mean_abs_shap
+AddressesPerTenureMonth,1.925577433148598
+Tenure,1.4259152164352054
+Complain,1.1234031780774785
+WarehouseToHome,0.7004359561128076
+CityTier,0.6653089027890413
+SatisfactionScore,0.6164803081555853
+PreferedOrderCat_Laptop & Accessory,0.5713371486415514
+CashbackPerOrder,0.4596444346184074
+NumberOfDeviceRegistered,0.45631083850328286
+CashbackAmount,0.4548675821395552
+DaySinceLastOrder,0.42523721758742133
+NewAndComplained,0.38238650058451423
+OrderAmountHikeFromlastYear,0.3806020432334801
+NumberOfAddress,0.3076194921571591
+PreferredLoginDevice_Mobile Phone,0.25009689961499776
+PreferredPaymentMode_UPI,0.2025326476987406
+PreferedOrderCat_Mobile Phone,0.19582171542920207
+PreferredPaymentMode_E wallet,0.17968146151689957
+PreferredPaymentMode_Credit Card,0.17750864884780215
+PreferredPaymentMode_Cash on Delivery,0.12965555586556138
+IsNewCustomer,0.1265189062558504
+CouponsPerOrder,0.12524160780861363
+PreferredPaymentMode_Debit Card,0.11288834201552717
+CouponUsed,0.10984422999758292
+OrderCount,0.10189082500486815
+HourSpendOnApp,0.0807014679399389
+PreferedOrderCat_Fashion,0.06942659907402562
+missingindicator_CouponUsed,0.061503923093394114
+PreferedOrderCat_Others,0.06056713003387563
+missingindicator_OrderCount,0.041775361687556266
+missingindicator_DaySinceLastOrder,0.03240889305774601
+TenureStage,0.024549456390836073
+PreferedOrderCat_Grocery,0.021197465894559668
+missingindicator_HourSpendOnApp,0.011659940057715396
+missingindicator_WarehouseToHome,0.0071959347616173935
+missingindicator_OrderAmountHikeFromlastYear,0.005456935543079269
+missingindicator_Tenure,0.00432773764158177

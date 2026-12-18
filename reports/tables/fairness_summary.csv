@@ -1,0 +1,4 @@
+attribute,demographic_parity_diff,disparate_impact_ratio,DI 95% CI,equalized_odds_diff,EO 95% CI,smallest_group_n,passes_4/5_rule,eod_below_0.1
+Gender,0.02260315533980581,0.8941510774331045,0.70-0.99,0.13203463203463206,0.03-0.24,384,True,False
+MaritalStatus,0.1291281871110219,0.5386029411764706,0.41-0.69,0.1348973607038123,0.05-0.29,165,False,False
+CityTier,0.12204416650381081,0.5464778503994191,0.13-0.73,0.25,0.18-0.34,34,False,False
