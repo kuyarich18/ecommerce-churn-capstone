@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# Raw data is downloaded from Kaggle (see data/README.md), not committed
+data/raw/*
+!data/raw/.gitkeep
+presentations/src/node_modules/
+*.egg-info

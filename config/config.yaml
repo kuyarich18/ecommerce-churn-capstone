@@ -1,0 +1,40 @@
+# Central configuration for the e-commerce churn capstone.
+# Every script in src/churn reads this file, so a run is fully described by it.
+
+seed: 42
+
+data:
+  raw_path: data/raw/E Commerce Dataset.xlsx   # Kaggle file (sheet "E Comm")
+  sheet_name: E Comm
+  processed_path: data/processed/churn_clean.csv
+  target: Churn
+  id_col: CustomerID
+  test_size: 0.20
+  near_dup_max_diff: 2      # rows differing in <= 2 fields are treated as the same customer
+
+# Sensitive attributes used ONLY for the fairness audit (Step 5).
+# They are excluded from the model's features by default ("fairness through unawareness").
+fairness:
+  sensitive_features: [Gender, MaritalStatus, CityTier]
+  exclude_from_model: [Gender, MaritalStatus]
+  # Four-fifths rule threshold for disparate impact
+  disparate_impact_min: 0.80
+
+model_selection:
+  cv_folds: 5
+  n_iter: 25                  # RandomizedSearchCV iterations per model
+  scoring: average_precision  # PR-AUC: robust to the ~17% churn imbalance
+  primary_metric: roc_auc
+
+# Business assumptions for the retention-campaign ROI (Step 1 KPIs).
+# Placeholder values: replace with real company figures if available.
+business:
+  customer_annual_value: 250.0     # revenue kept when a churner is retained (currency units)
+  offer_cost: 20.0                 # cost of one retention offer (voucher/cashback)
+  offer_success_rate: 0.30         # share of contacted true churners who stay
+  customers_per_year: 100000       # customer base used to scale the ROI estimate
+
+paths:
+  models_dir: models
+  figures_dir: reports/figures
+  reports_dir: reports
