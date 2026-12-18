@@ -10,7 +10,7 @@ leave, explain why, check the model for bias, and turn the scores into a profita
 | **Final model** | LightGBM in a leak-free scikit-learn pipeline |
 | **Test results** | ROC-AUC **0.956** · PR-AUC **0.802** · recall **0.81** at precision **0.70** |
 | **Business value** | about **+6,400 per 1,000 customers** vs -7,200 for "offer to everyone" (stated assumptions) |
-| **Report** | [`reports/final_report.md`](reports/final_report.md) |
+| **Report** | [`reports/final_report.md`](reports/final_report.md) (also [PDF](reports/final_report.pdf)) |
 | **Decks** | Technical: [`presentations/technical_deck.slides.html`](presentations/technical_deck.slides.html) (also [PDF](presentations/technical_deck.pdf)) · Business: [`presentations/business_deck.pptx`](presentations/business_deck.pptx) |
 
 ## Highlights
