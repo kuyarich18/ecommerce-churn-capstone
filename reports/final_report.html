@@ -8,6 +8,87 @@ h2,h3{page-break-after:avoid} img,table{page-break-inside:avoid}</style></head><
 <p>Every number in this report comes from running <code>python -m churn.run_pipeline</code> (seed 42). The outputs are saved in
 <code>reports/results.json</code>, <code>reports/tables/</code> and <code>reports/figures/</code>, so anyone can re-run the code and get the same results.</p>
 <hr />
+<h2 id="where-im-coming-from">Where I'm coming from</h2>
+<p>I've spent more than ten years in BPO operations and five in US healthcare, mostly in learning and development (L&amp;D)
+and process excellence. So when I look at a machine learning model, I don't start with the algorithm. I start with
+the three questions I ask about every change I've helped roll out:</p>
+<ul>
+<li><strong>Does it move the numbers we already track?</strong> For a marketplace that means churn rate, repeat orders, voucher
+  spend and the cost to keep one customer. A model that scores well but doesn't change those is just a nice chart.</li>
+<li><strong>Will people actually use it, and use it well?</strong> The CRM or voucher team needs a short list of who to contact and
+  <em>why</em>, not a black-box score. If they don't trust it, it's just another screen on their desktop.</li>
+<li><strong>What happens to the customer if it gets something wrong?</strong> A missed churner is a lost customer. A false alarm is a
+  wasted ₱50 voucher. And if the model keeps missing one group of people, that's a fairness problem, not just an error.</li>
+</ul>
+<p>These questions matter a lot in Southeast Asia. Shopee, Lazada and TikTok Shop together hold 98.8% of platform
+e-commerce in the region (Momentum Works, 2026), and they all sell almost the same products. A shopper who leaves
+doesn't stop shopping online. They just open a different app. So the real question isn't "can I predict churn?"
+but "can I put the right voucher in front of the right person, before they switch, without wasting money?"
+That's the thread running through this report.</p>
+<h3 id="key-terms-used-in-this-report">Key terms used in this report</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Churn</td>
+<td>A customer who stopped buying. Here, one who left during the period the data covers</td>
+</tr>
+<tr>
+<td>GMV (gross merchandise value)</td>
+<td>The total peso value of everything sold on the platform</td>
+</tr>
+<tr>
+<td>Take rate</td>
+<td>The share of GMV the platform keeps as commission and fees (about 11.4% for Shopee)</td>
+</tr>
+<tr>
+<td>AOV (average order value)</td>
+<td>The average peso amount of one order</td>
+</tr>
+<tr>
+<td>Classification model</td>
+<td>A model that sorts each customer into "likely to leave" or "likely to stay"</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>The risk score cut-off. Above it, the customer gets a voucher</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>Out of all customers who really left, how many the model caught</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Out of all customers the model flagged, how many really were leaving</td>
+</tr>
+<tr>
+<td>ROC-AUC / PR-AUC</td>
+<td>Scores from 0 to 1 for how well the model ranks leavers above stayers. PR-AUC focuses on the leavers</td>
+</tr>
+<tr>
+<td>Data leakage</td>
+<td>When the model gets to "see the answers" during training, so test scores look better than real life</td>
+</tr>
+<tr>
+<td>SHAP</td>
+<td>A method that shows which factors pushed one customer's risk score up or down</td>
+</tr>
+<tr>
+<td>Disparate impact (DI)</td>
+<td>Compares how often different groups get flagged. Below 0.8 is a warning sign</td>
+</tr>
+<tr>
+<td>Equalised odds (EO)</td>
+<td>Compares how often the model is <em>wrong</em> for different groups. Above 0.1 is a warning sign</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="executive-summary">Executive summary</h2>
 <ul>
 <li><strong>The problem.</strong> In the Philippines and the rest of Southeast Asia, online shopping is dominated by a few big
@@ -47,7 +128,7 @@ I picked this because these platforms are what people around me actually use, an
   roughly <strong>11.4% of every peso</strong> that goes through it (Sea Ltd FY2025 results).</li>
 </ul>
 <p>Since all three apps sell almost the same products, it is very easy for a shopper to leave. When a customer stops
-buying on one platform, most of the time they did not stop shopping online. They just moved to the other app. That is
+buying on one platform, most of the time they didn't stop shopping online. They just moved to the other app. That is
 why retention matters so much in this market.</p>
 <p>The retention team has a lot of tools to win customers back: <strong>discount and free-shipping vouchers, Shopee Coins or
 LazCoins cashback, and the big campaign days (9.9, 10.10, 11.11, 12.12 and payday sales)</strong>. But vouchers cost
@@ -64,7 +145,7 @@ question I am answering is: <strong>which customers should get a retention vouch
 <tbody>
 <tr>
 <td><strong>Task type</strong></td>
-<td>Supervised <strong>binary classification</strong> (<code>Churn</code> = 1 or 0). I need a risk score for each customer and then a yes or no decision on whether to send a voucher, which is exactly what a classifier that outputs probabilities gives. Regression does not fit because there is no continuous target, and clustering would ignore the churn labels that I already have.</td>
+<td>Supervised <strong>binary classification</strong> (<code>Churn</code> = 1 or 0). I need a risk score for each customer and then a yes or no decision on whether to send a voucher, which is exactly what a classifier that outputs probabilities gives. Regression doesn't fit because there is no continuous target, and clustering would ignore the churn labels that I already have.</td>
 </tr>
 <tr>
 <td><strong>What I predict for</strong></td>
@@ -98,7 +179,7 @@ question I am answering is: <strong>which customers should get a retention vouch
 <tr>
 <td>Technical</td>
 <td>ROC-AUC</td>
-<td>Overall ranking quality, does not depend on a threshold</td>
+<td>Overall ranking quality, doesn't depend on a threshold</td>
 <td>&gt; 0.90</td>
 <td><strong>0.956</strong></td>
 </tr>
@@ -188,7 +269,7 @@ question I am answering is: <strong>which customers should get a retention vouch
 </tbody>
 </table>
 <p>Net value = (churners reached × 30% × ₱396) − (customers contacted × ₱50).</p>
-<p>So reaching one real churner is worth ₱118.80 on average, while a voucher costs ₱50. That is why it makes sense to
+<p>So reaching one real churner is worth ₱118.80 on average, while a voucher costs ₱50. That's why it makes sense to
 send vouchers fairly widely, but not to everyone.</p>
 <hr />
 <h2 id="2-data-collection-and-understanding">2. Data collection and understanding</h2>
@@ -196,7 +277,7 @@ send vouchers fairly widely, but not to everyone.</p>
 <a href="https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction">https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction</a>.
 It is one Excel file with a <code>Data Dict</code> sheet and an <code>E Comm</code> data sheet: <strong>5,630 customers × 20 columns</strong>.</p>
 <p><strong>About using this data for an APAC marketplace.</strong> I searched for a public customer-level churn dataset from Shopee,
-Lazada or any Southeast Asian platform, but I could not find one. These companies do not publish customer data. The
+Lazada or any Southeast Asian platform, but I couldn't find one. These companies don't publish customer data. The
 Kaggle data comes from an anonymous online retailer. Some features (UPI payments, city tiers) suggest it is from India,
 which is also an Asian mobile-first market with cash on delivery, e-wallets and big sale events. So I use it as a
 <strong>proxy</strong>. The features are things any Shopee or Lazada data team would also have, and I map each one to the Philippine
@@ -430,17 +511,17 @@ context below. Before using this model for real, it should be retrained on the p
 <tr>
 <td>Missing numeric values</td>
 <td>Median imputation <strong>plus a missing-value flag</strong>, fitted on the training fold only</td>
-<td>The median is not affected by skew, and the flag lets the model learn if "missing" means something</td>
+<td>The median isn't affected by skew, and the flag lets the model learn if "missing" means something</td>
 </tr>
 <tr>
 <td>Outliers</td>
 <td><strong>Capped (winsorised)</strong> at the training-set IQR fences with my own <code>Winsorizer</code>. Binary flags are left alone</td>
-<td>I keep every customer, but a value like 127 km cannot dominate the linear models and SVM</td>
+<td>I keep every customer, but a value like 127 km can't dominate the linear models and SVM</td>
 </tr>
 <tr>
 <td>Scaling and encoding</td>
 <td><code>StandardScaler</code> for numbers, one-hot encoding for categories</td>
-<td>Needed for logistic regression, SVM and PCA. Trees do not mind</td>
+<td>Needed for logistic regression, SVM and PCA. Trees don't mind</td>
 </tr>
 </tbody>
 </table>
@@ -495,7 +576,7 @@ this dataset report 97% to 99% accuracy.</p>
 * <strong>Single customers churn at 27% vs 11% for married ones</strong> (chi-square 172). This comes back in the fairness audit.
 * <strong>Tier-3 cities</strong> churn more (22%) than tier-1 (14%). In the Philippines this is like provincial buyers who wait longer and pay more for shipping.
 * <strong>Something odd:</strong> satisfaction score 5 has the <em>highest</em> churn (23%). Maybe the score is collected right after a support
-  ticket, or maybe it is not reliable. I kept it but I flag it as a data-quality question.
+  ticket, or maybe it isn't reliable. I kept it but I flag it as a data-quality question.
 * <strong>Correlations</strong> (Spearman, <code>06_correlation_heatmap.png</code>): <code>CouponUsed</code> and <code>OrderCount</code> move together (0.72), and
   <code>CashbackAmount</code> goes up with tenure (0.45). No pair is so correlated that I had to drop a feature.
 * <strong>Clustering tendency:</strong> the Hopkins statistic is 0.83 (0.5 would be random) and the t-SNE map shows tight little
@@ -589,7 +670,7 @@ I compared three selection methods using the <em>same</em> logistic regression a
 <li>The <strong>mutual-information filter</strong> looks at each feature on its own, so it misses features that only matter together
   (like payment mode combined with tenure). It did the worst. The <strong>RFECV wrapper</strong> dropped 7 features with no loss.</li>
 <li>For the final tree models I kept all 37 inputs. Gradient boosting already picks useful features when it splits, and
-  in tuning, pre-selecting features did not help.</li>
+  in tuning, pre-selecting features didn't help.</li>
 </ul>
 <h3 id="36-dimensionality-reduction">3.6 Dimensionality reduction</h3>
 <p><img alt="pca" src="figures/10_pca.png" />
@@ -606,7 +687,7 @@ The t-SNE map (<code>11_tsne.png</code>) shows churners in several small pockets
 <li><strong>Split:</strong> 80/20 stratified <strong>group</strong> split (4,071 train and 1,002 test customers; 16.5% and 17.1% churn).</li>
 <li><strong>Tuning:</strong> <code>RandomizedSearchCV</code> with 25 candidates per model, 5-fold <code>StratifiedGroupKFold</code>, scored on PR-AUC.</li>
 <li><strong>Imbalance:</strong> class weights (<code>class_weight="balanced"</code>, and <code>scale_pos_weight</code> = 5.1 for XGBoost) instead of SMOTE.
-  I did not want to create fake customers, especially since the data already has copies.</li>
+  I didn't want to create fake customers, especially since the data already has copies.</li>
 <li><strong>Reproducibility:</strong> one config file (<code>config/config.yaml</code>), a fixed seed, every tuned pipeline saved in
   <code>models/&lt;name&gt;.joblib</code> with its best settings in <code>models/&lt;name&gt;_params.json</code>, and a <code>models/model_card.json</code>
   (threshold, metrics, features, library versions).</li>
@@ -696,14 +777,14 @@ The t-SNE map (<code>11_tsne.png</code>) shows churners in several small pockets
 <p>I chose <strong>LightGBM</strong> because it has the <strong>highest cross-validated PR-AUC</strong>. I decided before looking at the test set
 that this would be the selection metric, and it is computed on the training folds only. LightGBM also had the best
 test ROC-AUC and PR-AUC. XGBoost is basically tied on CV (a 0.004 difference, inside one standard deviation), so it is my backup model.
-I did not use F1 at 0.5 to choose, because 0.5 is not the threshold I actually use (Section 4.4).
+I didn't use F1 at 0.5 to choose, because 0.5 isn't the threshold I actually use (Section 4.4).
 The boosting models beat the linear ones by about 0.06 PR-AUC. I think this is because churn depends on combinations
 (like "new <em>and</em> complained") and cut-offs (tenure &lt;= 1) that trees pick up easily.
 The tuned LightGBM has 366 trees, 32 leaves, learning rate 0.10 and row/column subsampling of 0.98/0.93 (<code>models/lightgbm_params.json</code>).</p>
 <h3 id="44-choosing-the-threshold-based-on-money">4.4 Choosing the threshold based on money</h3>
 <p>A threshold of 0.5 is just a default, not a business decision. I used <strong>out-of-fold predictions on the training set</strong>
 (so the test set stays untouched) and picked the threshold that gives the highest net campaign value. That threshold is <strong>0.13</strong>.
-It is low because a wasted ₱50 voucher costs less than the ₱118.80 I expect to save by reaching a real churner
+It's low because a wasted ₱50 voucher costs less than the ₱118.80 I expect to save by reaching a real churner
 (30% × ₱396), and because class weighting makes LightGBM's scores a bit conservative.</p>
 <table>
 <thead>
@@ -741,7 +822,7 @@ It is low because a wasted ₱50 voucher costs less than the ₱118.80 I expect 
 </table>
 <p><img alt="confusion" src="figures/21_confusion_matrix.png" /> <img alt="value" src="figures/22_value_curve.png" /></p>
 <p>The value curve stays between about ₱5,700 and ₱6,700 per 1,000 customers for any threshold from 0.05 to 0.75, so the
-result does not depend much on the exact threshold or on small errors in my cost assumptions.</p>
+result doesn't depend much on the exact threshold or on small errors in my cost assumptions.</p>
 <h3 id="45-how-a-shopee-or-lazada-team-could-use-this">4.5 How a Shopee or Lazada team could use this</h3>
 <p>The model only says <em>who</em> to target. How and when to reach them matters just as much in this market:
 * <strong>Time it with the campaigns.</strong> Send the voucher a few days before 9.9, 10.10, 11.11, 12.12 or a payday sale (15th and 30th),
@@ -891,12 +972,12 @@ because it carries real delivery and logistics information, but I still audited 
   test</strong> here than demographic parity.
 * <strong>City tier:</strong> tier-3 customers get more false positives (12% vs 6% in tier 1), so they get more vouchers they did not
   strictly need. Tier 2 has only 5 churners in the test set, and its confidence interval is very wide (DI 0.13 to 0.74),
-  so I cannot say much about that group.
+  so I can't say much about that group.
 * <strong>Data warning:</strong> marital status is different between near-copies of the same customer in 657 pairs, so part of this
   column looks synthetic. The marital-status results should be checked again on real data.
 * <strong>What if I add the sensitive columns?</strong> Retraining <em>with</em> Gender and MaritalStatus as inputs makes the gender gap
   smaller (EO 0.15 -&gt; 0.04) but makes marital status much worse (EO 0.135 -&gt; 0.224, DI 0.55 -&gt; 0.42), with no accuracy
-  gain. So adding protected attributes is not the fix. Keeping them out and fixing the gap on purpose is safer.</p>
+  gain. So adding protected attributes isn't the fix. Keeping them out and fixing the gap on purpose is safer.</p>
 <h3 id="54-mitigation-experiments">5.4 Mitigation experiments</h3>
 <p>I fitted each mitigation on out-of-fold <strong>training</strong> predictions (or the training data) and tested it on the untouched test set.</p>
 <table>
@@ -1016,18 +1097,28 @@ because it carries real delivery and logistics information, but I still audited 
 </tbody>
 </table>
 <p>Look at the marital-status table: forcing demographic parity makes the <em>selection</em> rates equal, but makes the error rates
-<em>less</em> equal (EO 0.155). When the real churn rates are different between groups, you cannot satisfy both criteria at the same time.</p>
+<em>less</em> equal (EO 0.155). When the real churn rates are different between groups, you can't satisfy both criteria at the same time.</p>
 <p><strong>My recommendations</strong>
 1. <strong>Gender: retrain with reweighing.</strong> It brings the equalised-odds gap under 0.1 and DI up to 0.91 while keeping
    precision. Gender is only used as a training weight, never when deciding who gets a voucher.
 2. <strong>Marital status: equalised-odds post-processing works</strong> (gap 0.135 -&gt; 0.025) and catches more churners, but costs
    11 points of precision, meaning more vouchers go to people who would have stayed. Since a ₱50 voucher is cheap, this is
    affordable. But it uses marital status at decision time, so it needs a legal and ethics review first (for example
-   under the Philippine Data Privacy Act). I would not force demographic parity.
+   under the Philippine Data Privacy Act). I wouldn't force demographic parity.
 3. <strong>City tier: find the cause first.</strong> Tier-3 customers live further from warehouses, and delivery distance is a real
    problem the platform can fix. Faster provincial delivery or free-shipping vouchers might reduce churn on their own.
 4. <strong>Check every month:</strong> recompute these tables on new data and raise an alert if DI &lt; 0.8 or EO &gt; 0.1 and the
-   confidence interval does not include the threshold.</p>
+   confidence interval doesn't include the threshold.</p>
+<hr />
+<h3 id="55-back-to-my-three-questions">5.5 Back to my three questions</h3>
+<ul>
+<li><strong>Does it move the numbers?</strong> Yes, on paper: about ₱6,400 more per 1,000 customers than doing nothing, and it avoids
+  the ₱3.0M loss of blasting vouchers to everyone. The pilot with a control group (business deck) is how I'd prove it for real.</li>
+<li><strong>Will people use it?</strong> Every flagged customer comes with their top reasons, so the team knows whether to send a
+  free-shipping voucher, bonus Coins or fix a complaint first. That's the part I'd train the team on.</li>
+<li><strong>What if it's wrong?</strong> I picked the threshold based on what a mistake costs in pesos, I checked who the model
+  misses most, and I showed how to close those gaps. I'd keep checking every month, especially after big sale days.</li>
+</ul>
 <hr />
 <h2 id="6-presentations">6. Presentations</h2>
 <ul>
@@ -1038,7 +1129,7 @@ because it carries real delivery and logistics information, but I still audited 
 <p>Repository: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a>. See <code>README.md</code> for set-up.
 One command (<code>make run</code> or <code>python -m churn.run_pipeline</code>) rebuilds every figure, table, model and number in this report
 in about 6 minutes on a 4-core laptop. The unit tests (<code>pytest</code>) use synthetic data with the same columns, so the GitHub
-Actions CI does not need the Kaggle file.</p>
+Actions CI doesn't need the Kaggle file.</p>
 <h2 id="8-optional-deployment-and-mlops">8. Optional: deployment and MLOps</h2>
 <ul>
 <li><strong>Local API:</strong> a FastAPI app (<code>app/main.py</code>) with <code>/health</code> and <code>/predict</code>. It returns the churn probability, the
@@ -1054,7 +1145,8 @@ Actions CI does not need the Kaggle file.</p>
 </ul>
 <h2 id="9-use-of-generative-ai">9. Use of generative AI</h2>
 <p>I used an AI assistant (Claude) as a pair programmer. It helped me set up the repository structure, draft code and
-documentation, look up Southeast Asian market figures, and review my analysis. Every number in this report comes from
+documentation, look up Southeast Asian market figures, review my analysis, and edit the write-up to match my own
+writing style. Every number in this report comes from
 code that runs in the repository, and every market figure has a source listed below. The near-duplicate leakage finding
 came from an explicit check of train/test overlap. I reviewed all the results and conclusions myself.</p>
 <h2 id="references">References</h2>

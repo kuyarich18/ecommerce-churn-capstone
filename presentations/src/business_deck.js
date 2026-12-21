@@ -91,6 +91,24 @@ async function icon(Comp, color, size = 256) {
   s.addText("A churn-risk model that tells a Shopee- or Lazada-style marketplace who should get a retention voucher each month\nAIM Capstone · Business deck · John Richell Rodriguez", { placeholder: "body" });
   s.addNotes("Purpose: approve a 3-month pilot of model-targeted retention vouchers, timed with the 11.11 / 12.12 / payday campaigns. Context: in SEA, Shopee, Lazada and TikTok Shop hold about 99% of platform GMV (Momentum Works 2026), so a shopper who leaves usually just moves to another app.");
 
+  // ---------- 1b · where I'm coming from ----------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Opening" });
+  s.addText("Three questions I ask about any change", { placeholder: "title" });
+  txt(s, "10+ years in BPO operations and 5 in US healthcare L&D and process excellence taught me to judge a tool by these, not by the algorithm.", { x: 0.5, y: 1.1, w: 9, h: 0.5, fontSize: 14, italic: true, color: C.accent5, objectName: "background line" });
+  const qs = [
+    [I.chart, "Does it move the numbers we track?", "Churn, repeat orders, voucher spend, cost to keep one shopper."],
+    [I.users, "Will people actually use it, and use it well?", "The CRM team gets a short list with the reason for each shopper."],
+    [I.shield, "What happens if it gets it wrong?", "A missed leaver is a lost shopper; a false alarm is a wasted ₱50 voucher."],
+  ];
+  qs.forEach(([ic, head, body], i) => {
+    const x = 0.5 + i * 3.05;
+    card(s, `question card ${i + 1}`, x, 1.8, 2.85, 2.9);
+    circleIcon(s, ic, x + 0.25, 2.0, 0.7, C.background1, `question ${i + 1}`);
+    txt(s, head, { x: x + 0.25, y: 2.85, w: 2.4, h: 0.85, fontSize: 16, bold: true, color: C.text2, valign: "top", objectName: `question title ${i + 1}` });
+    txt(s, body, { x: x + 0.25, y: 3.7, w: 2.4, h: 0.9, fontSize: 13, color: C.text1, valign: "top", objectName: `question text ${i + 1}` });
+  });
+  s.addNotes("That's the thread running through this deck: can we put the right voucher in front of the right shopper before they switch apps, without wasting money?");
+
   // ---------- 2 · executive summary ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Opening" });
   s.addText("Vouchers for the right 20% pay for themselves", { placeholder: "title" });

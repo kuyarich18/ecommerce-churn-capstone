@@ -7,6 +7,11 @@ for bias, and turn the scores into a retention voucher campaign that makes money
 Southeast Asian marketplace like Shopee or Lazada, where the top three platforms hold almost 99% of the market and
 shoppers can switch apps in seconds.
 
+**Where I'm coming from.** I've spent 10+ years in BPO operations and 5 in US healthcare L&D and process excellence,
+so I judged this model with the same three questions I ask about any change: **Does it move the numbers we already
+track?** (churn, voucher spend, cost to keep a customer) **Will people actually use it?** (every flag comes with
+its reasons) **What happens if it gets it wrong?** (threshold set on peso costs, plus a fairness audit).
+
 | | |
 |---|---|
 | **Task** | Binary classification (churn yes/no), 16.6% churners |
@@ -114,7 +119,7 @@ Monitoring, versioning and rollback plan: see Section 8 of the [report](reports/
 ## Use of generative AI (optional Step 9)
 
 I used an AI assistant (Claude) as a pair programmer to set up the repository, draft code, notebooks and
-documentation, look up Southeast Asian market figures, and review my analysis. All numbers come from code in this
+documentation, look up Southeast Asian market figures, review my analysis, and edit the write-up to match my own style. All numbers come from code in this
 repository, and I reviewed the results and conclusions myself. Details are in Section 9 of the report.
 
 ## Licence
