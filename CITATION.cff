@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Predicting Customer Churn on a Southeast Asian E-commerce Marketplace"
+abstract: "End-to-end churn prediction for a Shopee/Lazada-style marketplace: leak-aware LightGBM, money-based threshold, SHAP/LIME explanations, a fairness audit with mitigation, a FastAPI service and a GenAI retention note."
+authors:
+  - family-names: "Rodriguez"
+    given-names: "John Richell"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/kuyarich18/ecommerce-churn-capstone"
+keywords: [churn, e-commerce, Southeast Asia, LightGBM, SHAP, fairness, MLOps]
+references:
+  - type: data
+    title: "E-commerce Customer Churn Analysis and Prediction"
+    authors:
+      - name: "Ankit Verma"
+    url: "https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction"
+    license: CC-BY-NC-SA-4.0

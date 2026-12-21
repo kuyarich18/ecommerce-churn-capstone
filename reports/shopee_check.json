@@ -1,0 +1,112 @@
+{
+  "source": "https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data",
+  "rows": 73539,
+  "markets": 7,
+  "train_rows": 56351,
+  "test_rows": 17188,
+  "test_from": "2019-08-23",
+  "date_min": "2019-07-16",
+  "date_max": "2019-09-02",
+  "base_open_rate": 0.1557812861202899,
+  "test_open_rate": 0.14614847568070746,
+  "open_rate_by_recency": [
+    {
+      "days_band": "0-7 days",
+      "since_last_open_emails": 22359,
+      "since_last_open_open_rate": 0.3482,
+      "since_last_checkout_emails": 14910,
+      "since_last_checkout_open_rate": 0.1679
+    },
+    {
+      "days_band": "8-30 days",
+      "since_last_open_emails": 24282,
+      "since_last_open_open_rate": 0.0999,
+      "since_last_checkout_emails": 17670,
+      "since_last_checkout_open_rate": 0.1621
+    },
+    {
+      "days_band": "31-90 days",
+      "since_last_open_emails": 14533,
+      "since_last_open_open_rate": 0.0393,
+      "since_last_checkout_emails": 11525,
+      "since_last_checkout_open_rate": 0.158
+    },
+    {
+      "days_band": "90+ days",
+      "since_last_open_emails": 4847,
+      "since_last_open_open_rate": 0.0435,
+      "since_last_checkout_emails": 12529,
+      "since_last_checkout_open_rate": 0.1542
+    },
+    {
+      "days_band": "none on record",
+      "since_last_open_emails": 7518,
+      "since_last_open_open_rate": 0.0616,
+      "since_last_checkout_emails": 16905,
+      "since_last_checkout_open_rate": 0.1381
+    }
+  ],
+  "feature_sets": [
+    {
+      "feature_set": "Context only (country, age, subject line)",
+      "n_features": 7,
+      "test_roc_auc": 0.6602,
+      "test_pr_auc": 0.244
+    },
+    {
+      "feature_set": "Shopping behaviour (checkout + login recency and frequency)",
+      "n_features": 8,
+      "test_roc_auc": 0.5361,
+      "test_pr_auc": 0.1603
+    },
+    {
+      "feature_set": "Behaviour + context",
+      "n_features": 15,
+      "test_roc_auc": 0.6691,
+      "test_pr_auc": 0.2552
+    },
+    {
+      "feature_set": "All, incl. past email opens",
+      "n_features": 19,
+      "test_roc_auc": 0.8838,
+      "test_pr_auc": 0.6474
+    }
+  ],
+  "open_rate_by_frequency": {
+    "Q1 (fewest)": 0.0434,
+    "Q2": 0.0494,
+    "Q3": 0.1028,
+    "Q4 (most)": 0.4276
+  },
+  "open_rate_by_country": {
+    "1": 0.0811,
+    "2": 0.1911,
+    "3": 0.1314,
+    "4": 0.3494,
+    "5": 0.2153,
+    "6": 0.222,
+    "7": 0.2442
+  },
+  "behaviour_gain_share": 0.4528,
+  "top_features": {
+    "country_code": 0.2695,
+    "subject_line_length": 0.1738,
+    "last_checkout_day": 0.0987,
+    "last_login_day": 0.0835,
+    "login_count_last_60_days": 0.0755
+  },
+  "proxy_vs_shopee": [
+    {
+      "shopee_field": "last_checkout_day",
+      "proxy_field": "DaySinceLastOrder",
+      "shopee_median": 22.0,
+      "proxy_median": 3.0
+    },
+    {
+      "shopee_field": "checkout_count_last_30_days",
+      "proxy_field": "OrderCount",
+      "shopee_median": 0.0,
+      "proxy_median": 2.0
+    }
+  ]
+}

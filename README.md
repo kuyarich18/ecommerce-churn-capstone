@@ -1,5 +1,12 @@
 # E-commerce Customer Churn Prediction for a Southeast Asian Marketplace
 
+[![CI](https://github.com/kuyarich18/ecommerce-churn-capstone/actions/workflows/ci.yml/badge.svg)](https://github.com/kuyarich18/ecommerce-churn-capstone/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kuyarich18/ecommerce-churn-capstone)](https://github.com/kuyarich18/ecommerce-churn-capstone/releases)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+[![Code licence: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+[![Data licence: CC BY-NC-SA 4.0](https://img.shields.io/badge/data-CC%20BY--NC--SA%204.0-lightgrey)](data/raw/LICENSE.md)
+![Test ROC-AUC](https://img.shields.io/badge/test%20ROC--AUC-0.956-0E7C86)
+
 By **John Richell Rodriguez** · AIM Capstone, Pillar 5
 
 In this project I predict which customers of an online marketplace are about to leave, explain why, check the model
@@ -30,7 +37,7 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 | Rubric step | Where to look |
 |---|---|
 | 1. Problem understanding and framing | Report §1 · [`notebooks/01_problem_framing_and_data.ipynb`](notebooks/01_problem_framing_and_data.ipynb) |
-| 2. Data collection and understanding | Report §2 · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
+| 2. Data collection and understanding | Report §2 (incl. Shopee/Lazada field mapping, datasheet, data-quality scorecard, check on real Shopee users) · [`notebooks/06_external_shopee_check.ipynb`](notebooks/06_external_shopee_check.ipynb) · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
 | 3. Preprocessing, EDA, feature engineering | Report §3 EDA + Feature Engineering Report · [`notebooks/02_eda_feature_engineering.ipynb`](notebooks/02_eda_feature_engineering.ipynb) · [`src/churn/features.py`](src/churn/features.py) · [`src/churn/selection.py`](src/churn/selection.py) |
 | 4. Model implementation and comparison | Report §4 · [`notebooks/03_modelling_and_evaluation.ipynb`](notebooks/03_modelling_and_evaluation.ipynb) · [`src/churn/train.py`](src/churn/train.py) · [`models/`](models/) · [significance test](reports/tables/model_significance.csv) |
 | 5. Critical thinking, ethical AI, bias audit | Report §5.3 Bias & Fairness Analysis · [`notebooks/04_explainability_and_fairness.ipynb`](notebooks/04_explainability_and_fairness.ipynb) · [`src/churn/explain.py`](src/churn/explain.py) · [`src/churn/fairness.py`](src/churn/fairness.py) |
@@ -63,6 +70,8 @@ Full rebuild (downloads the Kaggle data, ~6 min): `make data && make run`. The G
 * **Threshold based on money, not 0.5.** I chose it on out-of-fold training scores to get the highest net campaign value.
 * **Marketplace playbook.** The SHAP reasons map to actions a Shopee or Lazada team already has: free-shipping vouchers,
   Coins cashback, fixing complaints first, and timing offers before 9.9 / 11.11 / 12.12 and payday sales.
+* **Checked on real Shopee users.** No public Shopee churn data exists, so I tested the core idea on 73,539 Shopee
+  marketing emails from 7 markets: recent behaviour predicts the next action (35% vs 4% open rate). See notebook 06.
 * **Explainability.** SHAP (global and per customer), PDP/ICE, LIME and permutation importance.
 * **Fairness audit with confidence intervals.** Demographic parity, disparate impact and equalised odds for gender,
   marital status and city tier, plus reweighing and `ThresholdOptimizer` mitigation.
@@ -74,7 +83,8 @@ Full rebuild (downloads the Kaggle data, ~6 min): `make data && make run`. The G
 ├── config/config.yaml        # every setting: paths, seed, CV, search budget, business and fairness parameters
 ├── data/
 │   ├── README.md             # source, licence and download instructions
-│   ├── raw/                  # Kaggle file goes here (git-ignored)
+│   ├── raw/                  # Kaggle file, committed (CC BY-NC-SA 4.0, see raw/LICENSE.md)
+│   ├── external/             # Shopee Code League files (`make shopee`, not committed)
 │   └── processed/            # cleaned, de-duplicated data (generated)
 ├── src/churn/                # the package: one module per lifecycle step
 │   ├── data.py               #   load, clean, data dictionary, near-duplicate grouping
@@ -86,25 +96,29 @@ Full rebuild (downloads the Kaggle data, ~6 min): `make data && make run`. The G
 │   ├── evaluate.py           #   comparison, ROC/PR, confusion, value and learning curves
 │   ├── explain.py            #   SHAP, PDP/ICE, LIME, permutation importance
 │   ├── fairness.py           #   fairness metrics, bootstrap CIs, mitigation
+│   ├── external.py           #   relevance check on real Shopee users
+│   ├── genai.py              #   Claude-written retention note + number check
 │   └── run_pipeline.py       #   runs everything end to end
 ├── notebooks/
 │   ├── 01_problem_framing_and_data.ipynb      # Steps 1-2
 │   ├── 02_eda_feature_engineering.ipynb       # Step 3
 │   ├── 03_modelling_and_evaluation.ipynb      # Step 4
 │   ├── 04_explainability_and_fairness.ipynb   # Step 5
-│   └── 05_technical_slides.ipynb              # Step 6 technical deck source
+│   ├── 05_technical_slides.ipynb              # Step 6 technical deck source
+│   └── 06_external_shopee_check.ipynb         # Step 2 extra: check on real Shopee users
 ├── models/                   # every tuned pipeline (.joblib), best params (.json), final model + model card
 ├── reports/
 │   ├── final_report.md       # the written report
 │   ├── results.json          # every number in the report, machine-readable
-│   ├── figures/              # 24 figures
+│   ├── figures/              # 27 figures
 │   └── tables/               # every table as CSV
 ├── presentations/            # technical deck (HTML + PDF), business deck (PPTX) and its build script
 ├── app/                      # FastAPI service + demo page (optional Step 8); /explain uses GenAI (Step 9)
-├── docs/                     # GENAI.md, GenAI prompt/output examples, demo video (MP4 + GIF)
+├── docs/                     # DEPLOYMENT.md, GENAI.md, GenAI prompt/output examples, demo video (MP4 + GIF)
 ├── tests/                    # unit tests on synthetic data with the real schema
 ├── scripts/                  # helper scripts (offline slides, report HTML/PDF)
 ├── Dockerfile · Makefile · requirements.txt · pyproject.toml · .github/workflows/ci.yml
+├── CHANGELOG.md · CONTRIBUTING.md · CITATION.cff · LICENSE
 ```
 
 ## Quick start
@@ -114,9 +128,10 @@ Python 3.11+ (tested on 3.13).
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt && pip install -e .
-make data            # or download the Kaggle file into data/raw/ by hand (see data/README.md)
+# the Kaggle file is already in data/raw/, so no download is needed
 make run             # full pipeline, about 6 minutes on 4 cores
 make test            # unit tests
+make shopee external # optional: check on real Shopee users (downloads ~4 MB)
 ```
 
 `make run` regenerates `data/processed/`, `models/`, `reports/figures/`, `reports/tables/` and `reports/results.json`.

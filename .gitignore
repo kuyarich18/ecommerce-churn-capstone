@@ -5,8 +5,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-# Raw data is downloaded from Kaggle (see data/README.md), not committed
-data/raw/*
-!data/raw/.gitkeep
+# The main Kaggle file is committed (CC BY-NC-SA 4.0 allows it, see data/raw/LICENSE.md); zips are not
+data/raw/*.zip
+# Shopee Code League files are downloaded by `make shopee`, not committed (competition rules)
+data/external/*
+!data/external/.gitkeep
 presentations/src/node_modules/
 *.egg-info

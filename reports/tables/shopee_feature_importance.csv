@@ -1,0 +1,16 @@
+,gain_share
+country_code,0.2695
+subject_line_length,0.1738
+last_checkout_day,0.0987
+last_login_day,0.0835
+login_count_last_60_days,0.0755
+age,0.0752
+login_count_last_30_days,0.0606
+login_count_last_10_days,0.0479
+checkout_count_last_60_days,0.0449
+checkout_count_last_30_days,0.0266
+checkout_count_last_10_days,0.0151
+domain,0.0142
+attr_3,0.0114
+attr_2,0.0017
+attr_1,0.0015

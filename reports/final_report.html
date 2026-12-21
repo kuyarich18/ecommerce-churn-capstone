@@ -110,8 +110,8 @@ That's the thread running through this report.</p>
 <tr>
 <td>2. Data</td>
 <td>Dataset overview + data dictionary</td>
-<td>Section 2 (source, overview, data dictionary)</td>
-<td><code>reports/tables/data_dictionary.csv</code>, <code>notebooks/01_...</code></td>
+<td>Section 2 (source, Shopee/Lazada field mapping, overview, data dictionary, datasheet, data-quality scorecard, check on real Shopee users)</td>
+<td><code>data/raw/</code> (committed, CC BY-NC-SA), <code>reports/tables/data_dictionary.csv</code>, <code>notebooks/01_...</code>, <code>notebooks/06_external_shopee_check.ipynb</code>, <code>src/churn/external.py</code></td>
 </tr>
 <tr>
 <td>3. Preprocessing, EDA, features</td>
@@ -140,8 +140,8 @@ That's the thread running through this report.</p>
 <tr>
 <td>7. GitHub</td>
 <td>Repo link, final report, reproducible code</td>
-<td>Section 7</td>
-<td><a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a>, <code>README.md</code>, <code>requirements.txt</code>, <code>reports/final_report.pdf</code></td>
+<td>Section 7 (release v1.0.0)</td>
+<td><a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a>, <code>README.md</code>, <code>requirements.txt</code>, <code>reports/final_report.pdf</code>, <code>data/raw/</code> (data committed), <code>CHANGELOG.md</code>, <code>CITATION.cff</code></td>
 </tr>
 <tr>
 <td>8. Deployment (optional)</td>
@@ -168,6 +168,10 @@ That's the thread running through this report.</p>
   1 in 6 customers churn. I wanted to find these customers early so the platform can send them a voucher before they leave.</li>
 <li><strong>What I did.</strong> I treated this as a binary classification problem on 5,073 customer records with 19 behaviour
   features. I trained and tuned seven models, from a simple baseline up to XGBoost and LightGBM.</li>
+<li><strong>Is the stand-in data relevant to Shopee?</strong> There's no public Shopee or Lazada churn data, so I mapped every field to
+  its marketplace equivalent and ran a side check on <strong>73,539 real Shopee marketing emails from 7 markets</strong> (Shopee Code
+  League 2020). The same idea holds there: how recently and how often a user did something predicts whether they do it
+  again (35% vs 4% open rate). It also showed that at-risk users are harder to reach by email.</li>
 <li><strong>I found a data leakage problem and fixed it.</strong> 75% of the rows are near-copies of another customer. If you split
   the data randomly, the model has already "seen" most of the test customers and you get a ROC-AUC of <strong>0.991</strong>.
   When I kept the copies together (group split), the honest score is <strong>0.94</strong>. Everything in this report uses the honest split.</li>
@@ -363,44 +367,100 @@ Kaggle data comes from an anonymous online retailer. Some features (UPI payments
 which is also an Asian mobile-first market with cash on delivery, e-wallets and big sale events. So I use it as a
 <strong>proxy</strong>. The features are things any Shopee or Lazada data team would also have, and I map each one to the Philippine
 context below. Before using this model for real, it should be retrained on the platform's own data.</p>
+<p><strong>Why this data fits a Shopee or Lazada setting.</strong> Every field has a clear equivalent in a SEA marketplace's own data:</p>
 <table>
 <thead>
 <tr>
-<th>Feature in the data</th>
-<th>What it means for a PH / SEA marketplace</th>
+<th>Field in the data</th>
+<th>Shopee / Lazada equivalent</th>
+<th>How close</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>CityTier</code> (1 to 3)</td>
-<td>Metro Manila and big cities vs provincial areas in Visayas and Mindanao, where delivery takes longer</td>
+<td><code>Tenure</code></td>
+<td>Months since the account was created</td>
+<td>Direct</td>
 </tr>
 <tr>
-<td><code>WarehouseToHome</code> (km)</td>
-<td>Delivery distance and time, which free-shipping vouchers and nearer fulfilment hubs address</td>
+<td><code>DaySinceLastOrder</code>, <code>OrderCount</code></td>
+<td>Days since last checkout, checkouts in the last month (both in Shopee's own data, Section 2, "Checking relevance")</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td><code>OrderAmountHikeFromlastYear</code></td>
+<td>Year-on-year change in the shopper's basket value</td>
+<td>Direct</td>
 </tr>
 <tr>
 <td><code>CashbackAmount</code></td>
-<td>Shopee Coins or LazCoins cashback</td>
+<td>Shopee Coins or LazCoins earned</td>
+<td>Close</td>
 </tr>
 <tr>
 <td><code>CouponUsed</code></td>
-<td>Vouchers claimed (shop vouchers, platform vouchers, campaign vouchers)</td>
-</tr>
-<tr>
-<td><code>PreferredPaymentMode</code></td>
-<td>COD, e-wallets (GCash, Maya, ShopeePay), cards. "UPI" plays the same role as an e-wallet</td>
+<td>Platform, shop and campaign vouchers claimed (9.9, 11.11, 12.12, payday sales)</td>
+<td>Close</td>
 </tr>
 <tr>
 <td><code>Complain</code></td>
-<td>A return, refund or "order not received" dispute (Shopee Guarantee / LazMall returns)</td>
+<td>Return or refund request, "order not received" dispute (Shopee Guarantee, LazMall returns)</td>
+<td>Close</td>
 </tr>
 <tr>
-<td><code>Tenure</code>, <code>DaySinceLastOrder</code>, <code>OrderCount</code></td>
-<td>Customer age, recency and frequency, the same as on any platform</td>
+<td><code>SatisfactionScore</code></td>
+<td>In-app order rating or CSAT survey after a chat with support</td>
+<td>Close</td>
+</tr>
+<tr>
+<td><code>WarehouseToHome</code></td>
+<td>Distance or lead time from the fulfilment hub; Visayas and Mindanao orders take longer</td>
+<td>Close</td>
+</tr>
+<tr>
+<td><code>CityTier</code></td>
+<td>Metro Manila and big cities vs provincial areas</td>
+<td>Close</td>
+</tr>
+<tr>
+<td><code>PreferredPaymentMode</code></td>
+<td>COD, e-wallets (GCash, Maya, ShopeePay, Lazada Wallet), cards. "UPI" plays the e-wallet role</td>
+<td>Close</td>
+</tr>
+<tr>
+<td><code>PreferredLoginDevice</code>, <code>NumberOfDeviceRegistered</code></td>
+<td>App vs desktop logins, devices linked to the account</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td><code>HourSpendOnApp</code></td>
+<td>Session time in the app</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td><code>NumberOfAddress</code></td>
+<td>Saved delivery addresses</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td><code>PreferedOrderCat</code></td>
+<td>Top category bought (Shopee Mall / LazMall categories)</td>
+<td>Close; the categories differ</td>
+</tr>
+<tr>
+<td><code>Gender</code>, <code>MaritalStatus</code></td>
+<td>Profile fields, often blank</td>
+<td>Used only for the fairness audit, never as model inputs</td>
+</tr>
+<tr>
+<td><code>Churn</code></td>
+<td>No order in the next period</td>
+<td>Definition not published; Section 5.2</td>
 </tr>
 </tbody>
 </table>
+<p>What's missing that a real platform would have: browsing and add-to-cart events, campaign-day behaviour, seller
+ratings and delivery times per order. These would likely make a real model better, not worse.</p>
 <h3 id="overview">Overview</h3>
 <ul>
 <li><strong>Feature types:</strong> 1 ID, 1 binary target, 13 numeric (continuous, counts and scores), 5 categorical.</li>
@@ -567,6 +627,140 @@ context below. Before using this model for real, it should be retrained on the p
 </tr>
 </tbody>
 </table>
+<h3 id="datasheet">Datasheet</h3>
+<p>Following the "Datasheets for Datasets" idea (Gebru et al., 2021), this is what I know and don't know about the data.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who made it and why?</td>
+<td>Uploaded to Kaggle by Ankit Verma for churn analysis practice. The company behind it isn't named</td>
+</tr>
+<tr>
+<td>When was it collected?</td>
+<td>Not stated. The Kaggle page was last updated 26 Jan 2021, so the data is from 2020 or earlier</td>
+</tr>
+<tr>
+<td>Where is it from?</td>
+<td>Not stated. UPI payments and city tiers suggest an Indian online retailer</td>
+</tr>
+<tr>
+<td>What is one row?</td>
+<td>One customer, with last-month behaviour and a churn flag</td>
+</tr>
+<tr>
+<td>How was churn defined?</td>
+<td>Not stated (Section 5.2 lists the risk this creates)</td>
+</tr>
+<tr>
+<td>Known biases</td>
+<td>Near-copies of the same customers (75% of rows sit in near-duplicate groups); the stand-in customers are much more active than the average Shopee user (see below); categories match an electronics-heavy retailer, not a marketplace</td>
+</tr>
+<tr>
+<td>Personal data</td>
+<td>No names or contact details. Gender and marital status are sensitive and only used to audit fairness</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>CC BY-NC-SA 4.0 (non-commercial, credit the author, share alike). I redistribute it unchanged in <code>data/raw/</code> for coursework</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>None. It's a static snapshot</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-quality-scorecard">Data-quality scorecard</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Check</th>
+<th>Result</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completeness</td>
+<td>Share of cells filled</td>
+<td>98.4% (7 columns with 4.5% to 5.5% missing)</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Uniqueness</td>
+<td>Exact duplicate customers (ignoring the ID)</td>
+<td>557 rows (9.9%) once labels are merged</td>
+<td>Poor, fixed by dropping them</td>
+</tr>
+<tr>
+<td>Uniqueness</td>
+<td>Near-duplicates (rows differing in 2 fields or fewer)</td>
+<td>75% of the cleaned rows are in a group</td>
+<td>Poor, handled with group-aware splits</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Same value with two labels</td>
+<td>3 columns (<code>Phone</code>/<code>Mobile Phone</code>, <code>CC</code>/<code>Credit Card</code>, <code>COD</code>/<code>Cash on Delivery</code>)</td>
+<td>Fair, fixed by mapping</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>Values outside sensible ranges</td>
+<td>No negatives; extreme values such as 127 km and 22 addresses</td>
+<td>Fair, capped inside the pipeline</td>
+</tr>
+<tr>
+<td>Label quality</td>
+<td>Near-duplicate groups with conflicting churn labels</td>
+<td>0</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Timeliness</td>
+<td>Age of the data</td>
+<td>About 5 years old, before TikTok Shop's growth in SEA</td>
+<td>Poor for live use</td>
+</tr>
+<tr>
+<td>Relevance to SEA</td>
+<td>Field mapping and the Shopee check below</td>
+<td>All fields map; recency and frequency signals confirmed on Shopee users</td>
+<td>Fair (stand-in, not Shopee data)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checking-relevance-on-real-shopee-users-srcchurnexternalpy-notebooks06_external_shopee_checkipynb">Checking relevance on real Shopee users (<code>src/churn/external.py</code>, <code>notebooks/06_external_shopee_check.ipynb</code>)</h3>
+<p>There's no public Shopee churn data, but Shopee did release data for its <strong>Shopee Code League 2020 Marketing Analytics</strong>
+competition: <strong>73,539 marketing emails</strong> to users in <strong>7 Shopee markets</strong>, sent from 16 July to 2 September 2019, with
+the user's recent logins, checkouts and email opens. The target is whether the user opened the email. That isn't churn,
+so this is <strong>supporting evidence, not a validation of my churn model</strong>. I asked one question: on real Shopee users, do
+recency and frequency of past behaviour predict the next action, as they do in my churn model?</p>
+<p><img alt="shopee recency" src="figures/26_shopee_open_rate_by_recency.png" /></p>
+<ul>
+<li><strong>Recency works on Shopee too.</strong> Users who opened an email in the last 7 days opened the next one 35% of the time.
+  After 31 to 90 days without opening, that falls to 4%. The users opening the most emails in the last 30 days (top
+  quarter) opened 43%, compared with 4% for the bottom quarter.</li>
+<li><strong>The history of the same behaviour is the strongest signal.</strong> Trained on the earlier send dates and tested on the last
+  20%, a LightGBM with only country, age and subject line gets ROC-AUC 0.660. Adding checkout and login activity
+  gets 0.669. Adding the user's own email history lifts it to <strong>0.884</strong> (PR-AUC 0.647). For churn, the "same behaviour"
+  is buying, and tenure and order history are among my model's top SHAP drivers.</li>
+<li><strong>A caution for the campaign.</strong> Users with no checkout on record open the fewest emails (14% vs 17% for recent buyers).
+  The shoppers most at risk are the hardest to reach by email, so my 30% voucher success rate may be optimistic for email
+  alone. In-app and push messages should be part of the plan.</li>
+<li><strong>The stand-in customers are more active than Shopee's.</strong> Median days since the last order is 3 in the stand-in data
+  vs 22 days since the last checkout on Shopee, and median orders last month is 2 vs 0. So a real Shopee base would
+  likely have more dormant users and a higher churn rate, and the model and threshold would need retraining.</li>
+</ul>
+<p>Data source: Kaggle mirror of the competition files (<code>ilosvigil/shopee-marketing-data</code>). Its licence points to the
+competition rules, which need a Kaggle login to read. I use the data only for this non-commercial check and don't
+redistribute it; <code>make shopee</code> downloads it.</p>
 <hr />
 <h2 id="3-eda-feature-engineering-report-preprocessing-eda-and-feature-engineering">3. EDA + Feature Engineering Report (preprocessing, EDA and feature engineering)</h2>
 <h3 id="31-cleaning-srcchurndatapy">3.1 Cleaning (<code>src/churn/data.py</code>)</h3>
@@ -1005,7 +1199,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 <tr>
 <td><strong>Not real Shopee or Lazada data</strong></td>
 <td>No public SEA platform churn data exists; the Kaggle data is from an anonymous (probably Indian) retailer</td>
-<td>I used it as a proxy and mapped the features to the PH context. The model must be retrained on the platform's own data before use</td>
+<td>I used it as a proxy, mapped every field to its Shopee/Lazada equivalent, and checked on 73.5k real Shopee users that the same recency and frequency signals matter (Section 2). The model must be retrained on the platform's own data before use</td>
 </tr>
 <tr>
 <td><strong>Overfitting</strong></td>
@@ -1251,15 +1445,19 @@ because it carries real delivery and logistics information, but I still audited 
 <hr />
 <h2 id="6-presentations">6. Presentations</h2>
 <ul>
+<li>Both decks follow one rule: <strong>one message per slide</strong>, written as the slide title, with one large chart.</li>
 <li>Technical deck (for data science peers, 12 slides): <code>presentations/technical_deck.slides.html</code> (Jupyter/reveal.js slides, opens in any browser) and <code>presentations/technical_deck.pdf</code>. Source: <code>notebooks/05_technical_slides.ipynb</code>.</li>
 <li>Business deck (for managers, non-technical, 12 slides): <code>presentations/business_deck.pptx</code>.</li>
 <li>Both decks are also uploaded as <code>John_Richell_Rodriguez_Pillar_5_Capstone_Technical_Deck.pdf</code> and <code>..._Business_Deck.pptx</code>.</li>
 </ul>
 <h2 id="7-repository-and-reproducibility">7. Repository and reproducibility</h2>
-<p>Repository: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a>. See <code>README.md</code> for set-up.
-One command (<code>make run</code> or <code>python -m churn.run_pipeline</code>) rebuilds every figure, table, model and number in this report
-in about 6 minutes on a 4-core laptop. The unit tests (<code>pytest</code>) use synthetic data with the same columns, so the GitHub
-Actions CI doesn't need the Kaggle file.</p>
+<p>Repository: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a> (release <strong>v1.0.0</strong>). See <code>README.md</code> for set-up.
+* <strong>One command rebuilds everything.</strong> The Kaggle file is in the repo (its CC BY-NC-SA 4.0 licence allows sharing it for
+  non-commercial use with credit), so <code>make run</code> rebuilds every figure, table, model and number in this report in about
+  6 minutes on a 4-core laptop, with no download. <code>make shopee external</code> adds the Shopee check.
+* <strong>Tested.</strong> <code>pytest</code> runs 15 unit tests on synthetic data with the real columns; GitHub Actions runs them and <code>ruff</code> on every push.
+* <strong>Open-source basics:</strong> <code>src/</code>, <code>notebooks/</code>, <code>data/</code>, <code>models/</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, MIT licence for the code,
+  <code>CHANGELOG.md</code>, <code>CONTRIBUTING.md</code>, <code>CITATION.cff</code>, status badges and a commit history that follows the build step by step.</p>
 <h2 id="8-optional-deployment-and-mlops">8. Optional: deployment and MLOps</h2>
 <p>Deployment guide: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/DEPLOYMENT.md"><code>docs/DEPLOYMENT.md</code></a>. Demo: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4"><code>docs/demo.mp4</code></a> and the GIF in the README.</p>
 <ul>
@@ -1332,6 +1530,8 @@ leakage finding came from an explicit check of train/test overlap. I reviewed th
 <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md"><code>docs/GENAI.md</code></a> has the full table of what the assistant did and what I checked.</p>
 <h2 id="references">References</h2>
 <ul>
+<li>Gebru, T. et al. (2021). Datasheets for Datasets. <em>Communications of the ACM</em>, 64(12), 86–92.</li>
+<li>Shopee Code League 2020, Marketing Analytics data (Kaggle mirror by S. Khosasi): <a href="https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data">https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data</a>.</li>
 <li>Kaggle dataset: Ankit Verma, <em>E-commerce Customer Churn Analysis and Prediction</em>. <a href="https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction">https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction</a></li>
 <li>Momentum Works (2026), <em>Southeast Asia's platform e-commerce reaches US$157.6B in 2025</em>. <a href="https://thelowdown.momentum.asia/new-report-southeast-asias-platform-ecommerce-reaches-us157-6b-in-2025-with-top-platforms-expanding-share-to-98-8/">https://thelowdown.momentum.asia/new-report-southeast-asias-platform-ecommerce-reaches-us157-6b-in-2025-with-top-platforms-expanding-share-to-98-8/</a></li>
 <li>Cube Asia (2026), <em>E-commerce in the Philippines</em> (FY2025 AOV, orders per shopper, GMV share). <a href="https://cube.asia/e-commerce-in-philippines/">https://cube.asia/e-commerce-in-philippines/</a></li>

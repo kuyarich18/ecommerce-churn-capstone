@@ -32,6 +32,7 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const k = (x) => `${x < 0 ? "−" : "+"}$${(Math.abs(x) / 1000).toFixed(1)}k`;
 const recall = pct(m.recall), precision = pct(m.precision), contact = pct(b.test.contact_rate);
 const annual = b.annual_net_value_estimate, everyone = b.annual_contact_everyone;
+const SHOPEE = JSON.parse(fs.readFileSync(path.join(ROOT, "reports", "shopee_check.json"), "utf8"));
 
 async function icon(Comp, color, size = 256) {
   const svg = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { color: "#" + color, size: String(size) }));
@@ -196,6 +197,7 @@ async function icon(Comp, color, size = 256) {
   // ---------- 6 · the money ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The solution" });
   s.addText("Targeted vouchers turn a loss into a profit", { placeholder: "title" });
+  s.addNotes("Per 100k customers a year: +$10.9k with model-targeted vouchers vs a $50.5k loss if everyone gets one. Figures use the honest test set.");
   s.addChart(pres.charts.BAR, [{ name: "Net value per year (k)", labels: ["Voucher to everyone", "Do nothing", "Model-targeted vouchers"], values: [Math.round(everyone / 100) / 10, 0, Math.round(annual / 100) / 10] }], {
     x: 0.4, y: 1.15, w: 5.6, h: 3.9, barDir: "col", chartColors: [HEX.accent2, HEX.accent5, HEX.accent4], barGapWidthPct: 60,
     showTitle: true, title: "Net value per year, 100k customers (US$ thousands)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
@@ -205,13 +207,13 @@ async function icon(Comp, color, size = 256) {
     catAxisLabelPos: "low",
   });
   card(s, "assumptions card", 6.3, 1.3, 3.2, 3.6);
+  txt(s, "11 orders × $5.38 × 11.4% take rate (Cube Asia 2026, Sea Ltd FY2025). Voucher cost and 30% are my estimates.", { x: 6.5, y: 3.3, w: 2.85, h: 1.1, fontSize: 11, italic: true, color: C.accent5, valign: "top", objectName: "assumptions source" });
   txt(s, "How I calculated it (USD)", { x: 6.5, y: 1.45, w: 2.8, h: 0.4, fontSize: 15, bold: true, color: C.text2, objectName: "assumptions title" });
   txt(s, [
-    { text: "A kept shopper earns the platform $6.74 a year: 11 orders × $5.38 × 11.4% take rate", options: { bullet: true, breakLine: true } },
-    { text: "Each voucher costs $0.85 (₱50)", options: { bullet: true, breakLine: true } },
-    { text: "30% of leavers who get one stay", options: { bullet: true, breakLine: true } },
-    { text: "Sources: Cube Asia 2026, Sea Ltd FY2025; ₱58.79 per US$. Voucher cost and 30% are my estimates", options: { bullet: true } },
-  ], { x: 6.5, y: 1.9, w: 2.85, h: 2.9, fontSize: 13, color: C.text1, valign: "top", paraSpaceAfter: 6, objectName: "assumptions list" });
+    { text: "Kept shopper: $6.74 a year", options: { bullet: true, breakLine: true } },
+    { text: "Voucher: $0.85", options: { bullet: true, breakLine: true } },
+    { text: "30% of leavers who get one stay", options: { bullet: true } },
+  ], { x: 6.5, y: 1.9, w: 2.85, h: 1.6, fontSize: 15, color: C.text1, valign: "top", paraSpaceAfter: 6, objectName: "assumptions list" });
 
   // ---------- 7 · why customers leave ----------
   pres.addSection({ title: "Insights" });
@@ -232,24 +234,29 @@ async function icon(Comp, color, size = 256) {
     txt(s, act, { x: 5.15, y, w: 4.25, h: 0.6, fontSize: 13, color: C.text1, valign: "middle", objectName: `action ${i + 1}` });
   });
 
-  // ---------- 7b · when to reach them ----------
+  // ---------- 7b · real Shopee users: reach them early, in-app ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
-  s.addText("Reach them just before the big sale days", { placeholder: "title" });
-  const cal = [
-    ["9.9", "Sep"], ["10.10", "Oct"], ["11.11", "Nov"], ["12.12", "Dec"], ["15 / 30", "Every payday"],
-  ];
-  cal.forEach(([day, when], i) => {
-    const x = 0.5 + i * 1.84;
-    card(s, `campaign card ${i + 1}`, x, 1.3, 1.64, 1.3, i === 4 ? C.background2 : C.accent1);
-    txt(s, day, { x: x + 0.1, y: 1.4, w: 1.44, h: 0.7, fontSize: 28, bold: true, align: "center", color: i === 4 ? C.accent1 : C.background1, fontFace: THEME.headFontFace, objectName: `campaign ${i + 1}` });
-    txt(s, when, { x: x + 0.1, y: 2.1, w: 1.44, h: 0.35, fontSize: 13, align: "center", color: i === 4 ? C.text1 : C.background1, objectName: `campaign label ${i + 1}` });
+  s.addText("Real Shopee users: once they go quiet, emails stop working", { placeholder: "title" });
+  const rec = SHOPEE.open_rate_by_recency;
+  s.addChart(pres.charts.BAR, [{ name: "Open rate", labels: rec.map((r) => r.days_band.replace("none on record", "never")), values: rec.map((r) => Math.round(r.since_last_open_open_rate * 100)) }], {
+    x: 0.4, y: 1.15, w: 5.6, h: 3.9, barDir: "col", chartColors: [HEX.accent1, HEX.accent5, HEX.accent2, HEX.accent2, HEX.accent2], barGapWidthPct: 45,
+    showTitle: true, title: "Emails opened (%), by days since last open", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFormatCode: '0"%"', dataLabelFontFace: "+mn-lt",
+    catAxisLabelColor: HEX.accent5, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true, valAxisMaxVal: 42,
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
   });
-  txt(s, [
-    { text: "Why timing matters: ", options: { bold: true, color: C.text2 } },
-    { text: "shoppers already plan to buy on these days. On Shopee PH 9.9 in 2025, local sellers sold 11 million items in one day. A voucher sent 3 to 5 days before lands when the shopper is choosing which app to open.", options: { color: C.text1, breakLine: true } },
-    { text: "Cheapest channel first: ", options: { bold: true, color: C.text2 } },
-    { text: "push notifications, Shopee Live and affiliate content cost less than a voucher, so medium-risk shoppers get those, and the $0.85 voucher goes to the highest risk.", options: { color: C.text1 } },
-  ], { x: 0.5, y: 2.9, w: 9, h: 2.0, fontSize: 14, valign: "top", paraSpaceAfter: 8, objectName: "timing note" });
+  const sh = [
+    [`${(SHOPEE.rows / 1000).toFixed(1)}k`, `real Shopee marketing emails, ${SHOPEE.markets} SEA markets (Code League 2020)`],
+    ["35% → 4%", "open rate a week vs a month after the last open"],
+    ["In-app first", "reach at-risk shoppers by push 3 to 5 days before 9.9, 11.11, 12.12 and paydays"],
+  ];
+  sh.forEach(([big, label], i) => {
+    const y = 1.3 + i * 1.25;
+    card(s, `shopee card ${i + 1}`, 6.3, y, 3.2, 1.05);
+    txt(s, big, { x: 6.45, y: y + 0.08, w: 2.95, h: 0.45, fontSize: 20, bold: true, color: i === 2 ? C.accent2 : C.accent1, fontFace: THEME.headFontFace, objectName: `shopee stat ${i + 1}` });
+    txt(s, label, { x: 6.45, y: y + 0.52, w: 2.95, h: 0.48, fontSize: 12, color: C.text1, valign: "top", objectName: `shopee label ${i + 1}` });
+  });
+  s.addNotes("Side check on real Shopee data. The target is 'opened the email', not churn, so it supports the approach but does not validate the churn model. The same pattern as the churn model holds: recent behaviour predicts the next action.");
 
   // ---------- 8 · fair and trustworthy ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
@@ -273,10 +280,10 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Decision" });
   s.addText("Risks and how we manage them", { placeholder: "title" });
   const risks = [
-    [I.db, "Data quality", "Proxy data from a non-PH retailer with copied records; live results may be lower.", "Retrain and pilot on the platform's own recent shoppers"],
-    [I.coins, "Cost assumptions", "Voucher cost and success rate are estimates; seller fees change (e.g. Shopee PH 2026).", "Control group measures the real uplift"],
-    [I.shield, "Privacy and fairness", "Personal data (PH Data Privacy Act) and group gaps.", "No gender or marital status in scoring; monthly fairness report"],
-    [I.wave, "Model drift", "Behaviour shifts a lot around 9.9, 11.11 and 12.12.", "Re-check scores after each mega sale; roll back if accuracy drops"],
+    [I.db, "Stand-in data", "Not Shopee's own customers.", "Pilot on the platform's own shoppers"],
+    [I.coins, "Cost assumptions", "Voucher cost and success rate are estimates.", "Control group measures real uplift"],
+    [I.shield, "Privacy and fairness", "PH Data Privacy Act; group gaps.", "No gender or marital status in scoring"],
+    [I.wave, "Model drift", "Behaviour shifts around mega sales.", "Re-check after each sale; roll back if needed"],
   ];
   risks.forEach(([ic, head, risk, act], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.25 + Math.floor(i / 2) * 1.85;
@@ -287,7 +294,7 @@ async function icon(Comp, color, size = 256) {
       { text: risk, options: { breakLine: true, color: C.text1 } },
       { text: "Mitigation: ", options: { bold: true, color: C.accent1 } },
       { text: act, options: { color: C.text1 } },
-    ], { x: x + 0.95, y: y + 0.72, w: 3.3, h: 0.85, fontSize: 12, valign: "top", objectName: `risk text ${i + 1}` });
+    ], { x: x + 0.95, y: y + 0.72, w: 3.3, h: 0.85, fontSize: 14, valign: "top", objectName: `risk text ${i + 1}` });
   });
 
   // ---------- 10 · decision ----------
@@ -295,7 +302,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Decision: approve a 3-month pilot", { placeholder: "title" });
   s.addText([
     { text: "Month 1: score all shoppers; vouchers in half the regions, the other half is the control", options: { bullet: true, breakLine: true } },
-    { text: "Send vouchers a few days before 11.11, 12.12 and payday sales", options: { bullet: true, breakLine: true } },
+    { text: "Reach flagged shoppers in-app 3 to 5 days before 11.11, 12.12 and paydays", options: { bullet: true, breakLine: true } },
     { text: `Success: 20% fewer leavers, positive dollar value, fair across groups`, options: { bullet: true, breakLine: true } },
     { text: "Then: roll out everywhere and refresh the model monthly", options: { bullet: true } },
   ], { placeholder: "body", fontSize: 15, paraSpaceAfter: 4 });

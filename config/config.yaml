@@ -45,3 +45,8 @@ paths:
   models_dir: models
   figures_dir: reports/figures
   reports_dir: reports
+
+# External relevance check on real Shopee users (Shopee Code League 2020, Marketing Analytics).
+# Downloaded by `make shopee`; not committed. Supporting evidence only (different target).
+external:
+  shopee_path: data/external/shopee_marketing/train_processed.csv

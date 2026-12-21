@@ -1,0 +1,3 @@
+shopee_field,proxy_field,shopee_median,proxy_median
+last_checkout_day,DaySinceLastOrder,22.0,3.0
+checkout_count_last_30_days,OrderCount,0.0,2.0
