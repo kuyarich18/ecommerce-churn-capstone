@@ -18,7 +18,7 @@ the three questions I ask about every change I've helped roll out:</p>
 <li><strong>Will people actually use it, and use it well?</strong> The CRM or voucher team needs a short list of who to contact and
   <em>why</em>, not a black-box score. If they don't trust it, it's just another screen on their desktop.</li>
 <li><strong>What happens to the customer if it gets something wrong?</strong> A missed churner is a lost customer. A false alarm is a
-  wasted ₱50 voucher. And if the model keeps missing one group of people, that's a fairness problem, not just an error.</li>
+  wasted 85-cent (₱50) voucher. And if the model keeps missing one group of people, that's a fairness problem, not just an error.</li>
 </ul>
 <p>These questions matter a lot in Southeast Asia. Shopee, Lazada and TikTok Shop together hold 98.8% of platform
 e-commerce in the region (Momentum Works, 2026), and they all sell almost the same products. A shopper who leaves
@@ -40,7 +40,7 @@ That's the thread running through this report.</p>
 </tr>
 <tr>
 <td>GMV (gross merchandise value)</td>
-<td>The total peso value of everything sold on the platform</td>
+<td>The total value of everything sold on the platform</td>
 </tr>
 <tr>
 <td>Take rate</td>
@@ -48,7 +48,7 @@ That's the thread running through this report.</p>
 </tr>
 <tr>
 <td>AOV (average order value)</td>
-<td>The average peso amount of one order</td>
+<td>The average amount of one order (here in US dollars)</td>
 </tr>
 <tr>
 <td>Classification model</td>
@@ -102,10 +102,10 @@ That's the thread running through this report.</p>
   When I kept the copies together (group split), the honest score is <strong>0.94</strong>. Everything in this report uses the honest split.</li>
 <li><strong>Final model: LightGBM.</strong> On customers it never saw: ROC-AUC <strong>0.956</strong> and PR-AUC <strong>0.802</strong> (the baseline is 0.17).
   At my chosen threshold of 0.13 it catches <strong>80% of churners</strong> and <strong>70% of the people it flags really are churners</strong>.</li>
-<li><strong>Business value (in pesos).</strong> I based the numbers on Shopee Philippines figures (11 orders a year, ₱316 average
-  order, about 11.4% take rate) and a ₱50 voucher. Sending vouchers only to the 20% of customers the model flags is
-  worth about <strong>₱6,400 per 1,000 customers</strong>, or about <strong>₱641k a year for 100,000 customers</strong>. Sending the voucher to
-  everyone instead would <em>lose</em> about ₱3.0 million.</li>
+<li><strong>Business value (in US dollars).</strong> I based the numbers on Shopee Philippines figures (11 orders a year, US$5.38
+  average order, about 11.4% take rate) and a US$0.85 voucher, converted at ₱58.79 per US$. Sending vouchers only to the
+  20% of customers the model flags is worth about <strong>US$109 per 1,000 customers</strong>, or about <strong>US$10.9k a year for
+  100,000 customers</strong> (about US$109k per million). Sending the voucher to everyone instead would <em>lose</em> about US$50k.</li>
 <li><strong>Main reasons customers leave</strong> (SHAP): adding many delivery addresses in a short time, being new (first 1 to 2
   months), filing a complaint, living far from the warehouse, and living outside the main cities. These map directly to
   things a marketplace can act on: free-shipping vouchers, faster complaint handling and better onboarding.</li>
@@ -123,9 +123,10 @@ I picked this because these platforms are what people around me actually use, an
 <li>Southeast Asian platform e-commerce reached <strong>US$157.6B GMV in 2025</strong> (up 22.8%). Shopee has about 53% of it, and
   the top three platforms together have <strong>98.8%</strong> (Momentum Works, 2026).</li>
 <li>In the Philippines, Shopee has about <strong>55% of GMV</strong>, TikTok Shop 29% and Lazada 16%. The average order value is
-  <strong>₱316 on Shopee</strong>, ₱416 on Lazada and ₱198 on TikTok Shop, and a Shopee shopper made about <strong>11 orders in 2025</strong> (Cube Asia, 2026).</li>
+  <strong>₱316 (about US$5.38) on Shopee</strong>, ₱416 (US$7.08) on Lazada and ₱198 (US$3.37) on TikTok Shop, and a Shopee shopper
+  made about <strong>11 orders in 2025</strong> (Cube Asia, 2026).</li>
 <li>Sea Limited (Shopee's parent) reported US$127.4B GMV and US$14.5B marketplace revenue for 2025, so Shopee earns
-  roughly <strong>11.4% of every peso</strong> that goes through it (Sea Ltd FY2025 results).</li>
+  roughly <strong>11.4% of every dollar</strong> that goes through it (Sea Ltd FY2025 results).</li>
 </ul>
 <p>Since all three apps sell almost the same products, it is very easy for a shopper to leave. When a customer stops
 buying on one platform, most of the time they didn't stop shopping online. They just moved to the other app. That is
@@ -201,8 +202,8 @@ question I am answering is: <strong>which customers should get a retention vouch
 <td>Business KPI</td>
 <td>Net campaign value per 1,000 customers</td>
 <td>Commission saved minus voucher cost</td>
-<td>&gt; ₱0 and better than "voucher for everyone"</td>
-<td><strong>+₱6,413</strong> vs −₱29,726</td>
+<td>&gt; US$0 and better than "voucher for everyone"</td>
+<td><strong>+US$109</strong> vs −US$505</td>
 </tr>
 <tr>
 <td>Business KPI</td>
@@ -220,8 +221,10 @@ question I am answering is: <strong>which customers should get a retention vouch
 </tr>
 </tbody>
 </table>
-<h3 id="my-cost-assumptions-philippine-pesos">My cost assumptions (Philippine pesos)</h3>
-<p>These are set in the <code>business:</code> block of <code>config/config.yaml</code>, so they can be changed easily.</p>
+<h3 id="my-cost-assumptions-us-dollars">My cost assumptions (US dollars)</h3>
+<p>These are set in the <code>business:</code> block of <code>config/config.yaml</code>, so they can be changed easily. The Philippine sources
+report in pesos, so I converted at <strong>₱58.79 per US$</strong>, the peso's closing rate for 2025 (Philippine Daily Inquirer,
+30 Dec 2025). The take rate comes from Sea Ltd's own US-dollar figures, so it needs no conversion.</p>
 <table>
 <thead>
 <tr>
@@ -238,8 +241,8 @@ question I am answering is: <strong>which customers should get a retention vouch
 </tr>
 <tr>
 <td>Average order value</td>
-<td>₱316</td>
-<td>Cube Asia (2026): Shopee PH average order value, FY2025</td>
+<td>US$5.38</td>
+<td>Cube Asia (2026): Shopee PH average order value ₱316, FY2025, ÷ 58.79</td>
 </tr>
 <tr>
 <td>Platform take rate</td>
@@ -248,13 +251,13 @@ question I am answering is: <strong>which customers should get a retention vouch
 </tr>
 <tr>
 <td><strong>Value of keeping one customer for a year</strong></td>
-<td><strong>₱396</strong></td>
-<td>11 × ₱316 × 11.4%. This is what the <em>platform</em> earns, not the GMV (the GMV would be about ₱3,476)</td>
+<td><strong>US$6.74</strong></td>
+<td>11 × US$5.38 × 11.4%. This is what the <em>platform</em> earns, not the GMV (the GMV would be about US$59)</td>
 </tr>
 <tr>
 <td>Cost of one retention voucher</td>
-<td>₱50</td>
-<td>My assumption: a ₱50-off or free-shipping voucher, about 16% of an average order</td>
+<td>US$0.85</td>
+<td>My assumption: a ₱50-off or free-shipping voucher (US$0.85), about 16% of an average order</td>
 </tr>
 <tr>
 <td>Share of contacted churners who stay</td>
@@ -268,8 +271,8 @@ question I am answering is: <strong>which customers should get a retention vouch
 </tr>
 </tbody>
 </table>
-<p>Net value = (churners reached × 30% × ₱396) − (customers contacted × ₱50).</p>
-<p>So reaching one real churner is worth ₱118.80 on average, while a voucher costs ₱50. That's why it makes sense to
+<p>Net value = (churners reached × 30% × US$6.74) − (customers contacted × US$0.85).</p>
+<p>So reaching one real churner is worth about US$2.02 on average, while a voucher costs US$0.85. That's why it makes sense to
 send vouchers fairly widely, but not to everyone.</p>
 <hr />
 <h2 id="2-data-collection-and-understanding">2. Data collection and understanding</h2>
@@ -784,8 +787,8 @@ The tuned LightGBM has 366 trees, 32 leaves, learning rate 0.10 and row/column s
 <h3 id="44-choosing-the-threshold-based-on-money">4.4 Choosing the threshold based on money</h3>
 <p>A threshold of 0.5 is just a default, not a business decision. I used <strong>out-of-fold predictions on the training set</strong>
 (so the test set stays untouched) and picked the threshold that gives the highest net campaign value. That threshold is <strong>0.13</strong>.
-It's low because a wasted ₱50 voucher costs less than the ₱118.80 I expect to save by reaching a real churner
-(30% × ₱396), and because class weighting makes LightGBM's scores a bit conservative.</p>
+It's low because a wasted US$0.85 voucher costs less than the US$2.02 I expect to save by reaching a real churner
+(30% × US$6.74), and because class weighting makes LightGBM's scores a bit conservative.</p>
 <table>
 <thead>
 <tr>
@@ -808,20 +811,22 @@ It's low because a wasted ₱50 voucher costs less than the ₱118.80 I expect t
 </tr>
 <tr>
 <td>Net value</td>
-<td><strong>+₱6,426</strong> (₱6,413 per 1,000 customers)</td>
+<td><strong>+US$110</strong> (US$109 per 1,000 customers)</td>
 </tr>
 <tr>
 <td>Voucher for everyone instead</td>
-<td>−₱29,785</td>
+<td>−US$506</td>
 </tr>
 <tr>
 <td>Scaled to 100,000 customers a year</td>
-<td><strong>about +₱641k</strong> (vs about −₱3.0M for "voucher for everyone")</td>
+<td><strong>about +US$10.9k</strong> (vs about −US$50.5k for "voucher for everyone")</td>
 </tr>
 </tbody>
 </table>
 <p><img alt="confusion" src="figures/21_confusion_matrix.png" /> <img alt="value" src="figures/22_value_curve.png" /></p>
-<p>The value curve stays between about ₱5,700 and ₱6,700 per 1,000 customers for any threshold from 0.05 to 0.75, so the
+<p>These dollar amounts look small because the platform only keeps about 11% of a US$5 order. At marketplace scale they
+add up: about US$109k a year for every million shoppers.</p>
+<p>The value curve stays between about US$97 and US$114 per 1,000 customers for any threshold from 0.05 to 0.75, so the
 result doesn't depend much on the exact threshold or on small errors in my cost assumptions.</p>
 <h3 id="45-how-a-shopee-or-lazada-team-could-use-this">4.5 How a Shopee or Lazada team could use this</h3>
 <p>The model only says <em>who</em> to target. How and when to reach them matters just as much in this market:
@@ -834,9 +839,9 @@ result doesn't depend much on the exact threshold or on small errors in my cost 
   * low cashback per order -&gt; <strong>bonus Coins</strong> on the next order
 * <strong>Use cheap channels first.</strong> In-app push, Shopee Live or affiliate content cost less than a voucher, so the high-risk
   but uncertain customers can get those instead.
-* <strong>Watch the voucher fees.</strong> Since January 2026, Shopee PH charges sellers 4% (capped at ₱200 per item) to join the
+* <strong>Watch the voucher fees.</strong> Since January 2026, Shopee PH charges sellers 4% (capped at ₱200, about US$3.40, per item) to join the
   Mega Discount Voucher program and 3.36% for Coins Cashback. The real cost of a voucher depends on who pays for it, the
-  platform or the seller, so the ₱50 should be replaced with the platform's actual number.</p>
+  platform or the seller, so the US$0.85 should be replaced with the platform's actual number.</p>
 <hr />
 <h2 id="5-critical-thinking-explainability-limitations-bias-and-fairness">5. Critical thinking: explainability, limitations, bias and fairness</h2>
 <h3 id="51-explainability-srcchurnexplainpy">5.1 Explainability (<code>src/churn/explain.py</code>)</h3>
@@ -899,7 +904,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 <td>Treat the scores as optimistic and validate on real recent data</td>
 </tr>
 <tr>
-<td><strong>Assumed peso figures</strong></td>
+<td><strong>Assumed money figures</strong></td>
 <td>Orders, AOV and take rate come from public reports; voucher cost and success rate are my own assumptions</td>
 <td>Everything is in the config. The value curve is flat near the best threshold, so the conclusion holds for moderate changes. An A/B test would measure the real success rate</td>
 </tr>
@@ -1102,7 +1107,7 @@ because it carries real delivery and logistics information, but I still audited 
 1. <strong>Gender: retrain with reweighing.</strong> It brings the equalised-odds gap under 0.1 and DI up to 0.91 while keeping
    precision. Gender is only used as a training weight, never when deciding who gets a voucher.
 2. <strong>Marital status: equalised-odds post-processing works</strong> (gap 0.135 -&gt; 0.025) and catches more churners, but costs
-   11 points of precision, meaning more vouchers go to people who would have stayed. Since a ₱50 voucher is cheap, this is
+   11 points of precision, meaning more vouchers go to people who would have stayed. Since an 85-cent voucher is cheap, this is
    affordable. But it uses marital status at decision time, so it needs a legal and ethics review first (for example
    under the Philippine Data Privacy Act). I wouldn't force demographic parity.
 3. <strong>City tier: find the cause first.</strong> Tier-3 customers live further from warehouses, and delivery distance is a real
@@ -1112,11 +1117,11 @@ because it carries real delivery and logistics information, but I still audited 
 <hr />
 <h3 id="55-back-to-my-three-questions">5.5 Back to my three questions</h3>
 <ul>
-<li><strong>Does it move the numbers?</strong> Yes, on paper: about ₱6,400 more per 1,000 customers than doing nothing, and it avoids
-  the ₱3.0M loss of blasting vouchers to everyone. The pilot with a control group (business deck) is how I'd prove it for real.</li>
+<li><strong>Does it move the numbers?</strong> Yes, on paper: about US$109 more per 1,000 customers than doing nothing, and it avoids
+  the US$50k loss (per 100k customers) of blasting vouchers to everyone. The pilot with a control group (business deck) is how I'd prove it for real.</li>
 <li><strong>Will people use it?</strong> Every flagged customer comes with their top reasons, so the team knows whether to send a
   free-shipping voucher, bonus Coins or fix a complaint first. That's the part I'd train the team on.</li>
-<li><strong>What if it's wrong?</strong> I picked the threshold based on what a mistake costs in pesos, I checked who the model
+<li><strong>What if it's wrong?</strong> I picked the threshold based on what a mistake costs in dollars, I checked who the model
   misses most, and I showed how to close those gaps. I'd keep checking every month, especially after big sale days.</li>
 </ul>
 <hr />
@@ -1136,7 +1141,7 @@ Actions CI doesn't need the Kaggle file.</p>
   voucher decision and the top 3 SHAP reasons. Run <code>make app</code>, then open <a href="http://localhost:8000/docs">http://localhost:8000/docs</a>.</li>
 <li><strong>Container:</strong> <code>Dockerfile</code> (<code>make docker</code>).</li>
 <li><strong>CI:</strong> GitHub Actions runs <code>ruff</code> and <code>pytest</code> on every push (<code>.github/workflows/ci.yml</code>).</li>
-<li><strong>Config-driven:</strong> every setting, including the peso assumptions, is in <code>config/config.yaml</code>; the model card saves the config and library versions.</li>
+<li><strong>Config-driven:</strong> every setting, including the dollar assumptions and exchange rate, is in <code>config/config.yaml</code>; the model card saves the config and library versions.</li>
 <li><strong>Monitoring plan:</strong> weekly drift check on the scores (PSI &gt; 0.2 on the score or the top 5 features means review),
   monthly comparison of actual vs predicted churn (PR-AUC on newly labelled customers), and the monthly fairness tables.
   I would also check the score distribution right after each mega campaign, because 11.11 and 12.12 change shopping behaviour a lot.</li>
@@ -1157,6 +1162,7 @@ came from an explicit check of train/test overlap. I reviewed all the results an
 <li>Sea Limited (2026), <em>Fourth Quarter and Full Year 2025 Results</em>. <a href="https://www.businesswire.com/news/home/20260302039769/en/sea-limited-reports-fourth-quarter-and-full-year-2025-results/">https://www.businesswire.com/news/home/20260302039769/en/sea-limited-reports-fourth-quarter-and-full-year-2025-results/</a></li>
 <li>Google, Temasek and Bain (2025), <em>e-Conomy SEA 2025</em>. <a href="https://www.bain.com/about/media-center/press-releases/sea/e-conomy-sea-2025/">https://www.bain.com/about/media-center/press-releases/sea/e-conomy-sea-2025/</a></li>
 <li>BigSeller (2025), <em>Shopee Philippines 2026 seller program service fees adjustment</em>. <a href="https://www.bigseller.com/blog/articleDetails/shopee-philippines-2026-seller-program-service-fees-adjustment.4259.htm">https://www.bigseller.com/blog/articleDetails/shopee-philippines-2026-seller-program-service-fees-adjustment.4259.htm</a></li>
+<li>Philippine Daily Inquirer (2025), <em>Yearender: Peso faces pressure heading into 2026</em> (peso closed 2025 at ₱58.79 per US$). <a href="https://business.inquirer.net/566829/peso-faces-pressure-heading-into-2026">https://business.inquirer.net/566829/peso-faces-pressure-heading-into-2026</a></li>
 <li>Manila Bulletin (2025), <em>Filipino MSMEs hit 11 million items sold on Shopee 9.9</em>. <a href="https://mb.com.ph/2025/09/30/filipino-msmes-hit-11-million-items-sold-on-shopee-99-boosted-by-livestream-and-affiliate-networks">https://mb.com.ph/2025/09/30/filipino-msmes-hit-11-million-items-sold-on-shopee-99-boosted-by-livestream-and-affiliate-networks</a></li>
 <li>Lundberg &amp; Lee (2017), <em>A Unified Approach to Interpreting Model Predictions</em> (SHAP).</li>
 <li>Ribeiro, Singh &amp; Guestrin (2016), <em>"Why Should I Trust You?"</em> (LIME).</li>

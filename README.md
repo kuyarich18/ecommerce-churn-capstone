@@ -10,7 +10,7 @@ shoppers can switch apps in seconds.
 **Where I'm coming from.** I've spent 10+ years in BPO operations and 5 in US healthcare L&D and process excellence,
 so I judged this model with the same three questions I ask about any change: **Does it move the numbers we already
 track?** (churn, voucher spend, cost to keep a customer) **Will people actually use it?** (every flag comes with
-its reasons) **What happens if it gets it wrong?** (threshold set on peso costs, plus a fairness audit).
+its reasons) **What happens if it gets it wrong?** (threshold set on dollar costs, plus a fairness audit).
 
 | | |
 |---|---|
@@ -18,8 +18,8 @@ its reasons) **What happens if it gets it wrong?** (threshold set on peso costs,
 | **Data** | [Kaggle: E-commerce Customer Churn](https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction), 5,630 customers x 20 columns. There is no public Shopee/Lazada customer data, so I use this as a proxy and map each feature to the PH context (see the report, Section 2) |
 | **Final model** | LightGBM in a leak-free scikit-learn pipeline |
 | **Test results** | ROC-AUC **0.956** · PR-AUC **0.802** · recall **0.80** at precision **0.70** (threshold 0.13) |
-| **Business value** | about **+₱6,400 per 1,000 customers** (≈ ₱641k a year per 100k customers) vs −₱29,700 per 1,000 for "voucher for everyone" |
-| **Peso assumptions** | 11 orders/yr × ₱316 AOV × 11.4% take rate = ₱396 a year per customer (Cube Asia 2026, Sea Ltd FY2025); ₱50 voucher; 30% success rate. All in `config/config.yaml` |
+| **Business value** | about **+US$109 per 1,000 customers** (≈ US$10.9k a year per 100k customers) vs −US$505 per 1,000 for "voucher for everyone" |
+| **Money assumptions (USD)** | 11 orders/yr × US$5.38 AOV × 11.4% take rate = US$6.74 a year per customer (Cube Asia 2026, Sea Ltd FY2025); US$0.85 voucher; 30% success rate. Peso figures converted at ₱58.79 per US$ (end-2025 close). All in `config/config.yaml` |
 | **Report** | [`reports/final_report.md`](reports/final_report.md) (also [PDF](reports/final_report.pdf)) |
 | **Decks** | Technical: [`presentations/technical_deck.slides.html`](presentations/technical_deck.slides.html) (also [PDF](presentations/technical_deck.pdf)) · Business: [`presentations/business_deck.pptx`](presentations/business_deck.pptx) |
 
@@ -29,7 +29,7 @@ its reasons) **What happens if it gets it wrong?** (threshold set on peso costs,
   ROC-AUC 0.99; a leak-aware group split (`StratifiedGroupKFold` on near-duplicate groups) gives the honest 0.94.
 * **Domain features that matter.** The engineered `AddressesPerTenureMonth` is the top driver in both mutual
   information and SHAP.
-* **Threshold based on pesos, not 0.5.** I chose it on out-of-fold training scores to get the highest net campaign value.
+* **Threshold based on money, not 0.5.** I chose it on out-of-fold training scores to get the highest net campaign value.
 * **Marketplace playbook.** The SHAP reasons map to actions a Shopee or Lazada team already has: free-shipping vouchers,
   Coins cashback, fixing complaints first, and timing offers before 9.9 / 11.11 / 12.12 and payday sales.
 * **Explainability.** SHAP (global and per customer), PDP/ICE, LIME and permutation importance.
@@ -51,7 +51,7 @@ its reasons) **What happens if it gets it wrong?** (threshold set on peso costs,
 │   ├── eda.py                #   EDA figures and statistical tests
 │   ├── selection.py          #   mutual information, L1, RFECV, PCA, t-SNE
 │   ├── train.py              #   model zoo, randomised search, group CV, model card
-│   ├── business.py           #   campaign value (PHP) and threshold choice
+│   ├── business.py           #   campaign value (USD) and threshold choice
 │   ├── evaluate.py           #   comparison, ROC/PR, confusion, value and learning curves
 │   ├── explain.py            #   SHAP, PDP/ICE, LIME, permutation importance
 │   ├── fairness.py           #   fairness metrics, bootstrap CIs, mitigation

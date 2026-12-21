@@ -64,12 +64,13 @@
       "primary_metric": "roc_auc"
     },
     "business": {
-      "currency": "PHP",
+      "currency": "USD",
+      "fx_php_per_usd": 58.79,
       "orders_per_year": 11,
-      "average_order_value": 316.0,
+      "average_order_value": 5.375,
       "take_rate": 0.114,
-      "customer_annual_value": 396.0,
-      "offer_cost": 50.0,
+      "customer_annual_value": 6.74,
+      "offer_cost": 0.85,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     },
@@ -87,5 +88,5 @@
     "pandas": "3.1.2",
     "numpy": "2.5.5"
   },
-  "trained_at": "2026-12-21 14:12:01"
+  "trained_at": "2026-12-21 14:28:15"
 }

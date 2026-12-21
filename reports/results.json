@@ -183,7 +183,7 @@
       "test_precision": 0.6906,
       "test_accuracy": 0.8982,
       "test_brier": 0.0746,
-      "fit_seconds": 12.5
+      "fit_seconds": 12.6
     },
     {
       "model": "Random Forest",
@@ -196,7 +196,7 @@
       "test_precision": 0.7083,
       "test_accuracy": 0.8792,
       "test_brier": 0.0806,
-      "fit_seconds": 61.1
+      "fit_seconds": 65.8
     },
     {
       "model": "Logistic Regression",
@@ -209,7 +209,7 @@
       "test_precision": 0.4891,
       "test_accuracy": 0.8234,
       "test_brier": 0.128,
-      "fit_seconds": 2.0
+      "fit_seconds": 2.6
     },
     {
       "model": "SVM (RBF)",
@@ -222,7 +222,7 @@
       "test_precision": 0.7092,
       "test_accuracy": 0.8882,
       "test_brier": 0.0856,
-      "fit_seconds": 40.0
+      "fit_seconds": 45.9
     },
     {
       "model": "Decision Tree",
@@ -235,7 +235,7 @@
       "test_precision": 0.4899,
       "test_accuracy": 0.8234,
       "test_brier": 0.1297,
-      "fit_seconds": 1.5
+      "fit_seconds": 1.7
     },
     {
       "model": "Baseline (majority)",
@@ -248,7 +248,7 @@
       "test_precision": 0.0,
       "test_accuracy": 0.8293,
       "test_brier": 0.1416,
-      "fit_seconds": 0.4
+      "fit_seconds": 0.5
     }
   ],
   "final_model": "LightGBM",
@@ -280,10 +280,10 @@
       "fn": 34,
       "contact_rate": 0.1966067864271457,
       "customers_saved": 41.1,
-      "revenue_saved": 16275.6,
-      "campaign_cost": 9850.0,
-      "net_value": 6425.6,
-      "net_value_per_1000_customers": 6412.7744510978055
+      "revenue_saved": 277.014,
+      "campaign_cost": 167.45,
+      "net_value": 109.56400000000002,
+      "net_value_per_1000_customers": 109.34530938123754
     },
     "baselines": {
       "contact everyone": {
@@ -294,10 +294,10 @@
         "fn": 0.0,
         "contact_rate": 1.0,
         "customers_saved": 51.3,
-        "revenue_saved": 20314.8,
-        "campaign_cost": 50100.0,
-        "net_value": -29785.2,
-        "net_value_per_1000_customers": -29725.74850299401
+        "revenue_saved": 345.762,
+        "campaign_cost": 851.6999999999999,
+        "net_value": -505.93799999999993,
+        "net_value_per_1000_customers": -504.92814371257475
       },
       "do nothing": {
         "threshold": 0.5,
@@ -313,15 +313,16 @@
         "net_value_per_1000_customers": 0.0
       }
     },
-    "annual_net_value_estimate": 641277.4451097804,
-    "annual_contact_everyone": -2972574.850299401,
+    "annual_net_value_estimate": 10934.530938123755,
+    "annual_contact_everyone": -50492.814371257475,
     "assumptions": {
-      "currency": "PHP",
+      "currency": "USD",
+      "fx_php_per_usd": 58.79,
       "orders_per_year": 11,
-      "average_order_value": 316.0,
+      "average_order_value": 5.375,
       "take_rate": 0.114,
-      "customer_annual_value": 396.0,
-      "offer_cost": 50.0,
+      "customer_annual_value": 6.74,
+      "offer_cost": 0.85,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     }

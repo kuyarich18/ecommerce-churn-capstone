@@ -29,7 +29,7 @@ const HEX = THEME.colors;
 const m = R.test_metrics_at_threshold;
 const b = R.business;
 const pct = (x) => `${Math.round(x * 100)}%`;
-const k = (x) => `${x < 0 ? "−" : "+"}₱${Math.round(Math.abs(x) / 1000)}k`;
+const k = (x) => `${x < 0 ? "−" : "+"}$${(Math.abs(x) / 1000).toFixed(1)}k`;
 const recall = pct(m.recall), precision = pct(m.precision), contact = pct(b.test.contact_rate);
 const annual = b.annual_net_value_estimate, everyone = b.annual_contact_everyone;
 
@@ -98,7 +98,7 @@ async function icon(Comp, color, size = 256) {
   const qs = [
     [I.chart, "Does it move the numbers we track?", "Churn, repeat orders, voucher spend, cost to keep one shopper."],
     [I.users, "Will people actually use it, and use it well?", "The CRM team gets a short list with the reason for each shopper."],
-    [I.shield, "What happens if it gets it wrong?", "A missed leaver is a lost shopper; a false alarm is a wasted ₱50 voucher."],
+    [I.shield, "What happens if it gets it wrong?", "A missed leaver is a lost shopper; a false alarm is a wasted $0.85 voucher."],
   ];
   qs.forEach(([ic, head, body], i) => {
     const x = 0.5 + i * 3.05;
@@ -196,21 +196,21 @@ async function icon(Comp, color, size = 256) {
   // ---------- 6 · the money ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The solution" });
   s.addText("Targeted vouchers turn a loss into a profit", { placeholder: "title" });
-  s.addChart(pres.charts.BAR, [{ name: "Net value per year (k)", labels: ["Voucher to everyone", "Do nothing", "Model-targeted vouchers"], values: [Math.round(everyone / 1000), 0, Math.round(annual / 1000)] }], {
+  s.addChart(pres.charts.BAR, [{ name: "Net value per year (k)", labels: ["Voucher to everyone", "Do nothing", "Model-targeted vouchers"], values: [Math.round(everyone / 100) / 10, 0, Math.round(annual / 100) / 10] }], {
     x: 0.4, y: 1.15, w: 5.6, h: 3.9, barDir: "col", chartColors: [HEX.accent2, HEX.accent5, HEX.accent4], barGapWidthPct: 60,
-    showTitle: true, title: "Net value per year, 100k customers (₱ thousands)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: HEX.dk1, dataLabelFormatCode: '"+₱"#,##0"k";"−₱"#,##0"k";"₱0"', dataLabelFontFace: "+mn-lt",
+    showTitle: true, title: "Net value per year, 100k customers (US$ thousands)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: HEX.dk1, dataLabelFormatCode: '"+$"#,##0.0"k";"−$"#,##0.0"k";"$0"', dataLabelFontFace: "+mn-lt",
     catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
-    valAxisMinVal: -3600, valAxisMaxVal: 1400, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
+    valAxisMinVal: -62, valAxisMaxVal: 24, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
     catAxisLabelPos: "low",
   });
   card(s, "assumptions card", 6.3, 1.3, 3.2, 3.6);
-  txt(s, "How I calculated it (PHP)", { x: 6.5, y: 1.45, w: 2.8, h: 0.4, fontSize: 15, bold: true, color: C.text2, objectName: "assumptions title" });
+  txt(s, "How I calculated it (USD)", { x: 6.5, y: 1.45, w: 2.8, h: 0.4, fontSize: 15, bold: true, color: C.text2, objectName: "assumptions title" });
   txt(s, [
-    { text: "A kept shopper earns the platform ₱396 a year: 11 orders × ₱316 × 11.4% take rate", options: { bullet: true, breakLine: true } },
-    { text: "Each voucher costs ₱50", options: { bullet: true, breakLine: true } },
+    { text: "A kept shopper earns the platform $6.74 a year: 11 orders × $5.38 × 11.4% take rate", options: { bullet: true, breakLine: true } },
+    { text: "Each voucher costs $0.85 (₱50)", options: { bullet: true, breakLine: true } },
     { text: "30% of leavers who get one stay", options: { bullet: true, breakLine: true } },
-    { text: "Sources: Cube Asia 2026, Sea Ltd FY2025. Voucher cost and 30% are my estimates", options: { bullet: true } },
+    { text: "Sources: Cube Asia 2026, Sea Ltd FY2025; ₱58.79 per US$. Voucher cost and 30% are my estimates", options: { bullet: true } },
   ], { x: 6.5, y: 1.9, w: 2.85, h: 2.9, fontSize: 13, color: C.text1, valign: "top", paraSpaceAfter: 6, objectName: "assumptions list" });
 
   // ---------- 7 · why customers leave ----------
@@ -248,7 +248,7 @@ async function icon(Comp, color, size = 256) {
     { text: "Why timing matters: ", options: { bold: true, color: C.text2 } },
     { text: "shoppers already plan to buy on these days. On Shopee PH 9.9 in 2025, local sellers sold 11 million items in one day. A voucher sent 3 to 5 days before lands when the shopper is choosing which app to open.", options: { color: C.text1, breakLine: true } },
     { text: "Cheapest channel first: ", options: { bold: true, color: C.text2 } },
-    { text: "push notifications, Shopee Live and affiliate content cost less than a voucher, so medium-risk shoppers get those, and the ₱50 voucher goes to the highest risk.", options: { color: C.text1 } },
+    { text: "push notifications, Shopee Live and affiliate content cost less than a voucher, so medium-risk shoppers get those, and the $0.85 voucher goes to the highest risk.", options: { color: C.text1 } },
   ], { x: 0.5, y: 2.9, w: 9, h: 2.0, fontSize: 14, valign: "top", paraSpaceAfter: 8, objectName: "timing note" });
 
   // ---------- 8 · fair and trustworthy ----------
@@ -296,7 +296,7 @@ async function icon(Comp, color, size = 256) {
   s.addText([
     { text: "Month 1: score all shoppers; vouchers in half the regions, the other half is the control", options: { bullet: true, breakLine: true } },
     { text: "Send vouchers a few days before 11.11, 12.12 and payday sales", options: { bullet: true, breakLine: true } },
-    { text: `Success: 20% fewer leavers, positive peso value, fair across groups`, options: { bullet: true, breakLine: true } },
+    { text: `Success: 20% fewer leavers, positive dollar value, fair across groups`, options: { bullet: true, breakLine: true } },
     { text: "Then: roll out everywhere and refresh the model monthly", options: { bullet: true } },
   ], { placeholder: "body", fontSize: 15, paraSpaceAfter: 4 });
 
