@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn risk demo · SEA marketplace</title>
+<style>
+  :root { --ink:#1B2333; --navy:#14324A; --teal:#0E7C86; --orange:#F26B38; --green:#2E9E5B; --mist:#EEF3F6; --muted:#6A7B8C; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--navy); color:#fff; padding:18px 32px; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:4px 0 0; color:#C9D6DF; font-size:14px; }
+  main { display:grid; grid-template-columns: 360px 1fr; gap:24px; padding:24px 32px; max-width:1200px; }
+  .card { background:var(--mist); border-radius:12px; padding:18px 20px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 3px; }
+  input, select { width:100%; padding:7px 9px; border:1px solid #C9D6DF; border-radius:6px; font-size:15px; font-family:inherit; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  button { font-family:inherit; font-size:14px; border:0; border-radius:8px; padding:8px 12px; cursor:pointer; }
+  .preset { background:#fff; color:var(--navy); border:1px solid #C9D6DF; }
+  #score { width:100%; margin-top:16px; background:var(--teal); color:#fff; font-size:17px; font-weight:bold; padding:11px; }
+  h2 { margin:0 0 10px; color:var(--navy); font-size:19px; }
+  .gauge { height:22px; background:#fff; border-radius:11px; overflow:hidden; position:relative; }
+  .fill { height:100%; width:0; background:var(--green); transition: width .6s ease; }
+  .cut { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); }
+  .big { font-size:44px; font-weight:bold; margin:6px 0 2px; }
+  .decision { display:inline-block; padding:4px 10px; border-radius:6px; font-weight:bold; color:#fff; }
+  ul { margin:6px 0 0 18px; padding:0; }
+  .note { background:#fff; border-radius:10px; padding:14px 16px; font-size:17px; line-height:1.45; min-height:80px; }
+  .badge { display:inline-block; font-size:12px; color:var(--muted); margin-top:8px; }
+  .muted { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Which shoppers should get a retention voucher?</h1>
+  <p>LightGBM churn model + SHAP reasons + a plain-English note from Claude (Generative AI) · John Richell Rodriguez · AIM Capstone</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Customer</h2>
+    <div class="presets">
+      <button class="preset" id="p-risk">New shopper, complained</button>
+      <button class="preset" id="p-far">Provincial, far away</button>
+      <button class="preset" id="p-loyal">Loyal shopper</button>
+    </div>
+    <div class="row">
+      <div><label for="Tenure">Months on platform</label><input id="Tenure" type="number" min="0" value="1"></div>
+      <div><label for="Complain">Complaint last month</label><select id="Complain"><option value="1">Yes</option><option value="0">No</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="NumberOfAddress">Saved addresses</label><input id="NumberOfAddress" type="number" min="1" value="6"></div>
+      <div><label for="CityTier">City tier (1 = metro)</label><select id="CityTier"><option>1</option><option>2</option><option selected>3</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="WarehouseToHome">Warehouse distance (km)</label><input id="WarehouseToHome" type="number" min="0" value="29"></div>
+      <div><label for="OrderCount">Orders last month</label><input id="OrderCount" type="number" min="0" value="2"></div>
+    </div>
+    <div class="row">
+      <div><label for="CashbackAmount">Cashback (coins)</label><input id="CashbackAmount" type="number" min="0" value="146"></div>
+      <div><label for="DaySinceLastOrder">Days since last order</label><input id="DaySinceLastOrder" type="number" min="0" value="2"></div>
+    </div>
+    <label for="PreferedOrderCat">Main category</label>
+    <select id="PreferedOrderCat"><option>Mobile Phone</option><option>Laptop &amp; Accessory</option><option>Fashion</option><option>Grocery</option><option>Others</option></select>
+    <button id="score">Score this customer</button>
+  </section>
+  <section>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Churn risk</h2>
+      <div class="big" id="prob">–</div>
+      <div class="gauge"><div class="fill" id="fill"></div><div class="cut" id="cut"></div></div>
+      <p class="muted" id="cutlabel"></p>
+      <span class="decision" id="decision" style="display:none"></span>
+      <p style="margin:12px 0 0"><b>Top reasons (SHAP)</b></p>
+      <ul id="drivers"><li class="muted">Score a customer to see the reasons.</li></ul>
+    </div>
+    <div class="card">
+      <h2>Note for the retention team (Generative AI)</h2>
+      <div class="note" id="note"><span class="muted">The explanation appears here.</span></div>
+      <span class="badge" id="source"></span>
+    </div>
+  </section>
+</main>
+<script>
+const fields = ["Tenure","Complain","NumberOfAddress","CityTier","WarehouseToHome","OrderCount","CashbackAmount","DaySinceLastOrder","PreferedOrderCat"];
+const presets = {
+  "p-risk":  {Tenure:1, Complain:1, NumberOfAddress:6, CityTier:3, WarehouseToHome:29, OrderCount:2, CashbackAmount:146, DaySinceLastOrder:2, PreferedOrderCat:"Mobile Phone"},
+  "p-far":   {Tenure:4, Complain:1, NumberOfAddress:3, CityTier:3, WarehouseToHome:30, OrderCount:2, CashbackAmount:120, DaySinceLastOrder:4, PreferedOrderCat:"Mobile Phone"},
+  "p-loyal": {Tenure:26, Complain:0, NumberOfAddress:2, CityTier:1, WarehouseToHome:9, OrderCount:6, CashbackAmount:260, DaySinceLastOrder:3, PreferedOrderCat:"Grocery"},
+};
+for (const id in presets) document.getElementById(id).onclick = () => {
+  for (const [k, v] of Object.entries(presets[id])) document.getElementById(k).value = v;
+};
+document.getElementById("score").onclick = async () => {
+  const body = {};
+  for (const f of fields) { const v = document.getElementById(f).value; body[f] = f === "PreferedOrderCat" ? v : Number(v); }
+  document.getElementById("note").innerHTML = '<span class="muted">Writing the note…</span>';
+  const r = await fetch("/explain", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const d = await r.json();
+  const pct = Math.round(d.churn_probability * 100);
+  document.getElementById("prob").textContent = pct + "%";
+  document.getElementById("prob").style.color = d.contact_for_retention ? "var(--orange)" : "var(--green)";
+  const fill = document.getElementById("fill");
+  fill.style.width = pct + "%"; fill.style.background = d.contact_for_retention ? "var(--orange)" : "var(--green)";
+  document.getElementById("cut").style.left = (d.threshold * 100) + "%";
+  document.getElementById("cutlabel").textContent = "Voucher cut-off: " + Math.round(d.threshold * 100) + "% (chosen to maximise net value in US$)";
+  const dec = document.getElementById("decision");
+  dec.style.display = "inline-block";
+  dec.textContent = d.contact_for_retention ? "Send retention voucher" : "No voucher needed";
+  dec.style.background = d.contact_for_retention ? "var(--orange)" : "var(--green)";
+  document.getElementById("drivers").innerHTML = d.top_risk_drivers.length
+    ? d.top_risk_drivers.map(x => "<li>" + x + "</li>").join("") : '<li class="muted">No factor raises this customer\'s risk.</li>';
+  document.getElementById("note").textContent = d.explanation;
+  document.getElementById("source").textContent = "Source: " + (d.explanation_source === "template"
+    ? "offline template (no API key set)" : d.explanation_source.startsWith("saved:")
+    ? "Claude (" + d.explanation_source.slice(6) + "), saved answer for this exact prompt" : "Claude live (" + d.explanation_source.slice(4) + ")")
+    + (d.unsupported_numbers.length ? " · check these numbers: " + d.unsupported_numbers.join(", ") : " · number check passed");
+};
+</script>
+</body>
+</html>

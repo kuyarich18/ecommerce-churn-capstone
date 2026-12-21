@@ -1,0 +1,22 @@
+{
+  "key": "ab9b304afd54fed9",
+  "feature": "explain_risk",
+  "model": "claude-opus-5-5",
+  "generated_by": "Claude Opus 5.5 in the development session, answering exactly this system prompt and prompt. No API key was available in the build container, so the answer was saved here; with ANTHROPIC_API_KEY set the app calls the API live instead.",
+  "system": "You write short notes for the customer-retention (CRM) team of a Southeast Asian online marketplace similar to Shopee or Lazada. You are given one customer's churn-risk score and the main factors from a SHAP explanation. Write 3 to 4 plain sentences for a non-technical reader: how risky the customer is, the top reasons in everyday words, and one concrete retention action that fits those reasons (for example a free-shipping voucher, bonus coins, resolving a complaint first, or a second-order welcome voucher). Use only the numbers given to you. Do not invent figures, names or policies. Do not mention SHAP or model internals.",
+  "prompt": "Explain this customer's churn risk to the retention team.\n\nChurn risk score: 0.70 (0 = will stay, 1 = will leave)\nVoucher cut-off: 0.13\nFlagged for retention: yes\nFactors that raise this customer's risk, strongest first:\n- complaint last month (1 = yes) (strong effect)\n- distance from warehouse (km) (strong effect)\n- city tier (1 = metro, 3 = provincial) (moderate effect)\n- main shopping category (moderate effect)\nCustomer details: Tenure=4.0, CityTier=3, WarehouseToHome=30.0, PreferedOrderCat=Mobile Phone, NumberOfAddress=3, Complain=1, OrderCount=2.0, DaySinceLastOrder=4.0, CashbackAmount=120.0",
+  "output": "This shopper has a high churn risk with a score of 0.70, well above the 0.13 cut-off, so they should get a retention offer this month. The biggest reason is the complaint they filed last month, followed by delivery: they live 30 km from the warehouse in a provincial (tier 3) city and mostly buy mobile phones, a category where shoppers often switch apps. First make sure the complaint is fully resolved, then send a free-shipping voucher so their next order feels faster and cheaper.",
+  "offline_template_output": "This customer has a high churn risk (70%), above the 13% cut-off. Main reasons: the customer filed a complaint last month; lives far from the warehouse (slow, costly delivery); lives outside the main cities. Suggested action: resolve the complaint first (fast refund or return), then follow up.",
+  "customer": {
+    "Tenure": 4,
+    "Complain": 1,
+    "NumberOfAddress": 3,
+    "CityTier": 3,
+    "WarehouseToHome": 30,
+    "OrderCount": 2,
+    "CashbackAmount": 120,
+    "DaySinceLastOrder": 4,
+    "PreferedOrderCat": "Mobile Phone"
+  },
+  "unsupported_numbers": []
+}

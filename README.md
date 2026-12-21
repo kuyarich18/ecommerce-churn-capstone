@@ -23,6 +23,37 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 | **Report** | [`reports/final_report.md`](reports/final_report.md) (also [PDF](reports/final_report.pdf)) |
 | **Decks** | Technical: [`presentations/technical_deck.slides.html`](presentations/technical_deck.slides.html) (also [PDF](presentations/technical_deck.pdf)) · Business: [`presentations/business_deck.pptx`](presentations/business_deck.pptx) |
 
+## For assessors
+
+**Start here:** the [final report (PDF)](reports/final_report.pdf) holds all written answers. Every rubric step maps to:
+
+| Rubric step | Where to look |
+|---|---|
+| 1. Problem understanding and framing | Report §1 · [`notebooks/01_problem_framing_and_data.ipynb`](notebooks/01_problem_framing_and_data.ipynb) |
+| 2. Data collection and understanding | Report §2 · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
+| 3. Preprocessing, EDA, feature engineering | Report §3 · [`notebooks/02_eda_feature_engineering.ipynb`](notebooks/02_eda_feature_engineering.ipynb) · [`src/churn/features.py`](src/churn/features.py) · [`src/churn/selection.py`](src/churn/selection.py) |
+| 4. Model implementation and comparison | Report §4 · [`notebooks/03_modelling_and_evaluation.ipynb`](notebooks/03_modelling_and_evaluation.ipynb) · [`src/churn/train.py`](src/churn/train.py) · [`models/`](models/) |
+| 5. Critical thinking, ethical AI, bias audit | Report §5 · [`notebooks/04_explainability_and_fairness.ipynb`](notebooks/04_explainability_and_fairness.ipynb) · [`src/churn/explain.py`](src/churn/explain.py) · [`src/churn/fairness.py`](src/churn/fairness.py) |
+| 6. Presentations | [Technical deck (PDF)](presentations/technical_deck.pdf) · [Business deck (PPTX)](presentations/business_deck.pptx) |
+| 7. GitHub repository | This repo: `src/`, `notebooks/`, `data/`, `models/`, `requirements.txt`, tests and CI (green) |
+| 8. Deployment and MLOps (optional) | [`app/main.py`](app/main.py) (FastAPI + demo page) · [`Dockerfile`](Dockerfile) · [CI](.github/workflows/ci.yml) · report §8 (monitoring plan) |
+| 9. Generative AI (optional) | **[`docs/GENAI.md`](docs/GENAI.md)** · [`src/churn/genai.py`](src/churn/genai.py) · prompts and outputs in [`docs/genai/examples/`](docs/genai/examples/) · [`tests/test_genai.py`](tests/test_genai.py) · **[demo video](docs/demo.mp4)** |
+
+**Demo** ([MP4, 24 s](docs/demo.mp4)): the model scores a shopper, SHAP gives the reasons, and Claude writes a note for the retention team.
+
+![Demo: churn score, SHAP reasons and a Claude-written note](docs/demo.gif)
+
+**Quick check in 3 commands** (Python 3.11+; the trained models are committed, so no retraining is needed):
+
+```bash
+pip install -r requirements.txt && pip install -e .
+pytest -q                 # 12 tests, including the GenAI number check
+make app                  # open http://localhost:8000, click a preset, then "Score this customer"
+```
+
+Full rebuild (downloads the Kaggle data, ~6 min): `make data && make run`. The GenAI note works without an API key
+(it uses saved Claude answers); set `ANTHROPIC_API_KEY` or run `ant auth login` to call Claude live.
+
 ## Highlights
 
 * **I found and fixed a data-leakage trap.** 75% of rows are near-copies of another customer. A random split reports
@@ -69,7 +100,8 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 │   ├── figures/              # 24 figures
 │   └── tables/               # every table as CSV
 ├── presentations/            # technical deck (HTML + PDF), business deck (PPTX) and its build script
-├── app/main.py               # FastAPI service (optional Step 8)
+├── app/                      # FastAPI service + demo page (optional Step 8); /explain uses GenAI (Step 9)
+├── docs/                     # GENAI.md, GenAI prompt/output examples, demo video (MP4 + GIF)
 ├── tests/                    # unit tests on synthetic data with the real schema
 ├── scripts/                  # helper scripts (offline slides, report HTML/PDF)
 ├── Dockerfile · Makefile · requirements.txt · pyproject.toml · .github/workflows/ci.yml
@@ -93,7 +125,7 @@ Then open the notebooks (`jupyter lab notebooks/`) or rebuild the decks (`make s
 ## Serve the model (optional Step 8)
 
 ```bash
-make app             # http://localhost:8000/docs
+make app             # demo page: http://localhost:8000  ·  API docs: http://localhost:8000/docs
 curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
      -d '{"Tenure": 1, "Complain": 1, "NumberOfAddress": 6, "CityTier": 3, "WarehouseToHome": 29}'
 # {"churn_probability": 0.99..., "contact_for_retention": true, "threshold": 0.13, "top_risk_drivers": [...]}
@@ -118,9 +150,9 @@ Monitoring, versioning and rollback plan: see Section 8 of the [report](reports/
 
 ## Use of generative AI (optional Step 9)
 
-I used an AI assistant (Claude) as a pair programmer to set up the repository, draft code, notebooks and
-documentation, look up Southeast Asian market figures, review my analysis, and edit the write-up to match my own style. All numbers come from code in this
-repository, and I reviewed the results and conclusions myself. Details are in Section 9 of the report.
+Two uses: Claude as my pair programmer while building the project, and Claude inside the app, writing a plain-English
+note for the retention team (`POST /explain`). Each note gets a check that flags any number that wasn't in the facts we
+sent. Everything is in [`docs/GENAI.md`](docs/GENAI.md): prompts, real outputs, risks and how I verified them.
 
 ## Licence
 

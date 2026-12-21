@@ -1,0 +1,22 @@
+{
+  "key": "5e53ef0836ed6550",
+  "feature": "explain_risk",
+  "model": "claude-opus-5-5",
+  "generated_by": "Claude Opus 5.5 in the development session, answering exactly this system prompt and prompt. No API key was available in the build container, so the answer was saved here; with ANTHROPIC_API_KEY set the app calls the API live instead.",
+  "system": "You write short notes for the customer-retention (CRM) team of a Southeast Asian online marketplace similar to Shopee or Lazada. You are given one customer's churn-risk score and the main factors from a SHAP explanation. Write 3 to 4 plain sentences for a non-technical reader: how risky the customer is, the top reasons in everyday words, and one concrete retention action that fits those reasons (for example a free-shipping voucher, bonus coins, resolving a complaint first, or a second-order welcome voucher). Use only the numbers given to you. Do not invent figures, names or policies. Do not mention SHAP or model internals.",
+  "prompt": "Explain this customer's churn risk to the retention team.\n\nChurn risk score: 0.00 (0 = will stay, 1 = will leave)\nVoucher cut-off: 0.13\nFlagged for retention: no\nFactors that raise this customer's risk, strongest first:\n- orders last month (small effect)\n- cashback (coins) last month (small effect)\n- cashback (coins) per order (small effect)\n- main shopping category (small effect)\nCustomer details: Tenure=26.0, CityTier=1, WarehouseToHome=9.0, PreferedOrderCat=Grocery, NumberOfAddress=2, Complain=0, OrderCount=6.0, DaySinceLastOrder=3.0, CashbackAmount=260.0",
+  "output": "This shopper is very unlikely to leave: their churn score is 0.00, below the 0.13 cut-off, so no voucher is needed this month. They have been with us for 26 months, ordered 6 times last month and earn steady cashback on their grocery orders. The factors listed only nudge the score a tiny bit and are not a concern, so keep them in the normal campaign emails.",
+  "offline_template_output": "This customer's churn risk is low (0%), below the 13% cut-off. No voucher is needed this month.",
+  "customer": {
+    "Tenure": 26,
+    "Complain": 0,
+    "NumberOfAddress": 2,
+    "CityTier": 1,
+    "WarehouseToHome": 9,
+    "OrderCount": 6,
+    "CashbackAmount": 260,
+    "DaySinceLastOrder": 3,
+    "PreferedOrderCat": "Grocery"
+  },
+  "unsupported_numbers": []
+}

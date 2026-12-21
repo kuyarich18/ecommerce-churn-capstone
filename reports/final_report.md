@@ -45,6 +45,22 @@ That's the thread running through this report.
 | Disparate impact (DI) | Compares how often different groups get flagged. Below 0.8 is a warning sign |
 | Equalised odds (EO) | Compares how often the model is *wrong* for different groups. Above 0.1 is a warning sign |
 
+### How to check this submission
+This PDF holds all my written answers. The code, notebooks, models, decks and demo video are in the GitHub repository:
+<https://github.com/kuyarich18/ecommerce-churn-capstone> (also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Code.zip`).
+
+| Rubric step | In this report | In the repository |
+|---|---|---|
+| 1. Problem framing | Section 1 | `notebooks/01_problem_framing_and_data.ipynb` |
+| 2. Data collection and understanding | Section 2 (data dictionary) | `notebooks/01_...`, `reports/tables/data_dictionary.csv` |
+| 3. Preprocessing, EDA, feature engineering | Section 3 | `notebooks/02_eda_feature_engineering.ipynb`, `src/churn/features.py`, `selection.py` |
+| 4. Models and comparison | Section 4 | `notebooks/03_modelling_and_evaluation.ipynb`, `src/churn/train.py`, `models/` |
+| 5. Explainability, limitations, fairness | Section 5 | `notebooks/04_explainability_and_fairness.ipynb`, `src/churn/explain.py`, `fairness.py` |
+| 6. Presentations | Section 6 | `presentations/` (technical deck PDF/HTML, business deck PPTX) |
+| 7. GitHub repository | Section 7 | `README.md` ("For assessors"), `requirements.txt`, CI |
+| 8. Deployment and MLOps (optional) | Section 8 | `app/`, `Dockerfile`, `.github/workflows/ci.yml` |
+| 9. Generative AI (optional) | Section 9 | `docs/GENAI.md`, `src/churn/genai.py`, `docs/genai/examples/`, `docs/demo.mp4` |
+
 ---
 
 ## Executive summary
@@ -492,6 +508,7 @@ Look at the marital-status table: forcing demographic parity makes the *selectio
 ## 6. Presentations
 * Technical deck (for data science peers): `presentations/technical_deck.slides.html` (Jupyter/reveal.js slides, opens in any browser) and `presentations/technical_deck.pdf`. Source: `notebooks/05_technical_slides.ipynb`.
 * Business deck (for managers, non-technical): `presentations/business_deck.pptx`.
+* Both decks are also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Technical_Deck.pdf` and `..._Business_Deck.pptx`.
 
 ## 7. Repository and reproducibility
 Repository: <https://github.com/kuyarich18/ecommerce-churn-capstone>. See `README.md` for set-up.
@@ -500,7 +517,7 @@ in about 6 minutes on a 4-core laptop. The unit tests (`pytest`) use synthetic d
 Actions CI doesn't need the Kaggle file.
 
 ## 8. Optional: deployment and MLOps
-* **Local API:** a FastAPI app (`app/main.py`) with `/health` and `/predict`. It returns the churn probability, the
+* **Local API:** a FastAPI app (`app/main.py`) with `/health`, `/predict`, `/explain` (adds the GenAI note, Section 9) and a demo page at `/`. It returns the churn probability, the
   voucher decision and the top 3 SHAP reasons. Run `make app`, then open <http://localhost:8000/docs>.
 * **Container:** `Dockerfile` (`make docker`).
 * **CI:** GitHub Actions runs `ruff` and `pytest` on every push (`.github/workflows/ci.yml`).
@@ -512,11 +529,44 @@ Actions CI doesn't need the Kaggle file.
   and roll back to it if live PR-AUC drops more than 0.05 below the validation figure.
 
 ## 9. Use of generative AI
-I used an AI assistant (Claude) as a pair programmer. It helped me set up the repository structure, draft code and
-documentation, look up Southeast Asian market figures, review my analysis, and edit the write-up to match my own
-writing style. Every number in this report comes from
-code that runs in the repository, and every market figure has a source listed below. The near-duplicate leakage finding
-came from an explicit check of train/test overlap. I reviewed all the results and conclusions myself.
+
+Full write-up: [`docs/GENAI.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md) · Demo video: [`docs/demo.mp4`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4)
+(also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Demo.mp4`).
+
+I used Generative AI in two ways: as a **pair programmer** while building the project, and as a **feature inside the
+product**.
+
+**The feature: a plain-English note for the retention team.** A score like "0.70" and a SHAP list like
+`Complain (+3.86)` mean nothing to a CRM agent. So `POST /explain` in the FastAPI app ([`src/churn/genai.py`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/src/churn/genai.py),
+[`app/main.py`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/app/main.py)) sends Claude (`claude-opus-5-5`) a short fact sheet: the score, the cut-off, the top SHAP
+factors and the shopper's own values. Claude writes 3 to 4 sentences with one action that fits the reason. No customer
+ID, name, gender or marital status is sent.
+
+![GenAI demo](figures/25_genai_demo.png)
+
+| Example (all in [`docs/genai/examples/`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/genai/examples)) | Score | Claude's suggested action |
+|---|---|---|
+| New shopper (1 month), 6 addresses, complained | 1.00 | Fix the complaint first, then a small second-order voucher |
+| Provincial shopper, 30 km from the warehouse, complained | 0.70 | Resolve the complaint, then a free-shipping voucher |
+| Loyal grocery shopper, 26 months | 0.00 | No voucher needed |
+| EDA summary for a manager (`summarize_eda`) | – | 5 plain bullet points from `results.json` |
+
+**Guardrails.** The system prompt says to use only the numbers given. On top of that, `unsupported_numbers()` flags any
+number in Claude's answer that wasn't in the facts, and the app shows the result ("number check passed"). Without an API
+key, the app uses a saved Claude answer for the exact same prompt, then a plain template. So it runs offline, in CI and
+in the demo, and every note is labelled with where it came from. The build environment had no API key, so the saved
+answers were written by Claude Opus 5.5 in my development session from the exact prompts stored with them. With
+`ANTHROPIC_API_KEY` set (or `ant auth login`), the app calls the API live. Tests: [`tests/test_genai.py`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/tests/test_genai.py).
+
+**Limits.** The number check can't catch a wrong *meaning*. For example, it's easy to misread `DaySinceLastOrder -0.18`
+as "recent orders go with staying" when it says the opposite. So a person still needs to spot-check notes, the same way a
+team lead samples calls for QA. The voucher decision itself never depends on the LLM, only the wording does.
+
+**As a pair programmer**, the AI assistant (Claude) helped me set up the repository, draft code, notebooks and
+documentation, look up Southeast Asian market figures, review my analysis, and edit the write-up in my own style. Every
+number in this report comes from code in the repository, every market figure has a source below, and the near-duplicate
+leakage finding came from an explicit check of train/test overlap. I reviewed the results and conclusions myself.
+[`docs/GENAI.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md) has the full table of what the assistant did and what I checked.
 
 ## References
 * Kaggle dataset: Ankit Verma, *E-commerce Customer Churn Analysis and Prediction*. <https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction>

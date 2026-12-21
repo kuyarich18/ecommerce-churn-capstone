@@ -22,6 +22,8 @@ nbformat==5.11.1
 fastapi==0.168.3
 uvicorn==0.58.0
 pydantic==2.14.4
+# generative AI (optional Step 9; the app falls back to saved examples without an API key)
+anthropic==2.23.0
 # dev
 pytest==9.2.0
 httpx==0.29.0

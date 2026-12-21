@@ -1,0 +1,12 @@
+{
+  "key": "ee8a9c515708043b",
+  "feature": "summarize_eda",
+  "model": "claude-opus-5-5",
+  "generated_by": "Claude Opus 5.5 in the development session, answering exactly this system prompt and prompt. No API key was available in the build container, so the answer was saved here; with ANTHROPIC_API_KEY set the app calls the API live instead.",
+  "system": "You summarise exploratory data analysis results for a non-technical manager at a Southeast Asian online marketplace. Write 5 short bullet points in plain English. Use only the numbers in the facts provided, copied exactly. Do not add any number that is not in the facts.",
+  "prompt": "Summarise these findings for a manager.\n\nCustomers after removing exact duplicates: 5073\nChurn rate in training data: 16.5%\nCustomers in near-duplicate groups: 3830 of 5073\nStrongest correlations with churn (Spearman): Tenure -0.40, Complain +0.25, DaySinceLastOrder -0.18, CashbackAmount -0.16, NumberOfDeviceRegistered +0.11\nFinal model test ROC-AUC: 0.956\nFinal model test PR-AUC: 0.802",
+  "output": "- After removing exact duplicates there are 5073 customers, and 16.5% of them churned in the training data.\n- 3830 of the 5073 customers sit in near-duplicate groups, so the data was split by group to keep the test honest.\n- Time on the platform matters most: Tenure has the strongest link to churn (-0.40), so newer customers leave more often.\n- Complaints go with more churn (+0.25). More cashback goes with staying (-0.16), and, oddly, customers whose last order was longer ago churn slightly less (DaySinceLastOrder -0.18).\n- On customers it never saw, the final model ranks churners well: ROC-AUC 0.956 and PR-AUC 0.802.",
+  "offline_template_output": null,
+  "customer": null,
+  "unsupported_numbers": []
+}
