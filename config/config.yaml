@@ -27,11 +27,18 @@ model_selection:
   primary_metric: roc_auc
 
 # Business assumptions for the retention-campaign ROI (Step 1 KPIs).
-# Placeholder values: replace with real company figures if available.
+# Context: a Philippine / Southeast Asian marketplace (Shopee- or Lazada-style platform), values in PHP.
+# Sources (see reports/final_report.md, Section 1):
+#   Shopee PH FY2025: 11 orders per shopper per year, average order value PHP 316 (Cube Asia, 2026)
+#   Sea Ltd FY2025: marketplace revenue US$14.5B on GMV US$127.4B -> take rate ~11.4%
 business:
-  customer_annual_value: 250.0     # revenue kept when a churner is retained (currency units)
-  offer_cost: 20.0                 # cost of one retention offer (voucher/cashback)
-  offer_success_rate: 0.30         # share of contacted true churners who stay
+  currency: PHP
+  orders_per_year: 11
+  average_order_value: 316.0
+  take_rate: 0.114
+  customer_annual_value: 396.0     # 11 x 316 x 11.4% = platform revenue kept when a churner is retained
+  offer_cost: 50.0                 # platform-funded retention voucher (e.g. PHP 50 off / free-shipping voucher)
+  offer_success_rate: 0.30         # share of contacted true churners who stay (assumption; measure in a pilot)
   customers_per_year: 100000       # customer base used to scale the ROI estimate
 
 paths:

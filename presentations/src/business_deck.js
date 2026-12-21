@@ -29,7 +29,7 @@ const HEX = THEME.colors;
 const m = R.test_metrics_at_threshold;
 const b = R.business;
 const pct = (x) => `${Math.round(x * 100)}%`;
-const k = (x) => `${x < 0 ? "−" : "+"}${Math.round(Math.abs(x) / 1000)}k`;
+const k = (x) => `${x < 0 ? "−" : "+"}₱${Math.round(Math.abs(x) / 1000)}k`;
 const recall = pct(m.recall), precision = pct(m.precision), contact = pct(b.test.contact_rate);
 const annual = b.annual_net_value_estimate, everyone = b.annual_contact_everyone;
 
@@ -43,7 +43,7 @@ async function icon(Comp, color, size = 256) {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
   pres.title = "Keeping the customers we are about to lose";
-  pres.author = "Rich";
+  pres.author = "John Richell Rodriguez";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
@@ -59,7 +59,7 @@ async function icon(Comp, color, size = 256) {
     title: "CONTENT", background: { color: C.background1 },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.75, fontSize: 24, bold: true, color: C.text2, valign: "middle", align: "left", fontFace: THEME.headFontFace }, text: "Title" } },
-      { text: { text: "AIM Capstone · E-commerce churn", options: { x: 0.5, y: 5.2, w: 5, h: 0.3, fontSize: 10, color: C.accent5 } } },
+      { text: { text: "AIM Capstone · Marketplace churn (PH / SEA) · John Richell Rodriguez", options: { x: 0.5, y: 5.2, w: 5, h: 0.3, fontSize: 10, color: C.accent5 } } },
     ],
     slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 10, color: HEX.accent5, align: "right" },
   });
@@ -87,27 +87,27 @@ async function icon(Comp, color, size = 256) {
   // ---------- 1 · title ----------
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
-  s.addText("Keeping the customers we are about to lose", { placeholder: "title" });
-  s.addText("A churn-risk model that tells the retention team who to contact each month\nAIM Capstone · Business deck · Rich", { placeholder: "body" });
-  s.addNotes("Purpose: approve a 3-month pilot of model-targeted retention offers.");
+  s.addText("Keeping shoppers from switching apps", { placeholder: "title" });
+  s.addText("A churn-risk model that tells a Shopee- or Lazada-style marketplace who should get a retention voucher each month\nAIM Capstone · Business deck · John Richell Rodriguez", { placeholder: "body" });
+  s.addNotes("Purpose: approve a 3-month pilot of model-targeted retention vouchers, timed with the 11.11 / 12.12 / payday campaigns. Context: in SEA, Shopee, Lazada and TikTok Shop hold about 99% of platform GMV (Momentum Works 2026), so a shopper who leaves usually just moves to another app.");
 
   // ---------- 2 · executive summary ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Opening" });
-  s.addText("Target the right 20% and retention pays for itself", { placeholder: "title" });
+  s.addText("Vouchers for the right 20% pay for themselves", { placeholder: "title" });
   const stats = [
-    ["1 in 6", "customers leave us today", C.accent2],
-    [recall, "of leavers are caught by the model", C.accent1],
-    [k(annual), "net value a year per 100k customers", C.accent4],
+    ["1 in 6", "shoppers stop buying and likely move to another app", C.accent2],
+    [recall, "of these leavers are flagged by the model", C.accent1],
+    [k(annual), "net platform value a year per 100k customers", C.accent4],
   ];
   stats.forEach(([big, label, col], i) => {
     const x = 0.5 + i * 3.05;
     card(s, `stat card ${i + 1}`, x, 1.3, 2.85, 2.2);
-    txt(s, big, { x: x + 0.25, y: 1.5, w: 2.4, h: 1.1, fontSize: 54, bold: true, color: col, fontFace: THEME.headFontFace, objectName: `stat ${i + 1}` });
+    txt(s, big, { x: x + 0.25, y: 1.5, w: 2.4, h: 1.1, fontSize: i === 2 ? 42 : 54, bold: true, color: col, fontFace: THEME.headFontFace, objectName: `stat ${i + 1}` });
     txt(s, label, { x: x + 0.25, y: 2.65, w: 2.4, h: 0.7, fontSize: 15, color: C.text1, valign: "top", objectName: `stat label ${i + 1}` });
   });
   txt(s, [
     { text: "Recommendation: ", options: { bold: true, color: C.text2 } },
-    { text: `run a 3-month pilot that sends retention offers only to the ${contact} of customers the model flags, and measure the real uplift against a control group.`, options: { color: C.text1 } },
+    { text: `run a 3-month pilot that sends retention vouchers only to the ${contact} of customers the model flags, timed before 11.11, 12.12 and payday sales, and compare against a control group.`, options: { color: C.text1 } },
   ], { x: 0.5, y: 3.8, w: 9, h: 0.9, fontSize: 16, valign: "top", objectName: "recommendation" });
 
   // ---------- 3 · the problem ----------
@@ -126,7 +126,7 @@ async function icon(Comp, color, size = 256) {
   const facts = [
     ["31%", "churn after a complaint, vs 11% without"],
     ["26%", "churn among mobile-phone shoppers, vs 4% for grocery"],
-    ["22%", "churn in tier-3 cities, vs 14% in tier-1"],
+    ["22%", "churn in tier-3 cities (think provinces), vs 14% in tier-1"],
   ];
   facts.forEach(([big, label], i) => {
     const y = 1.3 + i * 1.25;
@@ -140,10 +140,10 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The solution" });
   s.addText("How it works: a monthly risk score for every customer", { placeholder: "title" });
   const steps = [
-    [I.users, "Customer data", "Last month's orders, complaints, delivery, app use, cashback"],
+    [I.users, "Customer data", "Last month's orders, vouchers used, complaints, delivery distance, Coins cashback"],
     [I.chart, "Risk score", "A machine-learning model scores each customer from 0 to 100% churn risk"],
-    [I.list, "Contact list", `Customers above the cut-off (about ${contact} of the base) go to the retention team`],
-    [I.gift, "Tailored offer", "The top reasons for each customer guide the offer: fix the complaint, faster delivery, voucher"],
+    [I.list, "Contact list", `Customers above the cut-off (about ${contact} of the base) go to the CRM / voucher team`],
+    [I.gift, "Tailored offer", "Each customer's top reasons pick the action: free shipping, bonus Coins, fix the complaint"],
   ];
   steps.forEach(([ic, head, body], i) => {
     const x = 0.5 + i * 2.3;
@@ -159,8 +159,8 @@ async function icon(Comp, color, size = 256) {
   s.addText("Tested on 1,002 customers the model had never seen", { placeholder: "title" });
   const perf = [
     [recall, "of customers who left were on the contact list", `${b.test.tp} of ${b.test.tp + b.test.fn} leavers`],
-    [precision, "of offers went to customers who really were leaving", `${b.test.fp} offers to customers who stayed`],
-    [contact, "of customers contacted", `${b.test.contacted} of 1,002 customers`],
+    [precision, "of vouchers went to customers who really were leaving", `${b.test.fp} vouchers to customers who stayed`],
+    [contact, "of customers get a voucher", `${b.test.contacted} of 1,002 customers`],
   ];
   perf.forEach(([big, label, foot], i) => {
     const x = 0.5 + i * 3.05;
@@ -172,39 +172,39 @@ async function icon(Comp, color, size = 256) {
   s.addImage({ data: I.search, x: 0.55, y: 3.95, w: 0.4, h: 0.4, objectName: "honest test icon", altText: "magnifier" });
   txt(s, [
     { text: "Honest testing. ", options: { bold: true, color: C.text2 } },
-    { text: "The raw data contains many near-copies of the same customer. Ignoring that would have made the model look much better than it is (99% vs 94% ranking accuracy). All figures here use the honest test.", options: { color: C.text1 } },
+    { text: "The data has many near-copies of the same customer. If I ignored that, the model would look much better than it is (99% vs 94% ranking accuracy). All figures here use the honest test.", options: { color: C.text1 } },
   ], { x: 1.1, y: 3.85, w: 8.4, h: 0.9, fontSize: 13, valign: "top", objectName: "honest testing note" });
 
   // ---------- 6 · the money ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The solution" });
-  s.addText("Targeted offers turn a loss into a profit", { placeholder: "title" });
-  s.addChart(pres.charts.BAR, [{ name: "Net value per year (k)", labels: ["Offer to everyone", "Do nothing", "Model-targeted offers"], values: [Math.round(everyone / 1000), 0, Math.round(annual / 1000)] }], {
+  s.addText("Targeted vouchers turn a loss into a profit", { placeholder: "title" });
+  s.addChart(pres.charts.BAR, [{ name: "Net value per year (k)", labels: ["Voucher to everyone", "Do nothing", "Model-targeted vouchers"], values: [Math.round(everyone / 1000), 0, Math.round(annual / 1000)] }], {
     x: 0.4, y: 1.15, w: 5.6, h: 3.9, barDir: "col", chartColors: [HEX.accent2, HEX.accent5, HEX.accent4], barGapWidthPct: 60,
-    showTitle: true, title: "Net value per year for 100,000 customers (thousands)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: HEX.dk1, dataLabelFormatCode: '+#,##0"k";−#,##0"k";0', dataLabelFontFace: "+mn-lt",
+    showTitle: true, title: "Net value per year, 100k customers (₱ thousands)", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: HEX.dk1, dataLabelFormatCode: '"+₱"#,##0"k";"−₱"#,##0"k";"₱0"', dataLabelFontFace: "+mn-lt",
     catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
-    valAxisMinVal: -900, valAxisMaxVal: 900, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
+    valAxisMinVal: -3600, valAxisMaxVal: 1400, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
     catAxisLabelPos: "low",
   });
   card(s, "assumptions card", 6.3, 1.3, 3.2, 3.6);
-  txt(s, "How we calculated it", { x: 6.5, y: 1.45, w: 2.8, h: 0.4, fontSize: 15, bold: true, color: C.text2, objectName: "assumptions title" });
+  txt(s, "How I calculated it (PHP)", { x: 6.5, y: 1.45, w: 2.8, h: 0.4, fontSize: 15, bold: true, color: C.text2, objectName: "assumptions title" });
   txt(s, [
-    { text: "A kept customer is worth 250 a year", options: { bullet: true, breakLine: true } },
-    { text: "Each offer costs 20", options: { bullet: true, breakLine: true } },
-    { text: "30% of contacted leavers stay", options: { bullet: true, breakLine: true } },
-    { text: "Placeholders: replace with our real figures. The result holds across a wide range of cut-offs.", options: { bullet: true } },
+    { text: "A kept shopper earns the platform ₱396 a year: 11 orders × ₱316 × 11.4% take rate", options: { bullet: true, breakLine: true } },
+    { text: "Each voucher costs ₱50", options: { bullet: true, breakLine: true } },
+    { text: "30% of leavers who get one stay", options: { bullet: true, breakLine: true } },
+    { text: "Sources: Cube Asia 2026, Sea Ltd FY2025. Voucher cost and 30% are my estimates", options: { bullet: true } },
   ], { x: 6.5, y: 1.9, w: 2.85, h: 2.9, fontSize: 13, color: C.text1, valign: "top", paraSpaceAfter: 6, objectName: "assumptions list" });
 
   // ---------- 7 · why customers leave ----------
   pres.addSection({ title: "Insights" });
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
-  s.addText("Five reasons customers leave, and what we can do", { placeholder: "title" });
+  s.addText("Five reasons shoppers leave, and the lever for each", { placeholder: "title" });
   const drivers = [
-    [I.home, "Many delivery addresses in a short time", "Flag unstable new accounts; confirm address and offer saved-address help"],
-    [I.user, "Brand-new customers (first 2 months)", "60-day onboarding journey: welcome credit, first-order follow-up"],
-    [I.comment, "A complaint last month", "Fast-track complaint resolution before any voucher"],
-    [I.truck, "Far from the warehouse", "Delivery-speed promise or free shipping for long distances"],
-    [I.phone, "Mobile-phone shoppers, tier-3 cities", "Category accessories bundle; local delivery partners"],
+    [I.home, "Many delivery addresses in a short time", "Likely voucher hunters: verify account, give a second-order voucher, not a big discount"],
+    [I.user, "Brand-new customers (first 2 months)", "Welcome voucher plus a 60-day onboarding: free shipping on the 2nd and 3rd order"],
+    [I.comment, "A complaint last month", "Fast refund or return (Shopee Guarantee style) before any voucher"],
+    [I.truck, "Far from the warehouse", "Free-shipping voucher for Visayas / Mindanao and far-away addresses"],
+    [I.phone, "Mobile-phone shoppers, tier-3 cities", "Bonus Coins on accessories; Shopee Live / affiliate content for gadgets"],
   ];
   drivers.forEach(([ic, head, act], i) => {
     const y = 1.2 + i * 0.78;
@@ -214,14 +214,33 @@ async function icon(Comp, color, size = 256) {
     txt(s, act, { x: 5.15, y, w: 4.25, h: 0.6, fontSize: 13, color: C.text1, valign: "middle", objectName: `action ${i + 1}` });
   });
 
+  // ---------- 7b · when to reach them ----------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
+  s.addText("Reach them just before the big sale days", { placeholder: "title" });
+  const cal = [
+    ["9.9", "Sep"], ["10.10", "Oct"], ["11.11", "Nov"], ["12.12", "Dec"], ["15 / 30", "Every payday"],
+  ];
+  cal.forEach(([day, when], i) => {
+    const x = 0.5 + i * 1.84;
+    card(s, `campaign card ${i + 1}`, x, 1.3, 1.64, 1.3, i === 4 ? C.background2 : C.accent1);
+    txt(s, day, { x: x + 0.1, y: 1.4, w: 1.44, h: 0.7, fontSize: 28, bold: true, align: "center", color: i === 4 ? C.accent1 : C.background1, fontFace: THEME.headFontFace, objectName: `campaign ${i + 1}` });
+    txt(s, when, { x: x + 0.1, y: 2.1, w: 1.44, h: 0.35, fontSize: 13, align: "center", color: i === 4 ? C.text1 : C.background1, objectName: `campaign label ${i + 1}` });
+  });
+  txt(s, [
+    { text: "Why timing matters: ", options: { bold: true, color: C.text2 } },
+    { text: "shoppers already plan to buy on these days. On Shopee PH 9.9 in 2025, local sellers sold 11 million items in one day. A voucher sent 3 to 5 days before lands when the shopper is choosing which app to open.", options: { color: C.text1, breakLine: true } },
+    { text: "Cheapest channel first: ", options: { bold: true, color: C.text2 } },
+    { text: "push notifications, Shopee Live and affiliate content cost less than a voucher, so medium-risk shoppers get those, and the ₱50 voucher goes to the highest risk.", options: { color: C.text1 } },
+  ], { x: 0.5, y: 2.9, w: 9, h: 2.0, fontSize: 14, valign: "top", paraSpaceAfter: 8, objectName: "timing note" });
+
   // ---------- 8 · fair and trustworthy ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
   s.addText("Fair and explainable by design", { placeholder: "title" });
   const fair = [
     [I.balance, "We checked fairness", "Gender, marital status and city tier. Gender and marital status are not used to score customers."],
-    [I.eye, "What we found", "Male leavers were missed more often than female leavers (76% vs 89% caught)."],
+    [I.eye, "What we found", "Male leavers were missed more often than female leavers (74% vs 89% caught)."],
     [I.check, "What we fixed", "Re-balancing the training data brought the gap within the accepted limit, with no loss of accuracy."],
-    [I.search, "Every score is explained", "Each flagged customer comes with their top reasons, so agents know why and can act on it."],
+    [I.search, "Every score is explained", "Each flagged shopper comes with their top reasons, so the CRM team knows which voucher to send."],
   ];
   fair.forEach(([ic, head, body], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.25 + Math.floor(i / 2) * 1.85;
@@ -236,10 +255,10 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Decision" });
   s.addText("Risks and how we manage them", { placeholder: "title" });
   const risks = [
-    [I.db, "Data quality", "Public data has copied records, so live results may be lower.", "Pilot on our own recent customers first"],
-    [I.coins, "Cost assumptions", "Offer cost and success rate are estimates.", "Control group measures the real uplift"],
-    [I.shield, "Privacy and fairness", "Personal data and group differences.", "No gender or marital status in scoring; monthly fairness report"],
-    [I.wave, "Model drift", "Behaviour changes with seasons and promotions.", "Monthly accuracy check; roll back if it drops"],
+    [I.db, "Data quality", "Proxy data from a non-PH retailer with copied records; live results may be lower.", "Retrain and pilot on the platform's own recent shoppers"],
+    [I.coins, "Cost assumptions", "Voucher cost and success rate are estimates; seller fees change (e.g. Shopee PH 2026).", "Control group measures the real uplift"],
+    [I.shield, "Privacy and fairness", "Personal data (PH Data Privacy Act) and group gaps.", "No gender or marital status in scoring; monthly fairness report"],
+    [I.wave, "Model drift", "Behaviour shifts a lot around 9.9, 11.11 and 12.12.", "Re-check scores after each mega sale; roll back if accuracy drops"],
   ];
   risks.forEach(([ic, head, risk, act], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.25 + Math.floor(i / 2) * 1.85;
@@ -257,11 +276,11 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Decision" });
   s.addText("Decision: approve a 3-month pilot", { placeholder: "title" });
   s.addText([
-    { text: "Month 1: score all customers; offers to flagged customers in half the regions, the other half as control", options: { bullet: true, breakLine: true } },
-    { text: "Months 2-3: measure churn, revenue kept and offer cost in both groups", options: { bullet: true, breakLine: true } },
-    { text: `Success: at least 20% fewer leavers among flagged customers and positive net value; fairness gaps within limits`, options: { bullet: true, breakLine: true } },
-    { text: "Then: roll out to all regions and refresh the model monthly", options: { bullet: true } },
-  ], { placeholder: "body", fontSize: 16, paraSpaceAfter: 6 });
+    { text: "Month 1: score all shoppers; vouchers in half the regions, the other half is the control", options: { bullet: true, breakLine: true } },
+    { text: "Send vouchers a few days before 11.11, 12.12 and payday sales", options: { bullet: true, breakLine: true } },
+    { text: `Success: 20% fewer leavers, positive peso value, fair across groups`, options: { bullet: true, breakLine: true } },
+    { text: "Then: roll out everywhere and refresh the model monthly", options: { bullet: true } },
+  ], { placeholder: "body", fontSize: 15, paraSpaceAfter: 4 });
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

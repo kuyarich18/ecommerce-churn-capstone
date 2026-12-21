@@ -56,18 +56,19 @@ def confusion(y_test, pred, fig_dir: Path, title: str):
     save(fig, "21_confusion_matrix", fig_dir)
 
 
-def value_curve_plot(curve: pd.DataFrame, best_t: float, fig_dir: Path, per: str = "net_value_per_1000_customers"):
+def value_curve_plot(curve: pd.DataFrame, best_t: float, fig_dir: Path, per: str = "net_value_per_1000_customers",
+                     currency: str = ""):
     fig, ax = plt.subplots(figsize=(7, 3.8))
     ax.plot(curve.threshold, curve[per], color=RETAINED)
     ax.axvline(best_t, color=CHURNED, linestyle="--", linewidth=1)
     ax.axvline(0.5, color=TEXT2, linestyle=":", linewidth=1)
     ax.axhline(0, color=TEXT2, linewidth=0.8)
     best = curve.loc[(curve.threshold - best_t).abs().idxmin(), per]
-    ax.annotate(f"chosen threshold {best_t:.2f}\n{best:,.0f} per 1,000 customers", (best_t, best),
+    ax.annotate(f"chosen threshold {best_t:.2f}\n{currency} {best:,.0f} per 1,000 customers".replace("  ", " "), (best_t, best),
                 xytext=(0.32, 0.35), textcoords="axes fraction", fontsize=9, color=TEXT2,
                 arrowprops={"arrowstyle": "-", "color": TEXT2, "linewidth": 0.8})
     ax.set_xlabel("Decision threshold (contact customer if churn score >= threshold)")
-    ax.set_ylabel("Net campaign value per 1,000 customers")
+    ax.set_ylabel(f"Net campaign value per 1,000 customers ({currency})" if currency else "Net campaign value per 1,000 customers")
     ax.set_title("Business value of the retention campaign vs threshold (test set)")
     save(fig, "22_value_curve", fig_dir)
 

@@ -170,7 +170,7 @@
       "test_precision": 0.7603,
       "test_accuracy": 0.9052,
       "test_brier": 0.0781,
-      "fit_seconds": 18.2
+      "fit_seconds": 15.2
     },
     {
       "model": "XGBoost",
@@ -183,7 +183,7 @@
       "test_precision": 0.6906,
       "test_accuracy": 0.8982,
       "test_brier": 0.0746,
-      "fit_seconds": 14.0
+      "fit_seconds": 12.5
     },
     {
       "model": "Random Forest",
@@ -196,7 +196,7 @@
       "test_precision": 0.7083,
       "test_accuracy": 0.8792,
       "test_brier": 0.0806,
-      "fit_seconds": 70.6
+      "fit_seconds": 61.1
     },
     {
       "model": "Logistic Regression",
@@ -209,7 +209,7 @@
       "test_precision": 0.4891,
       "test_accuracy": 0.8234,
       "test_brier": 0.128,
-      "fit_seconds": 2.3
+      "fit_seconds": 2.0
     },
     {
       "model": "SVM (RBF)",
@@ -222,7 +222,7 @@
       "test_precision": 0.7092,
       "test_accuracy": 0.8882,
       "test_brier": 0.0856,
-      "fit_seconds": 48.7
+      "fit_seconds": 40.0
     },
     {
       "model": "Decision Tree",
@@ -235,7 +235,7 @@
       "test_precision": 0.4899,
       "test_accuracy": 0.8234,
       "test_brier": 0.1297,
-      "fit_seconds": 1.7
+      "fit_seconds": 1.5
     },
     {
       "model": "Baseline (majority)",
@@ -248,11 +248,11 @@
       "test_precision": 0.0,
       "test_accuracy": 0.8293,
       "test_brier": 0.1416,
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     }
   ],
   "final_model": "LightGBM",
-  "threshold": 0.11,
+  "threshold": 0.13,
   "test_metrics_at_0.5": {
     "roc_auc": 0.9558342305824731,
     "pr_auc": 0.802491636840042,
@@ -265,25 +265,25 @@
   "test_metrics_at_threshold": {
     "roc_auc": 0.9558342305824731,
     "pr_auc": 0.802491636840042,
-    "f1": 0.7493261455525606,
-    "recall": 0.8128654970760234,
-    "precision": 0.695,
-    "accuracy": 0.907185628742515,
+    "f1": 0.7445652173913043,
+    "recall": 0.8011695906432749,
+    "precision": 0.6954314720812182,
+    "accuracy": 0.906187624750499,
     "brier": 0.07814072406711887
   },
   "business": {
     "test": {
-      "threshold": 0.11,
-      "contacted": 200,
-      "tp": 139,
-      "fp": 61,
-      "fn": 32,
-      "contact_rate": 0.1996007984031936,
-      "customers_saved": 41.699999999999996,
-      "revenue_saved": 10424.999999999998,
-      "campaign_cost": 4000.0,
-      "net_value": 6424.999999999998,
-      "net_value_per_1000_customers": 6412.175648702593
+      "threshold": 0.13,
+      "contacted": 197,
+      "tp": 137,
+      "fp": 60,
+      "fn": 34,
+      "contact_rate": 0.1966067864271457,
+      "customers_saved": 41.1,
+      "revenue_saved": 16275.6,
+      "campaign_cost": 9850.0,
+      "net_value": 6425.6,
+      "net_value_per_1000_customers": 6412.7744510978055
     },
     "baselines": {
       "contact everyone": {
@@ -294,10 +294,10 @@
         "fn": 0.0,
         "contact_rate": 1.0,
         "customers_saved": 51.3,
-        "revenue_saved": 12825.0,
-        "campaign_cost": 20040.0,
-        "net_value": -7215.0,
-        "net_value_per_1000_customers": -7200.5988023952095
+        "revenue_saved": 20314.8,
+        "campaign_cost": 50100.0,
+        "net_value": -29785.2,
+        "net_value_per_1000_customers": -29725.74850299401
       },
       "do nothing": {
         "threshold": 0.5,
@@ -313,11 +313,15 @@
         "net_value_per_1000_customers": 0.0
       }
     },
-    "annual_net_value_estimate": 641217.5648702593,
-    "annual_contact_everyone": -720059.8802395209,
+    "annual_net_value_estimate": 641277.4451097804,
+    "annual_contact_everyone": -2972574.850299401,
     "assumptions": {
-      "customer_annual_value": 250.0,
-      "offer_cost": 20.0,
+      "currency": "PHP",
+      "orders_per_year": 11,
+      "average_order_value": 316.0,
+      "take_rate": 0.114,
+      "customer_annual_value": 396.0,
+      "offer_cost": 50.0,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     }
@@ -469,33 +473,33 @@
     "summary": [
       {
         "attribute": "Gender",
-        "demographic_parity_diff": 0.0226,
-        "disparate_impact_ratio": 0.8942,
-        "DI 95% CI": "0.70-0.99",
-        "equalized_odds_diff": 0.132,
-        "EO 95% CI": "0.03-0.24",
+        "demographic_parity_diff": 0.0275,
+        "disparate_impact_ratio": 0.8714,
+        "DI 95% CI": "0.69-0.99",
+        "equalized_odds_diff": 0.1511,
+        "EO 95% CI": "0.04-0.26",
         "smallest_group_n": 384,
         "passes_4/5_rule": true,
         "eod_below_0.1": false
       },
       {
         "attribute": "MaritalStatus",
-        "demographic_parity_diff": 0.1291,
-        "disparate_impact_ratio": 0.5386,
-        "DI 95% CI": "0.41-0.69",
+        "demographic_parity_diff": 0.1241,
+        "disparate_impact_ratio": 0.5453,
+        "DI 95% CI": "0.41-0.71",
         "equalized_odds_diff": 0.1349,
-        "EO 95% CI": "0.05-0.29",
+        "EO 95% CI": "0.06-0.29",
         "smallest_group_n": 165,
         "passes_4/5_rule": false,
         "eod_below_0.1": false
       },
       {
         "attribute": "CityTier",
-        "demographic_parity_diff": 0.122,
-        "disparate_impact_ratio": 0.5465,
-        "DI 95% CI": "0.13-0.73",
-        "equalized_odds_diff": 0.25,
-        "EO 95% CI": "0.18-0.34",
+        "demographic_parity_diff": 0.1187,
+        "disparate_impact_ratio": 0.5533,
+        "DI 95% CI": "0.13-0.74",
+        "equalized_odds_diff": 0.2593,
+        "EO 95% CI": "0.19-0.35",
         "smallest_group_n": 34,
         "passes_4/5_rule": false,
         "eod_below_0.1": false
@@ -516,11 +520,11 @@
         },
         {
           "Gender": "Male",
-          "selection_rate": 0.1909,
-          "TPR (recall)": 0.7619,
-          "FPR": 0.0741,
-          "FNR": 0.2381,
-          "precision": 0.678,
+          "selection_rate": 0.1861,
+          "TPR (recall)": 0.7429,
+          "FPR": 0.0721,
+          "FNR": 0.2571,
+          "precision": 0.6783,
           "AUC": 0.9465,
           "n": 618,
           "base_churn_rate": 0.1699
@@ -540,22 +544,22 @@
         },
         {
           "MaritalStatus": "Married",
-          "selection_rate": 0.1507,
+          "selection_rate": 0.1489,
           "TPR (recall)": 0.7742,
-          "FPR": 0.0705,
+          "FPR": 0.0685,
           "FNR": 0.2258,
-          "precision": 0.5854,
+          "precision": 0.5926,
           "AUC": 0.9492,
           "n": 544,
           "base_churn_rate": 0.114
         },
         {
           "MaritalStatus": "Single",
-          "selection_rate": 0.2799,
-          "TPR (recall)": 0.8161,
+          "selection_rate": 0.273,
+          "TPR (recall)": 0.7931,
           "FPR": 0.0534,
-          "FNR": 0.1839,
-          "precision": 0.8659,
+          "FNR": 0.2069,
+          "precision": 0.8625,
           "AUC": 0.9663,
           "n": 293,
           "base_churn_rate": 0.2969
@@ -564,11 +568,11 @@
       "CityTier": [
         {
           "CityTier": "1",
-          "selection_rate": 0.1709,
-          "TPR (recall)": 0.75,
-          "FPR": 0.059,
-          "FNR": 0.25,
-          "precision": 0.7105,
+          "selection_rate": 0.1679,
+          "TPR (recall)": 0.7407,
+          "FPR": 0.0572,
+          "FNR": 0.2593,
+          "precision": 0.7143,
           "AUC": 0.9569,
           "n": 667,
           "base_churn_rate": 0.1619
@@ -586,11 +590,11 @@
         },
         {
           "CityTier": "3",
-          "selection_rate": 0.2691,
-          "TPR (recall)": 0.9138,
+          "selection_rate": 0.2658,
+          "TPR (recall)": 0.8966,
           "FPR": 0.1152,
-          "FNR": 0.0862,
-          "precision": 0.6543,
+          "FNR": 0.1034,
+          "precision": 0.65,
           "AUC": 0.9525,
           "n": 301,
           "base_churn_rate": 0.1927
@@ -601,11 +605,11 @@
       "Gender": [
         {
           "index": "Original (single threshold)",
-          "recall": 0.8129,
-          "precision": 0.695,
-          "DP diff": 0.0226,
-          "DI ratio": 0.8942,
-          "EO diff": 0.132,
+          "recall": 0.8012,
+          "precision": 0.6954,
+          "DP diff": 0.0275,
+          "DI ratio": 0.8714,
+          "EO diff": 0.1511,
           "roc_auc": 0.9558
         },
         {
@@ -629,9 +633,9 @@
         {
           "index": "Pre-processing: reweighing",
           "recall": 0.7895,
-          "precision": 0.7068,
-          "DP diff": 0.0161,
-          "DI ratio": 0.9199,
+          "precision": 0.7105,
+          "DP diff": 0.0177,
+          "DI ratio": 0.9119,
           "EO diff": 0.0961,
           "roc_auc": 0.9558
         }
@@ -639,10 +643,10 @@
       "MaritalStatus": [
         {
           "index": "Original (single threshold)",
-          "recall": 0.8129,
-          "precision": 0.695,
-          "DP diff": 0.1291,
-          "DI ratio": 0.5386,
+          "recall": 0.8012,
+          "precision": 0.6954,
+          "DP diff": 0.1241,
+          "DI ratio": 0.5453,
           "EO diff": 0.1349,
           "roc_auc": 0.9558
         },
@@ -666,22 +670,22 @@
         },
         {
           "index": "Pre-processing: reweighing",
-          "recall": 0.8129,
-          "precision": 0.6915,
-          "DP diff": 0.1184,
-          "DI ratio": 0.5719,
-          "EO diff": 0.1188,
+          "recall": 0.7953,
+          "precision": 0.6939,
+          "DP diff": 0.1118,
+          "DI ratio": 0.58,
+          "EO diff": 0.1349,
           "roc_auc": 0.9551
         }
       ],
       "CityTier": [
         {
           "index": "Original (single threshold)",
-          "recall": 0.8129,
-          "precision": 0.695,
-          "DP diff": 0.122,
-          "DI ratio": 0.5465,
-          "EO diff": 0.25,
+          "recall": 0.8012,
+          "precision": 0.6954,
+          "DP diff": 0.1187,
+          "DI ratio": 0.5533,
+          "EO diff": 0.2593,
           "roc_auc": 0.9558
         },
         {
@@ -704,11 +708,11 @@
         },
         {
           "index": "Pre-processing: reweighing",
-          "recall": 0.8129,
-          "precision": 0.6847,
+          "recall": 0.807,
+          "precision": 0.6866,
           "DP diff": 0.1254,
           "DI ratio": 0.5398,
-          "EO diff": 0.2407,
+          "EO diff": 0.25,
           "roc_auc": 0.9542
         }
       ]
@@ -718,21 +722,21 @@
       "summary": [
         {
           "attribute": "Gender",
-          "demographic_parity_diff": 0.0258,
-          "disparate_impact_ratio": 0.8744,
-          "DI 95% CI": "0.65-0.99",
-          "equalized_odds_diff": 0.0429,
-          "EO 95% CI": "0.02-0.17",
+          "demographic_parity_diff": 0.0262,
+          "disparate_impact_ratio": 0.8696,
+          "DI 95% CI": "0.64-0.99",
+          "equalized_odds_diff": 0.039,
+          "EO 95% CI": "0.02-0.16",
           "smallest_group_n": 384,
           "passes_4/5_rule": true,
           "eod_below_0.1": true
         },
         {
           "attribute": "MaritalStatus",
-          "demographic_parity_diff": 0.1785,
-          "disparate_impact_ratio": 0.4189,
+          "demographic_parity_diff": 0.1753,
+          "disparate_impact_ratio": 0.4162,
           "DI 95% CI": "0.31-0.56",
-          "equalized_odds_diff": 0.2353,
+          "equalized_odds_diff": 0.2238,
           "EO 95% CI": "0.13-0.38",
           "smallest_group_n": 165,
           "passes_4/5_rule": false,
@@ -740,8 +744,8 @@
         },
         {
           "attribute": "CityTier",
-          "demographic_parity_diff": 0.0768,
-          "disparate_impact_ratio": 0.692,
+          "demographic_parity_diff": 0.0794,
+          "disparate_impact_ratio": 0.6769,
           "DI 95% CI": "0.22-0.81",
           "equalized_odds_diff": 0.2407,
           "EO 95% CI": "0.17-0.33",

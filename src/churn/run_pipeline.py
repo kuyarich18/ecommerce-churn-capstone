@@ -151,7 +151,7 @@ def main(config: str | None = None, fast: bool = False, raw_df: pd.DataFrame | N
     m_biz = train.test_metrics(y_te, p_te, t_star)
     evaluate.confusion(y_te, pred, fig_dir, f"{final_name} @ threshold {t_star:.2f}")
     curve = business.value_curve(y_te, p_te, biz)
-    evaluate.value_curve_plot(curve, t_star, fig_dir)
+    evaluate.value_curve_plot(curve, t_star, fig_dir, currency=biz.get("currency", ""))
     val = business.campaign_value(y_te, p_te, t_star, biz)
     base = business.baseline_strategies(y_te, biz)
     _save(base, "business_baselines", cfg)

@@ -1,13 +1,13 @@
 {
   "model": "LightGBM",
-  "decision_threshold": 0.11,
+  "decision_threshold": 0.13,
   "test_metrics": {
     "roc_auc": 0.9558342305824731,
     "pr_auc": 0.802491636840042,
-    "f1": 0.7493261455525606,
-    "recall": 0.8128654970760234,
-    "precision": 0.695,
-    "accuracy": 0.907185628742515,
+    "f1": 0.7445652173913043,
+    "recall": 0.8011695906432749,
+    "precision": 0.6954314720812182,
+    "accuracy": 0.906187624750499,
     "brier": 0.07814072406711887
   },
   "features": [
@@ -64,8 +64,12 @@
       "primary_metric": "roc_auc"
     },
     "business": {
-      "customer_annual_value": 250.0,
-      "offer_cost": 20.0,
+      "currency": "PHP",
+      "orders_per_year": 11,
+      "average_order_value": 316.0,
+      "take_rate": 0.114,
+      "customer_annual_value": 396.0,
+      "offer_cost": 50.0,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     },
@@ -83,5 +87,5 @@
     "pandas": "3.1.2",
     "numpy": "2.5.5"
   },
-  "trained_at": "2026-12-18 16:53:23"
+  "trained_at": "2026-12-21 14:12:01"
 }
