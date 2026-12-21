@@ -49,17 +49,20 @@ That's the thread running through this report.
 This PDF holds all my written answers. The code, notebooks, models, decks and demo video are in the GitHub repository:
 <https://github.com/kuyarich18/ecommerce-churn-capstone> (also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Code.zip`).
 
-| Rubric step | In this report | In the repository |
-|---|---|---|
-| 1. Problem framing | Section 1 | `notebooks/01_problem_framing_and_data.ipynb` |
-| 2. Data collection and understanding | Section 2 (data dictionary) | `notebooks/01_...`, `reports/tables/data_dictionary.csv` |
-| 3. Preprocessing, EDA, feature engineering | Section 3 | `notebooks/02_eda_feature_engineering.ipynb`, `src/churn/features.py`, `selection.py` |
-| 4. Models and comparison | Section 4 | `notebooks/03_modelling_and_evaluation.ipynb`, `src/churn/train.py`, `models/` |
-| 5. Explainability, limitations, fairness | Section 5 | `notebooks/04_explainability_and_fairness.ipynb`, `src/churn/explain.py`, `fairness.py` |
-| 6. Presentations | Section 6 | `presentations/` (technical deck PDF/HTML, business deck PPTX) |
-| 7. GitHub repository | Section 7 | `README.md` ("For assessors"), `requirements.txt`, CI |
-| 8. Deployment and MLOps (optional) | Section 8 | `app/`, `Dockerfile`, `.github/workflows/ci.yml` |
-| 9. Generative AI (optional) | Section 9 | `docs/GENAI.md`, `src/churn/genai.py`, `docs/genai/examples/`, `docs/demo.mp4` |
+| Step | Required deliverable | In this report | In the repository |
+|---|---|---|---|
+| 1. Problem framing | Problem statement, task type, target metric | Section 1 (problem statement, framing table, success metrics) | `notebooks/01_problem_framing_and_data.ipynb` |
+| 2. Data | Dataset overview + data dictionary | Section 2 (source, overview, data dictionary) | `reports/tables/data_dictionary.csv`, `notebooks/01_...` |
+| 3. Preprocessing, EDA, features | EDA + Feature Engineering Report, reproducible code, justifications | Section 3 (EDA + Feature Engineering Report) | `notebooks/02_eda_feature_engineering.ipynb`, `src/churn/data.py`, `eda.py`, `features.py`, `selection.py` |
+| 4. Models | Trained models, metrics, model comparison | Section 4 (comparison table, significance test, choice) | `models/` (saved model, params, model card), `reports/tables/model_comparison.csv`, `model_significance.csv`, `notebooks/03_...` |
+| 5. Ethics and bias | Bias & Fairness Analysis section in the final report | Section 5.3 (Bias & Fairness Analysis) and 5.4 (mitigation) | `notebooks/04_explainability_and_fairness.ipynb`, `src/churn/explain.py`, `fairness.py` |
+| 6. Presentations | Technical deck + business deck | Section 6 | `presentations/` (uploaded as `..._Technical_Deck.pdf`, `..._Business_Deck.pptx`) |
+| 7. GitHub | Repo link, final report, reproducible code | Section 7 | [https://github.com/kuyarich18/ecommerce-churn-capstone](https://github.com/kuyarich18/ecommerce-churn-capstone), `README.md`, `requirements.txt`, `reports/final_report.pdf` |
+| 8. Deployment (optional) | Running app, deployment guide, demo media | Section 8 | `app/`, `Dockerfile`, [`docs/DEPLOYMENT.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/DEPLOYMENT.md), `docs/demo.gif` |
+| 9. GenAI (optional) | GenAI documentation, code + examples, demo video | Section 9 | [`docs/GENAI.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md), `src/churn/genai.py`, `docs/genai/examples/`, [demo video](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4) |
+
+**Demo video (24 seconds):** the portal doesn't take video files, so watch it here:
+<https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4> (direct download: <https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4>).
 
 ---
 
@@ -113,10 +116,15 @@ LazCoins cashback, and the big campaign days (9.9, 10.10, 11.11, 12.12 and payda
 money. If you give them to everyone, you lose money, and if you give them to nobody, you lose customers. So the
 question I am answering is: **which customers should get a retention voucher this month?**
 
+### Problem statement
+**Each month, predict which active customers are likely to stop buying on the marketplace, so the retention team can
+send vouchers only to the ones worth saving, and make more money than sending vouchers to everyone or to no one.**
+
 ### Data-science framing
 | | |
 |---|---|
 | **Task type** | Supervised **binary classification** (`Churn` = 1 or 0). I need a risk score for each customer and then a yes or no decision on whether to send a voucher, which is exactly what a classifier that outputs probabilities gives. Regression doesn't fit because there is no continuous target, and clustering would ignore the churn labels that I already have. |
+| **Target metric** | **PR-AUC** for choosing the model, then **net campaign value per 1,000 customers** for choosing the cut-off (details below) |
 | **What I predict for** | One customer, based on their last month of behaviour |
 | **Class balance** | 16.6% churn. This is imbalanced, so accuracy is misleading: a model that says "nobody churns" is already 83% accurate |
 
@@ -214,7 +222,7 @@ context below. Before using this model for real, it should be retrained on the p
 
 ---
 
-## 3. Preprocessing, EDA and feature engineering
+## 3. EDA + Feature Engineering Report (preprocessing, EDA and feature engineering)
 
 ### 3.1 Cleaning (`src/churn/data.py`)
 | Issue | What I did | Why |
@@ -344,6 +352,21 @@ test ROC-AUC and PR-AUC. XGBoost is basically tied on CV (a 0.004 difference, in
 I didn't use F1 at 0.5 to choose, because 0.5 isn't the threshold I actually use (Section 4.4).
 The boosting models beat the linear ones by about 0.06 PR-AUC. I think this is because churn depends on combinations
 (like "new *and* complained") and cut-offs (tenure <= 1) that trees pick up easily.
+
+**Is LightGBM really better, or is it luck?** I checked with a paired bootstrap on the test set (2,000 resamples).
+I resampled whole near-duplicate groups, not single rows, so copies of the same shopper stay together. Each time I
+scored both models on the same customers and took the difference (`evaluate.paired_bootstrap`, `reports/tables/model_significance.csv`).
+
+| Comparison | Metric | Difference | 95% CI | p-value |
+|---|---|---|---|---|
+| LightGBM vs XGBoost | ROC-AUC | +0.015 | 0.004 to 0.027 | 0.004 |
+| LightGBM vs XGBoost | PR-AUC | +0.032 | 0.008 to 0.057 | 0.007 |
+| LightGBM vs Random Forest | ROC-AUC | +0.027 | 0.014 to 0.041 | < 0.001 |
+| LightGBM vs Random Forest | PR-AUC | +0.105 | 0.049 to 0.154 | < 0.001 |
+
+None of the intervals cross zero, so on held-out data LightGBM is better than both runners-up at the 5% level. On the
+training CV, XGBoost is still within one standard deviation, so I keep it as the backup.
+
 The tuned LightGBM has 366 trees, 32 leaves, learning rate 0.10 and row/column subsampling of 0.98/0.93 (`models/lightgbm_params.json`).
 
 ### 4.4 Choosing the threshold based on money
@@ -423,7 +446,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 | **Assumed money figures** | Orders, AOV and take rate come from public reports; voucher cost and success rate are my own assumptions | Everything is in the config. The value curve is flat near the best threshold, so the conclusion holds for moderate changes. An A/B test would measure the real success rate |
 | **Small groups** | City tier 2 has only 34 test customers (5 churners) | I report bootstrap confidence intervals for the fairness metrics |
 
-### 5.3 Bias and fairness audit (`src/churn/fairness.py`, fairlearn 0.15)
+### 5.3 Bias & Fairness Analysis (`src/churn/fairness.py`, fairlearn 0.15)
 **Sensitive attributes:** Gender and MaritalStatus (personal characteristics) and CityTier (a regional and income proxy,
 which in the Philippines would be like Metro Manila vs the provinces).
 Gender and MaritalStatus are **not used as model inputs** ("fairness through unawareness"). I kept CityTier in the model
@@ -517,6 +540,8 @@ in about 6 minutes on a 4-core laptop. The unit tests (`pytest`) use synthetic d
 Actions CI doesn't need the Kaggle file.
 
 ## 8. Optional: deployment and MLOps
+Deployment guide: [`docs/DEPLOYMENT.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/DEPLOYMENT.md). Demo: [`docs/demo.mp4`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4) and the GIF in the README.
+
 * **Local API:** a FastAPI app (`app/main.py`) with `/health`, `/predict`, `/explain` (adds the GenAI note, Section 9) and a demo page at `/`. It returns the churn probability, the
   voucher decision and the top 3 SHAP reasons. Run `make app`, then open <http://localhost:8000/docs>.
 * **Container:** `Dockerfile` (`make docker`).
@@ -530,8 +555,8 @@ Actions CI doesn't need the Kaggle file.
 
 ## 9. Use of generative AI
 
-Full write-up: [`docs/GENAI.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md) · Demo video: [`docs/demo.mp4`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4)
-(also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Demo.mp4`).
+Full write-up: [`docs/GENAI.md`](https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md) · Demo video: <https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4>
+(direct download: <https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4>; the portal can't take video, so the link is the way to watch it).
 
 I used Generative AI in two ways: as a **pair programmer** while building the project, and as a **feature inside the
 product**.

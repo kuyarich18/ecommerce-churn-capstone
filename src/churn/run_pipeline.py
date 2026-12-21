@@ -139,6 +139,11 @@ def main(config: str | None = None, fast: bool = False, raw_df: pd.DataFrame | N
     evaluate.roc_pr_curves(fitted, X_te, y_te, fig_dir, ranked)
     R["models"] = table.round(4).reset_index().to_dict("records")
     R["final_model"] = final_name
+    # Significance: is the winner really better than the next two models? (paired, group-aware bootstrap on test)
+    sig = evaluate.paired_bootstrap(fitted, X_te, y_te, final_name, ranked[1:3], groups=groups[te_idx],
+                                    n_boot=200 if fast else 2000, seed=seed)
+    _save(sig.round(4).set_index("comparison"), "model_significance", cfg)
+    R["model_significance"] = sig.round(4).to_dict("records")
 
     # ---------------- Threshold + business value ----------------
     print("[5/8] Threshold and business value")

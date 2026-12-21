@@ -31,12 +31,12 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 |---|---|
 | 1. Problem understanding and framing | Report §1 · [`notebooks/01_problem_framing_and_data.ipynb`](notebooks/01_problem_framing_and_data.ipynb) |
 | 2. Data collection and understanding | Report §2 · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
-| 3. Preprocessing, EDA, feature engineering | Report §3 · [`notebooks/02_eda_feature_engineering.ipynb`](notebooks/02_eda_feature_engineering.ipynb) · [`src/churn/features.py`](src/churn/features.py) · [`src/churn/selection.py`](src/churn/selection.py) |
-| 4. Model implementation and comparison | Report §4 · [`notebooks/03_modelling_and_evaluation.ipynb`](notebooks/03_modelling_and_evaluation.ipynb) · [`src/churn/train.py`](src/churn/train.py) · [`models/`](models/) |
-| 5. Critical thinking, ethical AI, bias audit | Report §5 · [`notebooks/04_explainability_and_fairness.ipynb`](notebooks/04_explainability_and_fairness.ipynb) · [`src/churn/explain.py`](src/churn/explain.py) · [`src/churn/fairness.py`](src/churn/fairness.py) |
+| 3. Preprocessing, EDA, feature engineering | Report §3 EDA + Feature Engineering Report · [`notebooks/02_eda_feature_engineering.ipynb`](notebooks/02_eda_feature_engineering.ipynb) · [`src/churn/features.py`](src/churn/features.py) · [`src/churn/selection.py`](src/churn/selection.py) |
+| 4. Model implementation and comparison | Report §4 · [`notebooks/03_modelling_and_evaluation.ipynb`](notebooks/03_modelling_and_evaluation.ipynb) · [`src/churn/train.py`](src/churn/train.py) · [`models/`](models/) · [significance test](reports/tables/model_significance.csv) |
+| 5. Critical thinking, ethical AI, bias audit | Report §5.3 Bias & Fairness Analysis · [`notebooks/04_explainability_and_fairness.ipynb`](notebooks/04_explainability_and_fairness.ipynb) · [`src/churn/explain.py`](src/churn/explain.py) · [`src/churn/fairness.py`](src/churn/fairness.py) |
 | 6. Presentations | [Technical deck (PDF)](presentations/technical_deck.pdf) · [Business deck (PPTX)](presentations/business_deck.pptx) |
 | 7. GitHub repository | This repo: `src/`, `notebooks/`, `data/`, `models/`, `requirements.txt`, tests and CI (green) |
-| 8. Deployment and MLOps (optional) | [`app/main.py`](app/main.py) (FastAPI + demo page) · [`Dockerfile`](Dockerfile) · [CI](.github/workflows/ci.yml) · report §8 (monitoring plan) |
+| 8. Deployment and MLOps (optional) | **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** · [`app/main.py`](app/main.py) (FastAPI + demo page) · [`Dockerfile`](Dockerfile) · [CI](.github/workflows/ci.yml) · report §8 (monitoring plan) |
 | 9. Generative AI (optional) | **[`docs/GENAI.md`](docs/GENAI.md)** · [`src/churn/genai.py`](src/churn/genai.py) · prompts and outputs in [`docs/genai/examples/`](docs/genai/examples/) · [`tests/test_genai.py`](tests/test_genai.py) · **[demo video](docs/demo.mp4)** |
 
 **Demo** ([MP4, 24 s](docs/demo.mp4)): the model scores a shopper, SHAP gives the reasons, and Claude writes a note for the retention team.
@@ -132,7 +132,7 @@ curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
 make docker          # same API in a container
 ```
 
-Monitoring, versioning and rollback plan: see Section 8 of the [report](reports/final_report.md#8-optional-deployment-and-mlops).
+Full guide (local, Docker, settings, monitoring, rollback): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Also Section 8 of the [report](reports/final_report.md#8-optional-deployment-and-mlops).
 
 ## Results at a glance
 
@@ -145,6 +145,8 @@ Monitoring, versioning and rollback plan: see Section 8 of the [report](reports/
 | SVM (RBF) | 0.724 | 0.888 | 0.691 |
 | Decision Tree | 0.644 | 0.874 | 0.601 |
 | Majority baseline | 0.165 | 0.500 | 0.171 |
+
+LightGBM vs XGBoost on the test set (paired bootstrap over near-duplicate groups, 2,000 resamples): ROC-AUC +0.015 (95% CI 0.004 to 0.027, p = 0.004), PR-AUC +0.032 (0.008 to 0.057, p = 0.007). LightGBM vs Random Forest: p < 0.001 on both.
 
 ![SHAP summary](reports/figures/12_shap_beeswarm.png)
 

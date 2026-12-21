@@ -1,0 +1,5 @@
+comparison,metric,difference,ci_low,ci_high,p_value,significant_at_5pct
+LightGBM vs XGBoost,ROC-AUC,0.0145,0.004,0.0272,0.004,True
+LightGBM vs XGBoost,PR-AUC,0.0321,0.0081,0.0569,0.007,True
+LightGBM vs Random Forest,ROC-AUC,0.0266,0.0144,0.0409,0.0,True
+LightGBM vs Random Forest,PR-AUC,0.105,0.0487,0.1541,0.0,True

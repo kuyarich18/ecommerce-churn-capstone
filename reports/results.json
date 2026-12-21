@@ -170,7 +170,7 @@
       "test_precision": 0.7603,
       "test_accuracy": 0.9052,
       "test_brier": 0.0781,
-      "fit_seconds": 15.2
+      "fit_seconds": 18.4
     },
     {
       "model": "XGBoost",
@@ -183,7 +183,7 @@
       "test_precision": 0.6906,
       "test_accuracy": 0.8982,
       "test_brier": 0.0746,
-      "fit_seconds": 12.6
+      "fit_seconds": 12.7
     },
     {
       "model": "Random Forest",
@@ -196,7 +196,7 @@
       "test_precision": 0.7083,
       "test_accuracy": 0.8792,
       "test_brier": 0.0806,
-      "fit_seconds": 65.8
+      "fit_seconds": 72.4
     },
     {
       "model": "Logistic Regression",
@@ -209,7 +209,7 @@
       "test_precision": 0.4891,
       "test_accuracy": 0.8234,
       "test_brier": 0.128,
-      "fit_seconds": 2.6
+      "fit_seconds": 2.2
     },
     {
       "model": "SVM (RBF)",
@@ -222,7 +222,7 @@
       "test_precision": 0.7092,
       "test_accuracy": 0.8882,
       "test_brier": 0.0856,
-      "fit_seconds": 45.9
+      "fit_seconds": 53.0
     },
     {
       "model": "Decision Tree",
@@ -235,7 +235,7 @@
       "test_precision": 0.4899,
       "test_accuracy": 0.8234,
       "test_brier": 0.1297,
-      "fit_seconds": 1.7
+      "fit_seconds": 1.9
     },
     {
       "model": "Baseline (majority)",
@@ -248,10 +248,48 @@
       "test_precision": 0.0,
       "test_accuracy": 0.8293,
       "test_brier": 0.1416,
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     }
   ],
   "final_model": "LightGBM",
+  "model_significance": [
+    {
+      "comparison": "LightGBM vs XGBoost",
+      "metric": "ROC-AUC",
+      "difference": 0.0145,
+      "ci_low": 0.004,
+      "ci_high": 0.0272,
+      "p_value": 0.004,
+      "significant_at_5pct": true
+    },
+    {
+      "comparison": "LightGBM vs XGBoost",
+      "metric": "PR-AUC",
+      "difference": 0.0321,
+      "ci_low": 0.0081,
+      "ci_high": 0.0569,
+      "p_value": 0.007,
+      "significant_at_5pct": true
+    },
+    {
+      "comparison": "LightGBM vs Random Forest",
+      "metric": "ROC-AUC",
+      "difference": 0.0266,
+      "ci_low": 0.0144,
+      "ci_high": 0.0409,
+      "p_value": 0.0,
+      "significant_at_5pct": true
+    },
+    {
+      "comparison": "LightGBM vs Random Forest",
+      "metric": "PR-AUC",
+      "difference": 0.105,
+      "ci_low": 0.0487,
+      "ci_high": 0.1541,
+      "p_value": 0.0,
+      "significant_at_5pct": true
+    }
+  ],
   "threshold": 0.13,
   "test_metrics_at_0.5": {
     "roc_auc": 0.9558342305824731,

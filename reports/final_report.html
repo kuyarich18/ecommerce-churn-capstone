@@ -94,7 +94,8 @@ That's the thread running through this report.</p>
 <table>
 <thead>
 <tr>
-<th>Rubric step</th>
+<th>Step</th>
+<th>Required deliverable</th>
 <th>In this report</th>
 <th>In the repository</th>
 </tr>
@@ -102,51 +103,62 @@ That's the thread running through this report.</p>
 <tbody>
 <tr>
 <td>1. Problem framing</td>
-<td>Section 1</td>
+<td>Problem statement, task type, target metric</td>
+<td>Section 1 (problem statement, framing table, success metrics)</td>
 <td><code>notebooks/01_problem_framing_and_data.ipynb</code></td>
 </tr>
 <tr>
-<td>2. Data collection and understanding</td>
-<td>Section 2 (data dictionary)</td>
-<td><code>notebooks/01_...</code>, <code>reports/tables/data_dictionary.csv</code></td>
+<td>2. Data</td>
+<td>Dataset overview + data dictionary</td>
+<td>Section 2 (source, overview, data dictionary)</td>
+<td><code>reports/tables/data_dictionary.csv</code>, <code>notebooks/01_...</code></td>
 </tr>
 <tr>
-<td>3. Preprocessing, EDA, feature engineering</td>
-<td>Section 3</td>
-<td><code>notebooks/02_eda_feature_engineering.ipynb</code>, <code>src/churn/features.py</code>, <code>selection.py</code></td>
+<td>3. Preprocessing, EDA, features</td>
+<td>EDA + Feature Engineering Report, reproducible code, justifications</td>
+<td>Section 3 (EDA + Feature Engineering Report)</td>
+<td><code>notebooks/02_eda_feature_engineering.ipynb</code>, <code>src/churn/data.py</code>, <code>eda.py</code>, <code>features.py</code>, <code>selection.py</code></td>
 </tr>
 <tr>
-<td>4. Models and comparison</td>
-<td>Section 4</td>
-<td><code>notebooks/03_modelling_and_evaluation.ipynb</code>, <code>src/churn/train.py</code>, <code>models/</code></td>
+<td>4. Models</td>
+<td>Trained models, metrics, model comparison</td>
+<td>Section 4 (comparison table, significance test, choice)</td>
+<td><code>models/</code> (saved model, params, model card), <code>reports/tables/model_comparison.csv</code>, <code>model_significance.csv</code>, <code>notebooks/03_...</code></td>
 </tr>
 <tr>
-<td>5. Explainability, limitations, fairness</td>
-<td>Section 5</td>
+<td>5. Ethics and bias</td>
+<td>Bias &amp; Fairness Analysis section in the final report</td>
+<td>Section 5.3 (Bias &amp; Fairness Analysis) and 5.4 (mitigation)</td>
 <td><code>notebooks/04_explainability_and_fairness.ipynb</code>, <code>src/churn/explain.py</code>, <code>fairness.py</code></td>
 </tr>
 <tr>
 <td>6. Presentations</td>
+<td>Technical deck + business deck</td>
 <td>Section 6</td>
-<td><code>presentations/</code> (technical deck PDF/HTML, business deck PPTX)</td>
+<td><code>presentations/</code> (uploaded as <code>..._Technical_Deck.pdf</code>, <code>..._Business_Deck.pptx</code>)</td>
 </tr>
 <tr>
-<td>7. GitHub repository</td>
+<td>7. GitHub</td>
+<td>Repo link, final report, reproducible code</td>
 <td>Section 7</td>
-<td><code>README.md</code> ("For assessors"), <code>requirements.txt</code>, CI</td>
+<td><a href="https://github.com/kuyarich18/ecommerce-churn-capstone">https://github.com/kuyarich18/ecommerce-churn-capstone</a>, <code>README.md</code>, <code>requirements.txt</code>, <code>reports/final_report.pdf</code></td>
 </tr>
 <tr>
-<td>8. Deployment and MLOps (optional)</td>
+<td>8. Deployment (optional)</td>
+<td>Running app, deployment guide, demo media</td>
 <td>Section 8</td>
-<td><code>app/</code>, <code>Dockerfile</code>, <code>.github/workflows/ci.yml</code></td>
+<td><code>app/</code>, <code>Dockerfile</code>, <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/DEPLOYMENT.md"><code>docs/DEPLOYMENT.md</code></a>, <code>docs/demo.gif</code></td>
 </tr>
 <tr>
-<td>9. Generative AI (optional)</td>
+<td>9. GenAI (optional)</td>
+<td>GenAI documentation, code + examples, demo video</td>
 <td>Section 9</td>
-<td><code>docs/GENAI.md</code>, <code>src/churn/genai.py</code>, <code>docs/genai/examples/</code>, <code>docs/demo.mp4</code></td>
+<td><a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md"><code>docs/GENAI.md</code></a>, <code>src/churn/genai.py</code>, <code>docs/genai/examples/</code>, <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4">demo video</a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Demo video (24 seconds):</strong> the portal doesn't take video files, so watch it here:
+<a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4">https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4</a> (direct download: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4">https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4</a>).</p>
 <hr />
 <h2 id="executive-summary">Executive summary</h2>
 <ul>
@@ -194,6 +206,9 @@ why retention matters so much in this market.</p>
 LazCoins cashback, and the big campaign days (9.9, 10.10, 11.11, 12.12 and payday sales)</strong>. But vouchers cost
 money. If you give them to everyone, you lose money, and if you give them to nobody, you lose customers. So the
 question I am answering is: <strong>which customers should get a retention voucher this month?</strong></p>
+<h3 id="problem-statement">Problem statement</h3>
+<p><strong>Each month, predict which active customers are likely to stop buying on the marketplace, so the retention team can
+send vouchers only to the ones worth saving, and make more money than sending vouchers to everyone or to no one.</strong></p>
 <h3 id="data-science-framing">Data-science framing</h3>
 <table>
 <thead>
@@ -206,6 +221,10 @@ question I am answering is: <strong>which customers should get a retention vouch
 <tr>
 <td><strong>Task type</strong></td>
 <td>Supervised <strong>binary classification</strong> (<code>Churn</code> = 1 or 0). I need a risk score for each customer and then a yes or no decision on whether to send a voucher, which is exactly what a classifier that outputs probabilities gives. Regression doesn't fit because there is no continuous target, and clustering would ignore the churn labels that I already have.</td>
+</tr>
+<tr>
+<td><strong>Target metric</strong></td>
+<td><strong>PR-AUC</strong> for choosing the model, then <strong>net campaign value per 1,000 customers</strong> for choosing the cut-off (details below)</td>
 </tr>
 <tr>
 <td><strong>What I predict for</strong></td>
@@ -549,7 +568,7 @@ context below. Before using this model for real, it should be retrained on the p
 </tbody>
 </table>
 <hr />
-<h2 id="3-preprocessing-eda-and-feature-engineering">3. Preprocessing, EDA and feature engineering</h2>
+<h2 id="3-eda-feature-engineering-report-preprocessing-eda-and-feature-engineering">3. EDA + Feature Engineering Report (preprocessing, EDA and feature engineering)</h2>
 <h3 id="31-cleaning-srcchurndatapy">3.1 Cleaning (<code>src/churn/data.py</code>)</h3>
 <table>
 <thead>
@@ -841,8 +860,54 @@ that this would be the selection metric, and it is computed on the training fold
 test ROC-AUC and PR-AUC. XGBoost is basically tied on CV (a 0.004 difference, inside one standard deviation), so it is my backup model.
 I didn't use F1 at 0.5 to choose, because 0.5 isn't the threshold I actually use (Section 4.4).
 The boosting models beat the linear ones by about 0.06 PR-AUC. I think this is because churn depends on combinations
-(like "new <em>and</em> complained") and cut-offs (tenure &lt;= 1) that trees pick up easily.
-The tuned LightGBM has 366 trees, 32 leaves, learning rate 0.10 and row/column subsampling of 0.98/0.93 (<code>models/lightgbm_params.json</code>).</p>
+(like "new <em>and</em> complained") and cut-offs (tenure &lt;= 1) that trees pick up easily.</p>
+<p><strong>Is LightGBM really better, or is it luck?</strong> I checked with a paired bootstrap on the test set (2,000 resamples).
+I resampled whole near-duplicate groups, not single rows, so copies of the same shopper stay together. Each time I
+scored both models on the same customers and took the difference (<code>evaluate.paired_bootstrap</code>, <code>reports/tables/model_significance.csv</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Metric</th>
+<th>Difference</th>
+<th>95% CI</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM vs XGBoost</td>
+<td>ROC-AUC</td>
+<td>+0.015</td>
+<td>0.004 to 0.027</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>LightGBM vs XGBoost</td>
+<td>PR-AUC</td>
+<td>+0.032</td>
+<td>0.008 to 0.057</td>
+<td>0.007</td>
+</tr>
+<tr>
+<td>LightGBM vs Random Forest</td>
+<td>ROC-AUC</td>
+<td>+0.027</td>
+<td>0.014 to 0.041</td>
+<td>&lt; 0.001</td>
+</tr>
+<tr>
+<td>LightGBM vs Random Forest</td>
+<td>PR-AUC</td>
+<td>+0.105</td>
+<td>0.049 to 0.154</td>
+<td>&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+<p>None of the intervals cross zero, so on held-out data LightGBM is better than both runners-up at the 5% level. On the
+training CV, XGBoost is still within one standard deviation, so I keep it as the backup.</p>
+<p>The tuned LightGBM has 366 trees, 32 leaves, learning rate 0.10 and row/column subsampling of 0.98/0.93 (<code>models/lightgbm_params.json</code>).</p>
 <h3 id="44-choosing-the-threshold-based-on-money">4.4 Choosing the threshold based on money</h3>
 <p>A threshold of 0.5 is just a default, not a business decision. I used <strong>out-of-fold predictions on the training set</strong>
 (so the test set stays untouched) and picked the threshold that gives the highest net campaign value. That threshold is <strong>0.13</strong>.
@@ -974,7 +1039,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 </tr>
 </tbody>
 </table>
-<h3 id="53-bias-and-fairness-audit-srcchurnfairnesspy-fairlearn-015">5.3 Bias and fairness audit (<code>src/churn/fairness.py</code>, fairlearn 0.15)</h3>
+<h3 id="53-bias-fairness-analysis-srcchurnfairnesspy-fairlearn-015">5.3 Bias &amp; Fairness Analysis (<code>src/churn/fairness.py</code>, fairlearn 0.15)</h3>
 <p><strong>Sensitive attributes:</strong> Gender and MaritalStatus (personal characteristics) and CityTier (a regional and income proxy,
 which in the Philippines would be like Metro Manila vs the provinces).
 Gender and MaritalStatus are <strong>not used as model inputs</strong> ("fairness through unawareness"). I kept CityTier in the model
@@ -1196,6 +1261,7 @@ One command (<code>make run</code> or <code>python -m churn.run_pipeline</code>)
 in about 6 minutes on a 4-core laptop. The unit tests (<code>pytest</code>) use synthetic data with the same columns, so the GitHub
 Actions CI doesn't need the Kaggle file.</p>
 <h2 id="8-optional-deployment-and-mlops">8. Optional: deployment and MLOps</h2>
+<p>Deployment guide: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/DEPLOYMENT.md"><code>docs/DEPLOYMENT.md</code></a>. Demo: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4"><code>docs/demo.mp4</code></a> and the GIF in the README.</p>
 <ul>
 <li><strong>Local API:</strong> a FastAPI app (<code>app/main.py</code>) with <code>/health</code>, <code>/predict</code>, <code>/explain</code> (adds the GenAI note, Section 9) and a demo page at <code>/</code>. It returns the churn probability, the
   voucher decision and the top 3 SHAP reasons. Run <code>make app</code>, then open <a href="http://localhost:8000/docs">http://localhost:8000/docs</a>.</li>
@@ -1209,8 +1275,8 @@ Actions CI doesn't need the Kaggle file.</p>
   and roll back to it if live PR-AUC drops more than 0.05 below the validation figure.</li>
 </ul>
 <h2 id="9-use-of-generative-ai">9. Use of generative AI</h2>
-<p>Full write-up: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md"><code>docs/GENAI.md</code></a> · Demo video: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4"><code>docs/demo.mp4</code></a>
-(also uploaded as <code>John_Richell_Rodriguez_Pillar_5_Capstone_Demo.mp4</code>).</p>
+<p>Full write-up: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/GENAI.md"><code>docs/GENAI.md</code></a> · Demo video: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4">https://github.com/kuyarich18/ecommerce-churn-capstone/blob/main/docs/demo.mp4</a>
+(direct download: <a href="https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4">https://github.com/kuyarich18/ecommerce-churn-capstone/raw/main/docs/demo.mp4</a>; the portal can't take video, so the link is the way to watch it).</p>
 <p>I used Generative AI in two ways: as a <strong>pair programmer</strong> while building the project, and as a <strong>feature inside the
 product</strong>.</p>
 <p><strong>The feature: a plain-English note for the retention team.</strong> A score like "0.70" and a SHAP list like

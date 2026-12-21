@@ -88,3 +88,34 @@ def learning_curve_plot(pipe, X, y, seed: int, fig_dir: Path, groups=None):
     ax.legend(loc="lower right")
     save(fig, "23_learning_curve", fig_dir)
     return pd.DataFrame({"train_size": sizes, "train": tr.mean(1), "cv": te.mean(1)})
+
+
+def paired_bootstrap(fitted: dict, X_test, y_test, ref: str, others: list[str], groups=None,
+                     n_boot: int = 2000, seed: int = 42) -> pd.DataFrame:
+    """Is the chosen model really better than the runners-up on the test set?
+
+    Paired bootstrap: every resample draws the same customers for both models, so the
+    difference in ROC-AUC / PR-AUC is compared on identical data. When ``groups`` is given,
+    whole near-duplicate groups are resampled (cluster bootstrap), so copies of a customer
+    cannot make the result look more certain than it is. Returns the observed difference,
+    its 95% interval and a two-sided p-value for "no difference".
+    """
+    from sklearn.metrics import average_precision_score, roc_auc_score
+
+    y = np.asarray(y_test)
+    probs = {m: fitted[m].predict_proba(X_test)[:, 1] for m in [ref, *others]}
+    g = np.asarray(groups) if groups is not None else np.arange(len(y))
+    uniq = np.unique(g)
+    members = {k: np.flatnonzero(g == k) for k in uniq}
+    rng = np.random.default_rng(seed)
+    draws = [np.concatenate([members[k] for k in rng.choice(uniq, len(uniq), replace=True)]) for _ in range(n_boot)]
+    rows = []
+    for other in others:
+        for metric, fn in (("ROC-AUC", roc_auc_score), ("PR-AUC", average_precision_score)):
+            observed = fn(y, probs[ref]) - fn(y, probs[other])
+            diffs = np.array([fn(y[i], probs[ref][i]) - fn(y[i], probs[other][i]) for i in draws if y[i].min() != y[i].max()])
+            p = 2 * min((diffs <= 0).mean(), (diffs >= 0).mean())
+            rows.append({"comparison": f"{ref} vs {other}", "metric": metric, "difference": observed,
+                         "ci_low": np.quantile(diffs, 0.025), "ci_high": np.quantile(diffs, 0.975),
+                         "p_value": min(1.0, p), "significant_at_5pct": bool(p < 0.05)})
+    return pd.DataFrame(rows)
