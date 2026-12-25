@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
-from . import business, data, eda, evaluate, explain, fairness, selection, train
+from . import business, data, eda, evaluate, explain, fairness, selection, tracking, train
 from .config import load_config, project_path
 from .features import ENGINEERED, model_frame
 
@@ -228,6 +228,13 @@ def main(config: str | None = None, fast: bool = False, raw_df: pd.DataFrame | N
         rw = fairness.fit_reweighted(final, X_tr, y_tr, s_tr, seed)
         p_rw = rw.predict_proba(X_te)[:, 1]
         rows["Pre-processing: reweighing"] = fairness.metrics_at(y_te, (p_rw >= t_star).astype(int), s_te, p_rw)
+        if attr == "Gender":
+            # The reweighed model is saved as the recommended pilot model (same features and threshold)
+            joblib.dump(rw, models_dir / "final_model_gender_reweighed.joblib")
+            R["fairness"]["pilot_model"] = {
+                "file": "models/final_model_gender_reweighed.joblib", "mitigation": "reweighing on Gender",
+                "threshold": t_star, "test_metrics": train.test_metrics(y_te, p_rw, t_star),
+                "business": business.campaign_value(y_te, p_rw, t_star, biz)}
         mit = _save(pd.DataFrame(rows).T, f"fairness_mitigation_{attr}", cfg)
         R["fairness"]["mitigation"][attr] = mit.round(4).reset_index().to_dict("records")
     # "Fairness through unawareness" check: what if Gender/MaritalStatus were model inputs?
@@ -244,6 +251,10 @@ def main(config: str | None = None, fast: bool = False, raw_df: pd.DataFrame | N
     res_path = project_path(cfg["paths"]["reports_dir"]) / "results.json"
     with open(res_path, "w") as f:
         json.dump(_json_safe(R), f, indent=2)
+    tables = project_path(cfg["paths"]["reports_dir"]) / "tables"
+    run = tracking.log_run(R, cfg, models_dir, [res_path, models_dir / "model_card.json",
+                                                tables / "model_comparison.csv"])
+    print(f"Logged run (MLflow id: {run['mlflow_run_id'] or 'MLflow not installed'}) to reports/experiment_log.csv")
     print(f"Done. Final model: {final_name}. Results in {res_path}")
     return R
 

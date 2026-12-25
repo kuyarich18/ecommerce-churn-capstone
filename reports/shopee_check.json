@@ -54,13 +54,13 @@
       "test_pr_auc": 0.244
     },
     {
-      "feature_set": "Shopping behaviour (checkout + login recency and frequency)",
+      "feature_set": "Shopping behavior (checkout + login recency and frequency)",
       "n_features": 8,
       "test_roc_auc": 0.5361,
       "test_pr_auc": 0.1603
     },
     {
-      "feature_set": "Behaviour + context",
+      "feature_set": "Behavior + context",
       "n_features": 15,
       "test_roc_auc": 0.6691,
       "test_pr_auc": 0.2552
@@ -87,7 +87,7 @@
     "6": 0.222,
     "7": 0.2442
   },
-  "behaviour_gain_share": 0.4528,
+  "behavior_gain_share": 0.4528,
   "top_features": {
     "country_code": 0.2695,
     "subject_line_length": 0.1738,

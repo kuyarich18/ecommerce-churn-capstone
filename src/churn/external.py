@@ -1,12 +1,12 @@
 """External relevance check on real Shopee users (Shopee Code League 2020, Marketing Analytics).
 
 The main churn data is a stand-in from an anonymous retailer. This module asks a narrower question on real Shopee
-data from 7 Southeast Asian markets: do the same kinds of behaviour signals (how recently and how often a shopper
+data from 7 Southeast Asian markets: do the same kinds of behavior signals (how recently and how often a shopper
 checks out and logs in) also predict whether a Shopee user engages with a marketing email?
 
 It is supporting evidence only. The target (email opened) is not churn, so nothing here validates the churn model.
 
-Data: Kaggle mirror ``ilosvigil/shopee-marketing-data`` of the competition files (licence: the competition rules).
+Data: Kaggle mirror ``ilosvigil/shopee-marketing-data`` of the competition files (license: the competition rules).
 The raw files are not committed; ``make shopee`` downloads them to ``data/external/shopee_marketing/``.
 
 Run: ``python -m churn.external``
@@ -35,7 +35,7 @@ SIGNAL_MAP = {
     "checkout_count_last_30_days": "OrderCount",
 }
 # Feature sets compared in the check
-BEHAVIOUR = ["last_checkout_day", "last_login_day", "checkout_count_last_10_days", "checkout_count_last_30_days",
+BEHAVIOR = ["last_checkout_day", "last_login_day", "checkout_count_last_10_days", "checkout_count_last_30_days",
              "checkout_count_last_60_days", "login_count_last_10_days", "login_count_last_30_days",
              "login_count_last_60_days"]
 EMAIL_HISTORY = ["last_open_day", "open_count_last_10_days", "open_count_last_30_days", "open_count_last_60_days"]
@@ -86,9 +86,9 @@ def compare_feature_sets(df: pd.DataFrame, seed: int = 42) -> tuple[pd.DataFrame
     tr, te, cut = time_split(df)
     sets = {
         "Context only (country, age, subject line)": CONTEXT,
-        "Shopping behaviour (checkout + login recency and frequency)": BEHAVIOUR,
-        "Behaviour + context": BEHAVIOUR + CONTEXT,
-        "All, incl. past email opens": BEHAVIOUR + CONTEXT + EMAIL_HISTORY,
+        "Shopping behavior (checkout + login recency and frequency)": BEHAVIOR,
+        "Behavior + context": BEHAVIOR + CONTEXT,
+        "All, incl. past email opens": BEHAVIOR + CONTEXT + EMAIL_HISTORY,
     }
     rows, importance = [], None
     for name, cols in sets.items():
@@ -100,7 +100,7 @@ def compare_feature_sets(df: pd.DataFrame, seed: int = 42) -> tuple[pd.DataFrame
         rows.append({"feature_set": name, "n_features": len(cols),
                      "test_roc_auc": roc_auc_score(te[TARGET], p),
                      "test_pr_auc": average_precision_score(te[TARGET], p)})
-        if cols == BEHAVIOUR + CONTEXT:
+        if cols == BEHAVIOR + CONTEXT:
             gain = pd.Series(model.booster_.feature_importance("gain"), index=cols)
             importance = (gain / gain.sum()).sort_values(ascending=False)
     info = {"train_rows": len(tr), "test_rows": len(te), "test_from": str(cut.date()),
@@ -110,7 +110,7 @@ def compare_feature_sets(df: pd.DataFrame, seed: int = 42) -> tuple[pd.DataFrame
 
 
 def proxy_vs_shopee(shopee: pd.DataFrame, proxy: pd.DataFrame | None) -> pd.DataFrame:
-    """Median of matched signals: does the stand-in data look like real Shopee behaviour?"""
+    """Median of matched signals: does the stand-in data look like real Shopee behavior?"""
     rows = []
     for s_col, p_col in SIGNAL_MAP.items():
         rows.append({"shopee_field": s_col, "proxy_field": p_col,
@@ -133,7 +133,7 @@ def plot_recency(tab: pd.DataFrame, fig_dir: Path):
     ax.set_ylabel("Emails opened (%)")
     ax.set_ylim(0, tab.filter(like="open_rate").max().max() * 100 * 1.2)
     ax.legend(fontsize=9, loc="upper right")
-    ax.set_title("Real Shopee users: recent behaviour predicts the next action")
+    ax.set_title("Real Shopee users: recent behavior predicts the next action")
     save(fig, "26_shopee_open_rate_by_recency", fig_dir)
 
 
@@ -147,7 +147,7 @@ def plot_feature_sets(res: pd.DataFrame, fig_dir: Path):
     ax.set_yticks(y, [f.replace(" (", "\n(") for f in res["feature_set"]], fontsize=8.5)
     ax.set_xlim(0.5, 1.0)
     ax.set_xlabel("ROC-AUC on later send dates (0.5 = guessing)")
-    ax.set_title("Past behaviour of the same kind is the strongest signal")
+    ax.set_title("Past behavior of the same kind is the strongest signal")
     save(fig, "27_shopee_feature_sets", fig_dir)
 
 
@@ -177,12 +177,12 @@ def run(cfg: dict | None = None) -> dict:
     plot_recency(rec, fig_dir)
     plot_feature_sets(res, fig_dir)
 
-    behaviour_share = float(imp[[c for c in imp.index if c in BEHAVIOUR]].sum())
+    behavior_share = float(imp[[c for c in imp.index if c in BEHAVIOR]].sum())
     out = {"source": f"https://www.kaggle.com/datasets/{KAGGLE_REF}", "rows": len(df), "markets": int(df["country_code"].nunique()),
            **info, "open_rate_by_recency": rec.round(4).reset_index().to_dict("records"),
            "feature_sets": res.round(4).to_dict("records"),
            "open_rate_by_frequency": freq.round(4).to_dict(),
-           "open_rate_by_country": by_country["open_rate"].round(4).to_dict(), "behaviour_gain_share": round(behaviour_share, 4),
+           "open_rate_by_country": by_country["open_rate"].round(4).to_dict(), "behavior_gain_share": round(behavior_share, 4),
            "top_features": imp.head(5).round(4).to_dict(), "proxy_vs_shopee": match.round(2).to_dict("records")}
     (project_path("reports") / "shopee_check.json").write_text(json.dumps(out, indent=2))
     return out

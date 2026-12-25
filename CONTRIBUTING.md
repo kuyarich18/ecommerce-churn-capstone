@@ -26,6 +26,6 @@ make lint     # ruff
 2. Run `make lint test` before pushing.
 3. Add a line to `CHANGELOG.md` under an "Unreleased" heading.
 
-## Data licences
+## Data licenses
 The main dataset is CC BY-NC-SA 4.0 (`data/raw/LICENSE.md`): non-commercial use only, credit the author.
 The Shopee Code League files are not redistributed; download them with `make shopee`.

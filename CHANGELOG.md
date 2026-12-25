@@ -15,12 +15,17 @@ First submitted version for AIM Pillar 5 (Capstone).
 - Step 9: Claude-written retention note (`/explain`, `src/churn/genai.py`), saved prompt/output examples, number
   check, `docs/GENAI.md`, demo video and GIF.
 - CHANGELOG, CONTRIBUTING, CITATION.cff, badges.
+- MLflow experiment tracking (`src/churn/tracking.py`) and a committed run log (`reports/experiment_log.csv`).
+- Gender-reweighed model saved as the recommended pilot model (`models/final_model_gender_reweighed.joblib`).
+- Report Section 3.7 (feature importance), APA 7 references with in-text citations.
 
 ### Changed
 - The Kaggle data file is now committed (CC BY-NC-SA 4.0 allows it), so the repo rebuilds with no download.
 - Both decks redone with one message and one large chart per slide (12 slides each).
 - Framing moved to a Southeast Asian marketplace (Shopee / Lazada); all money in US dollars (PHP 58.79 per US$).
-- Write-up in the author's own voice.
+- Write-up in the author's own voice, in American English.
+- The money figures now state the campaign rule: scored monthly, at most one voucher per flagged customer a year.
+- Notebook 03 renamed to `03_modeling_and_evaluation.ipynb`.
 
 ## [0.1.0] - 2026-12-18
 ### Added

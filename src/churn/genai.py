@@ -118,7 +118,7 @@ def _base_feature(name: str) -> str:
 
 
 def _numbers(text: str) -> set[str]:
-    """Numbers in a text, normalised so that '30', '30.0' and '3,0' style variants compare equal."""
+    """Numbers in a text, normalized so that '30', '30.0' and '3,0' style variants compare equal."""
     out = set()
     for n in re.findall(r"\d[\d,]*\.?\d*", text):
         n = n.rstrip(".").replace(",", "")

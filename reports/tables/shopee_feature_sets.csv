@@ -1,5 +1,5 @@
 feature_set,n_features,test_roc_auc,test_pr_auc
 "Context only (country, age, subject line)",7,0.6602,0.244
-Shopping behaviour (checkout + login recency and frequency),8,0.5361,0.1603
-Behaviour + context,15,0.6691,0.2552
+Shopping behavior (checkout + login recency and frequency),8,0.5361,0.1603
+Behavior + context,15,0.6691,0.2552
 "All, incl. past email opens",19,0.8838,0.6474

@@ -1,0 +1,2 @@
+run_at,seed,final_model,threshold,test_roc_auc,test_pr_auc,recall,precision,net_value_per_1000_usd,n_iter,cv_folds,mlflow_run_id
+2026-12-25 16:25:44,42,LightGBM,0.13,0.9558,0.8025,0.8012,0.6954,109.35,25,5,8b1ab08f524544dbb011bf57255d4c6e

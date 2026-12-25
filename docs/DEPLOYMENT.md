@@ -61,12 +61,24 @@ The voucher decision never depends on the LLM. Only the wording of the note does
 2. Run `make test`. CI (`.github/workflows/ci.yml`) runs `ruff` and `pytest` on every push.
 3. Restart the app or rebuild the image.
 
+## Experiment tracking
+Every `make run` is logged to MLflow (`src/churn/tracking.py`): one parent run with the config, threshold, test metrics
+and dollar value, plus one child run per model with its tuned settings. The store is local SQLite in `mlruns/`
+(not committed). To browse it, install the full MLflow package and run:
+```bash
+pip install mlflow
+mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
+```
+The headline numbers of every run are also appended to `reports/experiment_log.csv`, which is committed.
+
 ## Looking after it in production
 * **Drift:** weekly PSI on the score and the top 5 features. Above 0.2 means someone reviews it. Check again right after
-  9.9, 11.11 and 12.12, because mega campaigns change shopping behaviour.
-* **Performance:** each month, compare predicted vs actual churn on newly labelled customers (PR-AUC).
+  9.9, 11.11 and 12.12, because mega campaigns change shopping behavior.
+* **Performance:** each month, compare predicted vs actual churn on newly labeled customers (PR-AUC).
 * **Fairness:** rerun the group tables (`src/churn/fairness.py`) monthly. Gender and marital status are not model inputs.
 * **Rollback:** keep the previous `final_model.joblib` and model card. If live PR-AUC drops more than 0.05 below the
   validation figure, put the old files back and restart.
+* **Voucher cool-down:** score everyone monthly, but skip anyone who got a voucher in the last 12 months. The dollar
+  figures assume one voucher per flagged customer per year.
 * **Cost guardrail:** the threshold comes from the money assumptions in `config/config.yaml`. If voucher cost or
   customer value changes, rerun the pipeline so the cut-off moves with it.

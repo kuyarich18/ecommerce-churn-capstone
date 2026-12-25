@@ -104,7 +104,7 @@ document.getElementById("score").onclick = async () => {
   const fill = document.getElementById("fill");
   fill.style.width = pct + "%"; fill.style.background = d.contact_for_retention ? "var(--orange)" : "var(--green)";
   document.getElementById("cut").style.left = (d.threshold * 100) + "%";
-  document.getElementById("cutlabel").textContent = "Voucher cut-off: " + Math.round(d.threshold * 100) + "% (chosen to maximise net value in US$)";
+  document.getElementById("cutlabel").textContent = "Voucher cut-off: " + Math.round(d.threshold * 100) + "% (chosen to maximize net value in US$)";
   const dec = document.getElementById("decision");
   dec.style.display = "inline-block";
   dec.textContent = d.contact_for_retention ? "Send retention voucher" : "No voucher needed";

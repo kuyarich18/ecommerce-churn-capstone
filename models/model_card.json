@@ -71,6 +71,7 @@
       "take_rate": 0.114,
       "customer_annual_value": 6.74,
       "offer_cost": 0.85,
+      "vouchers_per_customer_per_year": 1,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     },
@@ -78,6 +79,13 @@
       "models_dir": "models",
       "figures_dir": "reports/figures",
       "reports_dir": "reports"
+    },
+    "external": {
+      "shopee_path": "data/external/shopee_marketing/train_processed.csv"
+    },
+    "tracking": {
+      "dir": "mlruns",
+      "experiment": "marketplace-churn"
     }
   },
   "versions": {
@@ -88,5 +96,5 @@
     "pandas": "3.1.2",
     "numpy": "2.5.5"
   },
-  "trained_at": "2026-12-21 15:09:29"
+  "trained_at": "2026-12-25 16:23:59"
 }

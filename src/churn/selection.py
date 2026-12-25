@@ -37,7 +37,7 @@ def mutual_information(Xt, y, names, seed, fig_dir: Path, top: int = 20):
 
 
 def l1_embedded(Xt, y, names, seed, fig_dir: Path, folds: int = 5, groups=None):
-    """Embedded method: L1-regularised logistic regression drives weak coefficients to zero.
+    """Embedded method: L1-regularized logistic regression drives weak coefficients to zero.
 
     C is chosen with the one-standard-error rule: the strongest penalty whose CV
     PR-AUC is within one standard error of the best, i.e. the sparsest model that
@@ -62,7 +62,7 @@ def l1_embedded(Xt, y, names, seed, fig_dir: Path, folds: int = 5, groups=None):
     n_sel = int(res.loc[res.C == C_1se, "n_nonzero"].iloc[0])
     ax.annotate(f"1-SE choice: C={C_1se:.4f}, {n_sel} features", (C_1se, best.cv_pr_auc),
                 xytext=(8, -40), textcoords="offset points", fontsize=9, color=TEXT2)
-    ax.set_xlabel("C (inverse regularisation strength, log scale)")
+    ax.set_xlabel("C (inverse regularization strength, log scale)")
     ax.set_ylabel("CV PR-AUC")
     ax.set_title("Embedded method: L1 logistic regression path")
     save(fig, "09b_l1_path", fig_dir)

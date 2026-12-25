@@ -95,7 +95,7 @@ def test_metrics(y, proba, threshold: float = 0.5) -> dict:
 
 
 def tune_all(X_train, y_train, X_test, y_test, cfg: dict, out_dir: Path, groups=None, models: dict | None = None):
-    """Randomised search with stratified CV for every model; save each best pipeline.
+    """Randomized search with stratified CV for every model; save each best pipeline.
 
     Returns (comparison table, dict of fitted best pipelines).
     """

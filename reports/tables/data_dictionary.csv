@@ -1,5 +1,5 @@
 ,variable,dtype,type / unit,description,observed range / values,missing %
-0,CustomerID,int64,Identifier,Unique customer ID (dropped before modelling),50001 to 55630,0.0
+0,CustomerID,int64,Identifier,Unique customer ID (dropped before modeling),50001 to 55630,0.0
 1,Churn,int64,Binary target,"1 = customer churned, 0 = retained",0 to 1,0.0
 2,Tenure,float64,Numeric (months),Months the customer has been with the company,0 to 61,4.69
 3,PreferredLoginDevice,str,Categorical,"Device used to log in (Mobile Phone, Computer)","Computer, Mobile Phone, Phone",0.0

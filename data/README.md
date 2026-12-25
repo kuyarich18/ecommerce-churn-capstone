@@ -8,7 +8,7 @@
 | **Source** | Kaggle, uploaded by Ankit Verma: https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction |
 | **File** | `data/raw/E Commerce Dataset.xlsx` (sheets: `Data Dict`, `E Comm`) |
 | **Size** | 5,630 customers x 20 columns, 16.8% churn |
-| **Licence** | CC BY-NC-SA 4.0, see [`raw/LICENSE.md`](raw/LICENSE.md). Committed unchanged so the repo rebuilds with no download |
+| **License** | CC BY-NC-SA 4.0, see [`raw/LICENSE.md`](raw/LICENSE.md). Committed unchanged so the repo rebuilds with no download |
 
 If you want a fresh copy anyway: `make data` (no Kaggle account needed for this public dataset).
 
@@ -23,7 +23,7 @@ together with a datasheet and a data-quality scorecard.
 | **Dataset** | Shopee Code League 2020, Marketing Analytics (will a user open a marketing email?) |
 | **Source** | Kaggle mirror of the competition files: https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data |
 | **Size used** | `train_processed.csv`: 73,539 emails, 7 Shopee markets, sent 16 Jul to 2 Sep 2019 |
-| **Licence** | The mirror points to the original competition rules on Kaggle. I use it only for this non-commercial coursework check and don't redistribute it |
+| **License** | The mirror points to the original competition rules on Kaggle. I use it only for this non-commercial coursework check and don't redistribute it |
 
 ```bash
 make shopee      # downloads to data/external/shopee_marketing/

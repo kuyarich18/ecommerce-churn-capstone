@@ -10,6 +10,11 @@ def campaign_value(y_true, proba, threshold: float, biz: dict) -> dict:
 
     value = retained churners * customer value - offers sent * offer cost
     retained churners = true positives * offer success rate
+
+    Timing assumption: customers are scored every month, but each one gets at most one voucher in
+    12 months (a cool-down). A save is worth one year of commission, so this is the value of one
+    voucher per flagged customer per year. A second voucher to the same customer inside the year
+    would add cost with no extra saves in this model.
     """
     y_true = np.asarray(y_true)
     flag = np.asarray(proba) >= threshold
@@ -35,7 +40,7 @@ def value_curve(y_true, proba, biz: dict, grid=None) -> pd.DataFrame:
 
 
 def best_threshold(y_true, proba, biz: dict) -> float:
-    """Threshold that maximises net campaign value (chosen on out-of-fold train scores)."""
+    """Threshold that maximizes net campaign value (chosen on out-of-fold train scores)."""
     curve = value_curve(y_true, proba, biz)
     return float(curve.loc[curve.net_value.idxmax(), "threshold"])
 

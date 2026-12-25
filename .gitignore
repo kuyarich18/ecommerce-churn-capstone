@@ -12,3 +12,5 @@ data/external/*
 !data/external/.gitkeep
 presentations/src/node_modules/
 *.egg-info
+# MLflow store (local); the run history is also in reports/experiment_log.csv
+mlruns/

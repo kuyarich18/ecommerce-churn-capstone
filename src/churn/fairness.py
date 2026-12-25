@@ -73,7 +73,7 @@ def group_plot(reports: dict[str, pd.DataFrame], fig_dir: Path, name="18_fairnes
     np.atleast_1d(axes)[0].set_ylabel("Rate")
     handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=9, bbox_to_anchor=(0.5, -0.06))
-    fig.suptitle("Model behaviour by sensitive group (test set, business threshold)", fontweight="bold")
+    fig.suptitle("Model behavior by sensitive group (test set, business threshold)", fontweight="bold")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, name, fig_dir)
 

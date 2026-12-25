@@ -36,8 +36,9 @@ business:
   orders_per_year: 11
   average_order_value: 5.375
   take_rate: 0.114
-  customer_annual_value: 6.74
+  customer_annual_value: 6.74      # one year of platform commission from a kept customer
   offer_cost: 0.85
+  vouchers_per_customer_per_year: 1  # scored monthly, but a 12-month cool-down: at most one voucher a year each
   offer_success_rate: 0.30
   customers_per_year: 100000       # customer base used to scale the ROI estimate
 
@@ -50,3 +51,8 @@ paths:
 # Downloaded by `make shopee`; not committed. Supporting evidence only (different target).
 external:
   shopee_path: data/external/shopee_marketing/train_processed.csv
+
+# Experiment tracking (Step 8): MLflow with a local SQLite store, plus reports/experiment_log.csv
+tracking:
+  dir: mlruns
+  experiment: marketplace-churn

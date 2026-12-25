@@ -10,7 +10,7 @@ from .config import load_config, project_path
 
 # Data dictionary (from the dataset's "Data Dict" sheet, with units and ranges added).
 DATA_DICTIONARY = {
-    "CustomerID": ("Identifier", "Unique customer ID (dropped before modelling)"),
+    "CustomerID": ("Identifier", "Unique customer ID (dropped before modeling)"),
     "Churn": ("Binary target", "1 = customer churned, 0 = retained"),
     "Tenure": ("Numeric (months)", "Months the customer has been with the company"),
     "PreferredLoginDevice": ("Categorical", "Device used to log in (Mobile Phone, Computer)"),

@@ -92,8 +92,8 @@ EDA summary for a manager (`summarize_eda`).
 **About the saved answers.** The build environment had no Anthropic API key. So the saved answers in
 `docs/genai/examples/` were written by Claude Opus 5.5 in my development session, from exactly the system prompt and
 prompt stored in each file. I then reviewed them and ran the number check. With a key set, the app calls the API live
-and labels the note `llm:claude-opus-5-5`. Saved answers are labelled `saved:claude-opus-5-5`, and the template is
-labelled `template`, so a reader always knows where the text came from.
+and labels the note `llm:claude-opus-5-5`. Saved answers are labeled `saved:claude-opus-5-5`, and the template is
+labeled `template`, so a reader always knows where the text came from.
 
 ## 3. GenAI as my pair programmer
 
@@ -102,8 +102,8 @@ labelled `template`, so a reader always knows where the text came from.
 | Set up the repo layout, the pipeline modules, tests, CI, Dockerfile and FastAPI app | Ran `make run`, `pytest` and the app myself; CI is green on GitHub |
 | Suggested checking train/test overlap, which led to the **near-duplicate leakage** finding (75% of rows) | Confirmed it with the group vs random split comparison (ROC-AUC 0.991 vs 0.940) and kept the honest number |
 | Drafted the report, both decks and the notebooks' text | Rewrote them in my own voice and checked every number against `reports/results.json` |
-| Looked up Southeast Asian market figures (Shopee/Lazada share, AOV, orders, take rate, exchange rate) | Kept only figures with a source link in the report; labelled my own assumptions (voucher cost, 30% success) as assumptions |
-| Proposed the fairness audit and the mitigation experiments | Chose equalised odds over demographic parity for a benefit like a voucher, and wrote the recommendations |
+| Looked up Southeast Asian market figures (Shopee/Lazada share, AOV, orders, take rate, exchange rate) | Kept only figures with a source link in the report; labeled my own assumptions (voucher cost, 30% success) as assumptions |
+| Proposed the fairness audit and the mitigation experiments | Chose equalized odds over demographic parity for a benefit like a voucher, and wrote the recommendations |
 | Wrote the first draft of the data dictionary and EDA bullet points | Checked them against the data and the tables in `reports/tables/` |
 
 ## 4. What can go wrong, and what I did about it

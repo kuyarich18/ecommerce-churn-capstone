@@ -170,7 +170,7 @@
       "test_precision": 0.7603,
       "test_accuracy": 0.9052,
       "test_brier": 0.0781,
-      "fit_seconds": 18.4
+      "fit_seconds": 18.1
     },
     {
       "model": "XGBoost",
@@ -183,7 +183,7 @@
       "test_precision": 0.6906,
       "test_accuracy": 0.8982,
       "test_brier": 0.0746,
-      "fit_seconds": 12.7
+      "fit_seconds": 15.5
     },
     {
       "model": "Random Forest",
@@ -196,7 +196,7 @@
       "test_precision": 0.7083,
       "test_accuracy": 0.8792,
       "test_brier": 0.0806,
-      "fit_seconds": 72.4
+      "fit_seconds": 80.2
     },
     {
       "model": "Logistic Regression",
@@ -209,7 +209,7 @@
       "test_precision": 0.4891,
       "test_accuracy": 0.8234,
       "test_brier": 0.128,
-      "fit_seconds": 2.2
+      "fit_seconds": 2.4
     },
     {
       "model": "SVM (RBF)",
@@ -222,7 +222,7 @@
       "test_precision": 0.7092,
       "test_accuracy": 0.8882,
       "test_brier": 0.0856,
-      "fit_seconds": 53.0
+      "fit_seconds": 66.6
     },
     {
       "model": "Decision Tree",
@@ -248,7 +248,7 @@
       "test_precision": 0.0,
       "test_accuracy": 0.8293,
       "test_brier": 0.1416,
-      "fit_seconds": 0.4
+      "fit_seconds": 0.5
     }
   ],
   "final_model": "LightGBM",
@@ -361,6 +361,7 @@
       "take_rate": 0.114,
       "customer_annual_value": 6.74,
       "offer_cost": 0.85,
+      "vouchers_per_customer_per_year": 1,
       "offer_success_rate": 0.3,
       "customers_per_year": 100000
     }
@@ -755,6 +756,33 @@
           "roc_auc": 0.9542
         }
       ]
+    },
+    "pilot_model": {
+      "file": "models/final_model_gender_reweighed.joblib",
+      "mitigation": "reweighing on Gender",
+      "threshold": 0.13,
+      "test_metrics": {
+        "roc_auc": 0.9557779325972373,
+        "pr_auc": 0.8104639624708645,
+        "f1": 0.7479224376731302,
+        "recall": 0.7894736842105263,
+        "precision": 0.7105263157894737,
+        "accuracy": 0.909181636726547,
+        "brier": 0.07736345217522879
+      },
+      "business": {
+        "threshold": 0.13,
+        "contacted": 190,
+        "tp": 135,
+        "fp": 55,
+        "fn": 36,
+        "contact_rate": 0.18962075848303392,
+        "customers_saved": 40.5,
+        "revenue_saved": 272.97,
+        "campaign_cost": 161.5,
+        "net_value": 111.47000000000003,
+        "net_value_per_1000_customers": 111.24750499001999
+      }
     },
     "aware_model": {
       "roc_auc": 0.9572698292059872,
