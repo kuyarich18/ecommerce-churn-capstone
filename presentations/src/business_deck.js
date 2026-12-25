@@ -32,7 +32,6 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const k = (x) => `${x < 0 ? "−" : "+"}$${(Math.abs(x) / 1000).toFixed(1)}k`;
 const recall = pct(m.recall), precision = pct(m.precision), contact = pct(b.test.contact_rate);
 const annual = b.annual_net_value_estimate, everyone = b.annual_contact_everyone;
-const SHOPEE = JSON.parse(fs.readFileSync(path.join(ROOT, "reports", "shopee_check.json"), "utf8"));
 
 async function icon(Comp, color, size = 256) {
   const svg = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { color: "#" + color, size: String(size) }));
@@ -234,30 +233,6 @@ async function icon(Comp, color, size = 256) {
     card(s, `action card ${i + 1}`, 5.0, y, 4.5, 0.6);
     txt(s, act, { x: 5.15, y, w: 4.25, h: 0.6, fontSize: 13, color: C.text1, valign: "middle", objectName: `action ${i + 1}` });
   });
-
-  // ---------- 7b · real Shopee users: reach them early, in-app ----------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });
-  s.addText("Real Shopee users: once they go quiet, emails stop working", { placeholder: "title" });
-  const rec = SHOPEE.open_rate_by_recency;
-  s.addChart(pres.charts.BAR, [{ name: "Open rate", labels: rec.map((r) => r.days_band.replace("none on record", "never")), values: rec.map((r) => Math.round(r.since_last_open_open_rate * 100)) }], {
-    x: 0.4, y: 1.15, w: 5.6, h: 3.9, barDir: "col", chartColors: [HEX.accent1, HEX.accent5, HEX.accent2, HEX.accent2, HEX.accent2], barGapWidthPct: 45,
-    showTitle: true, title: "Emails opened (%), by days since last open", titleFontSize: 13, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFormatCode: '0"%"', dataLabelFontFace: "+mn-lt",
-    catAxisLabelColor: HEX.accent5, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true, valAxisMaxVal: 42,
-    valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
-  });
-  const sh = [
-    [`${(SHOPEE.rows / 1000).toFixed(1)}k`, `real Shopee marketing emails, ${SHOPEE.markets} SEA markets (Code League 2020)`],
-    ["35% → 4%", "open rate a week vs a month after the last open"],
-    ["In-app first", "reach at-risk shoppers by push 3 to 5 days before 9.9, 11.11, 12.12 and paydays"],
-  ];
-  sh.forEach(([big, label], i) => {
-    const y = 1.3 + i * 1.25;
-    card(s, `shopee card ${i + 1}`, 6.3, y, 3.2, 1.05);
-    txt(s, big, { x: 6.45, y: y + 0.08, w: 2.95, h: 0.45, fontSize: 20, bold: true, color: i === 2 ? C.accent2 : C.accent1, fontFace: THEME.headFontFace, objectName: `shopee stat ${i + 1}` });
-    txt(s, label, { x: 6.45, y: y + 0.52, w: 2.95, h: 0.48, fontSize: 12, color: C.text1, valign: "top", objectName: `shopee label ${i + 1}` });
-  });
-  s.addNotes("Side check on real Shopee data. The target is 'opened the email', not churn, so it supports the approach but does not validate the churn model. The same pattern as the churn model holds: recent behavior predicts the next action.");
 
   // ---------- 8 · fair and trustworthy ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Insights" });

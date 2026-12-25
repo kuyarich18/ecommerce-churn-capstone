@@ -109,8 +109,8 @@ That's the thread running through this report.</p>
 <tr>
 <td>2. Data</td>
 <td>Dataset overview + data dictionary</td>
-<td>Section 2 (source, Shopee/Lazada field mapping, overview, data dictionary, datasheet, data-quality scorecard, check on real Shopee users)</td>
-<td><code>data/raw/</code> (committed, CC BY-NC-SA), <code>reports/tables/data_dictionary.csv</code>, <code>notebooks/01_...</code>, <code>notebooks/06_external_shopee_check.ipynb</code>, <code>src/churn/external.py</code></td>
+<td>Section 2 (source, Shopee/Lazada field mapping, overview, data dictionary, datasheet, data-quality scorecard)</td>
+<td><code>data/raw/</code> (committed, CC BY-NC-SA), <code>reports/tables/data_dictionary.csv</code>, <code>notebooks/01_...</code></td>
 </tr>
 <tr>
 <td>3. Preprocessing, EDA, features</td>
@@ -168,9 +168,8 @@ That's the thread running through this report.</p>
 <li><strong>What I did.</strong> I treated this as a binary classification problem on 5,073 customer records with 19 behavior
   features. I trained and tuned seven models, from a simple baseline up to XGBoost and LightGBM.</li>
 <li><strong>Is the stand-in data relevant to Shopee?</strong> There's no public Shopee or Lazada churn data, so I mapped every field to
-  its marketplace equivalent and ran a side check on <strong>73,539 real Shopee marketing emails from 7 markets</strong> (Shopee Code
-  League 2020). The same idea holds there: how recently and how often a user did something predicts whether they do it
-  again (35% vs 4% open rate). It also showed that at-risk users are harder to reach by email.</li>
+  its marketplace equivalent (Section 2). Recency, order frequency, cashback, vouchers and complaints are things any
+  Shopee or Lazada data team already tracks. The model would still need retraining on the platform's own data.</li>
 <li><strong>I found a data leakage problem and fixed it.</strong> 75% of the rows are near-copies of another customer. If you split
   the data randomly, the model has already "seen" most of the test customers and you get a ROC-AUC of <strong>0.991</strong>.
   When I kept the copies together (group split), the honest score is <strong>0.94</strong>. Everything in this report uses the honest split.</li>
@@ -396,7 +395,7 @@ context below. Before using this model for real, it should be retrained on the p
 </tr>
 <tr>
 <td><code>DaySinceLastOrder</code>, <code>OrderCount</code></td>
-<td>Days since last checkout, checkouts in the last month (both in Shopee's own data, Section 2, "Checking relevance")</td>
+<td>Days since last checkout, checkouts in the last month (standard fields in any marketplace's order data)</td>
 <td>Direct</td>
 </tr>
 <tr>
@@ -671,7 +670,7 @@ ratings and delivery times per order. These would likely make a real model bette
 </tr>
 <tr>
 <td>Known biases</td>
-<td>Near-copies of the same customers (75% of rows sit in near-duplicate groups); the stand-in customers are much more active than the average Shopee user (see below); categories match an electronics-heavy retailer, not a marketplace</td>
+<td>Near-copies of the same customers (75% of rows sit in near-duplicate groups); categories match an electronics-heavy retailer, not a marketplace</td>
 </tr>
 <tr>
 <td>Personal data</td>
@@ -742,37 +741,12 @@ ratings and delivery times per order. These would likely make a real model bette
 </tr>
 <tr>
 <td>Relevance to SEA</td>
-<td>Field mapping and the Shopee check below</td>
-<td>All fields map; recency and frequency signals confirmed on Shopee users</td>
+<td>Field mapping above</td>
+<td>All fields map to a marketplace equivalent</td>
 <td>Fair (stand-in, not Shopee data)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="checking-relevance-on-real-shopee-users-srcchurnexternalpy-notebooks06_external_shopee_checkipynb">Checking relevance on real Shopee users (<code>src/churn/external.py</code>, <code>notebooks/06_external_shopee_check.ipynb</code>)</h3>
-<p>There's no public Shopee churn data, but Shopee did release data for its <strong>Shopee Code League 2020 Marketing Analytics</strong>
-competition: <strong>73,539 marketing emails</strong> to users in <strong>7 Shopee markets</strong>, sent from July 16 to September 2, 2019, with
-the user's recent logins, checkouts and email opens. The target is whether the user opened the email. That isn't churn,
-so this is <strong>supporting evidence, not a validation of my churn model</strong>. I asked one question: on real Shopee users, do
-recency and frequency of past behavior predict the next action, as they do in my churn model?</p>
-<p><img alt="shopee recency" src="figures/26_shopee_open_rate_by_recency.png" /></p>
-<ul>
-<li><strong>Recency works on Shopee too.</strong> Users who opened an email in the last 7 days opened the next one 35% of the time.
-  After 31 to 90 days without opening, that falls to 4%. The users opening the most emails in the last 30 days (top
-  quarter) opened 43%, compared with 4% for the bottom quarter.</li>
-<li><strong>The history of the same behavior is the strongest signal.</strong> Trained on the earlier send dates and tested on the last
-  20%, a LightGBM with only country, age and subject line gets ROC-AUC 0.660. Adding checkout and login activity
-  gets 0.669. Adding the user's own email history lifts it to <strong>0.884</strong> (PR-AUC 0.647). For churn, the "same behavior"
-  is buying, and tenure and order history are among my model's top SHAP drivers.</li>
-<li><strong>A caution for the campaign.</strong> Users with no checkout on record open the fewest emails (14% vs 17% for recent buyers).
-  The shoppers most at risk are the hardest to reach by email, so my 30% voucher success rate may be optimistic for email
-  alone. In-app and push messages should be part of the plan.</li>
-<li><strong>The stand-in customers are more active than Shopee's.</strong> Median days since the last order is 3 in the stand-in data
-  vs 22 days since the last checkout on Shopee, and median orders last month is 2 vs 0. So a real Shopee base would
-  likely have more dormant users and a higher churn rate, and the model and threshold would need retraining.</li>
-</ul>
-<p>Data source: Kaggle mirror of the competition files (Khosasi, 2020). Its license points to the
-competition rules, which need a Kaggle login to read. I use the data only for this non-commercial check and don't
-redistribute it; <code>make shopee</code> downloads it.</p>
 <hr />
 <h2 id="3-eda-feature-engineering-report-preprocessing-eda-and-feature-engineering">3. EDA + Feature Engineering Report (preprocessing, EDA and feature engineering)</h2>
 <h3 id="31-cleaning-srcchurndatapy">3.1 Cleaning (<code>src/churn/data.py</code>)</h3>
@@ -1255,7 +1229,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 <tr>
 <td><strong>Not real Shopee or Lazada data</strong></td>
 <td>No public SEA platform churn data exists; the Kaggle data is from an anonymous (probably Indian) retailer</td>
-<td>I used it as a proxy, mapped every field to its Shopee/Lazada equivalent, and checked on 73.5k real Shopee users that the same recency and frequency signals matter (Section 2). The model must be retrained on the platform's own data before use</td>
+<td>I used it as a proxy, and mapped every field to its Shopee/Lazada equivalent (Section 2). The model must be retrained on the platform's own data before use</td>
 </tr>
 <tr>
 <td><strong>Overfitting</strong></td>
@@ -1512,7 +1486,7 @@ because it carries real delivery and logistics information, but I still audited 
 <ul>
 <li>Both decks follow one rule: <strong>one message per slide</strong>, written as the slide title, with one large chart.</li>
 <li>Technical deck (for data science peers, 12 slides): <code>presentations/technical_deck.slides.html</code> (Jupyter/reveal.js slides, opens in any browser) and <code>presentations/technical_deck.pdf</code>. Source: <code>notebooks/05_technical_slides.ipynb</code>.</li>
-<li>Business deck (for managers, non-technical, 12 slides): <code>presentations/business_deck.pptx</code>.</li>
+<li>Business deck (for managers, non-technical, 11 slides): <code>presentations/business_deck.pptx</code>.</li>
 <li>Both decks are also uploaded as <code>John_Richell_Rodriguez_Pillar_5_Capstone_Technical_Deck.pdf</code> and <code>..._Business_Deck.pptx</code>.</li>
 </ul>
 <h2 id="7-repository-and-reproducibility">7. Repository and reproducibility</h2>
@@ -1520,8 +1494,8 @@ because it carries real delivery and logistics information, but I still audited 
 <ul>
 <li><strong>One command rebuilds everything.</strong> The Kaggle file is in the repo (its CC BY-NC-SA 4.0 license allows sharing it for
   non-commercial use with credit), so <code>make run</code> rebuilds every figure, table, model and number in this report in about
-  6 minutes on a 4-core laptop, with no download. <code>make shopee external</code> adds the Shopee check.</li>
-<li><strong>Tested.</strong> <code>pytest</code> runs 17 unit tests on synthetic data with the real columns; GitHub Actions runs them and <code>ruff</code> on every push.</li>
+  6 minutes on a 4-core laptop, with no download.</li>
+<li><strong>Tested.</strong> <code>pytest</code> runs 14 unit tests on synthetic data with the real columns; GitHub Actions runs them and <code>ruff</code> on every push.</li>
 <li><strong>Open-source basics:</strong> <code>src/</code>, <code>notebooks/</code>, <code>data/</code>, <code>models/</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, MIT license for the code,
   <code>CHANGELOG.md</code>, <code>CONTRIBUTING.md</code>, <code>CITATION.cff</code>, status badges and a commit history that follows the build step by step.</li>
 </ul>
@@ -1611,7 +1585,6 @@ train/test overlap. I reviewed the results and conclusions myself.
 <p>Hopkins, B., &amp; Skellam, J. G. (1954). A new method for determining the type of distribution of plant individuals. <em>Annals of Botany, 18</em>(2), 213–227. https://doi.org/10.1093/oxfordjournals.aob.a083391</p>
 <p>Kamiran, F., &amp; Calders, T. (2012). Data preprocessing techniques for classification without discrimination. <em>Knowledge and Information Systems, 33</em>(1), 1–33. https://doi.org/10.1007/s10115-011-0463-8</p>
 <p>Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., &amp; Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In <em>Advances in Neural Information Processing Systems 30</em> (pp. 3146–3154). Curran Associates.</p>
-<p>Khosasi, S. (2020). <em>Preprocessed Shopee marketing data</em> [Data set; Shopee Code League 2020, Marketing Analytics]. Kaggle. https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data</p>
 <p>Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. In <em>Advances in Neural Information Processing Systems 30</em> (pp. 4765–4774). Curran Associates.</p>
 <p>Manila Bulletin. (2025, September 30). <em>Filipino MSMEs hit 11 million items sold on Shopee 9.9, boosted by livestream and affiliate networks</em>. https://mb.com.ph/2025/09/30/filipino-msmes-hit-11-million-items-sold-on-shopee-99-boosted-by-livestream-and-affiliate-networks</p>
 <p>Mann, H. B., &amp; Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. <em>The Annals of Mathematical Statistics, 18</em>(1), 50–60. https://doi.org/10.1214/aoms/1177730491</p>

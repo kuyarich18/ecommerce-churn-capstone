@@ -7,8 +7,6 @@ versions follow [Semantic Versioning](https://semver.org/).
 First submitted version for AIM Pillar 5 (Capstone).
 
 ### Added
-- External relevance check on 73,539 real Shopee marketing emails from 7 markets (Shopee Code League 2020):
-  `src/churn/external.py`, `notebooks/06_external_shopee_check.ipynb`, figures 26-27, `make shopee` / `make external`.
 - Report Section 2: Shopee/Lazada field mapping, datasheet and data-quality scorecard.
 - Paired bootstrap significance test between the top models (`evaluate.paired_bootstrap`).
 - `docs/DEPLOYMENT.md`, a per-step deliverables map in the report and README.
@@ -26,6 +24,7 @@ First submitted version for AIM Pillar 5 (Capstone).
 - Write-up in the author's own voice, in American English.
 - The money figures now state the campaign rule: scored monthly, at most one voucher per flagged customer a year.
 - Notebook 03 renamed to `03_modeling_and_evaluation.ipynb`.
+- Removed the optional Shopee Code League side check (its data license was unclear), so the project uses only the Kaggle dataset.
 
 ## [0.1.0] - 2026-12-18
 ### Added

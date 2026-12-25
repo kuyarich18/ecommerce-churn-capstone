@@ -37,7 +37,7 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 | Rubric step | Where to look |
 |---|---|
 | 1. Problem understanding and framing | Report §1 · [`notebooks/01_problem_framing_and_data.ipynb`](notebooks/01_problem_framing_and_data.ipynb) |
-| 2. Data collection and understanding | Report §2 (incl. Shopee/Lazada field mapping, datasheet, data-quality scorecard, check on real Shopee users) · [`notebooks/06_external_shopee_check.ipynb`](notebooks/06_external_shopee_check.ipynb) · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
+| 2. Data collection and understanding | Report §2 (incl. Shopee/Lazada field mapping, datasheet, data-quality scorecard) · [`notebooks/01_...`](notebooks/01_problem_framing_and_data.ipynb) · [`reports/tables/data_dictionary.csv`](reports/tables/data_dictionary.csv) · [`data/README.md`](data/README.md) |
 | 3. Preprocessing, EDA, feature engineering | Report §3 EDA + Feature Engineering Report · [`notebooks/02_eda_feature_engineering.ipynb`](notebooks/02_eda_feature_engineering.ipynb) · [`src/churn/features.py`](src/churn/features.py) · [`src/churn/selection.py`](src/churn/selection.py) |
 | 4. Model implementation and comparison | Report §4 · [`notebooks/03_modeling_and_evaluation.ipynb`](notebooks/03_modeling_and_evaluation.ipynb) · [`src/churn/train.py`](src/churn/train.py) · [`models/`](models/) · [significance test](reports/tables/model_significance.csv) |
 | 5. Critical thinking, ethical AI, bias audit | Report §5.3 Bias & Fairness Analysis · [`notebooks/04_explainability_and_fairness.ipynb`](notebooks/04_explainability_and_fairness.ipynb) · [`src/churn/explain.py`](src/churn/explain.py) · [`src/churn/fairness.py`](src/churn/fairness.py) |
@@ -54,7 +54,7 @@ its reasons) **What happens if it gets it wrong?** (threshold set on dollar cost
 
 ```bash
 pip install -r requirements.txt && pip install -e .
-pytest -q                 # 17 tests, including the GenAI number check
+pytest -q                 # 14 tests, including the GenAI number check
 make app                  # open http://localhost:8000, click a preset, then "Score this customer"
 ```
 
@@ -70,8 +70,6 @@ Full rebuild (~6 min, no download needed because the Kaggle file is in `data/raw
 * **Threshold based on money, not 0.5.** I chose it on out-of-fold training scores to get the highest net campaign value.
 * **Marketplace playbook.** The SHAP reasons map to actions a Shopee or Lazada team already has: free-shipping vouchers,
   Coins cashback, fixing complaints first, and timing offers before 9.9 / 11.11 / 12.12 and payday sales.
-* **Checked on real Shopee users.** No public Shopee churn data exists, so I tested the core idea on 73,539 Shopee
-  marketing emails from 7 markets: recent behavior predicts the next action (35% vs 4% open rate). See notebook 06.
 * **Explainability.** SHAP (global and per customer), PDP/ICE, LIME and permutation importance.
 * **Fairness audit with confidence intervals.** Demographic parity, disparate impact and equalized odds for gender,
   marital status and city tier, plus reweighing and `ThresholdOptimizer` mitigation.
@@ -84,7 +82,6 @@ Full rebuild (~6 min, no download needed because the Kaggle file is in `data/raw
 ├── data/
 │   ├── README.md             # source, license and download instructions
 │   ├── raw/                  # Kaggle file, committed (CC BY-NC-SA 4.0, see raw/LICENSE.md)
-│   ├── external/             # Shopee Code League files (`make shopee`, not committed)
 │   └── processed/            # cleaned, de-duplicated data (generated)
 ├── src/churn/                # the package: one module per lifecycle step
 │   ├── data.py               #   load, clean, data dictionary, near-duplicate grouping
@@ -96,7 +93,6 @@ Full rebuild (~6 min, no download needed because the Kaggle file is in `data/raw
 │   ├── evaluate.py           #   comparison, ROC/PR, confusion, value and learning curves
 │   ├── explain.py            #   SHAP, PDP/ICE, LIME, permutation importance
 │   ├── fairness.py           #   fairness metrics, bootstrap CIs, mitigation
-│   ├── external.py           #   relevance check on real Shopee users
 │   ├── genai.py              #   Claude-written retention note + number check
 │   ├── tracking.py           #   MLflow experiment tracking + CSV run log
 │   └── run_pipeline.py       #   runs everything end to end
@@ -106,7 +102,6 @@ Full rebuild (~6 min, no download needed because the Kaggle file is in `data/raw
 │   ├── 03_modeling_and_evaluation.ipynb       # Step 4
 │   ├── 04_explainability_and_fairness.ipynb   # Step 5
 │   ├── 05_technical_slides.ipynb              # Step 6 technical deck source
-│   └── 06_external_shopee_check.ipynb         # Step 2 extra: check on real Shopee users
 ├── models/                   # every tuned pipeline (.joblib), best params (.json), final model + model card
 ├── reports/
 │   ├── final_report.md       # the written report
@@ -132,7 +127,6 @@ pip install -r requirements.txt && pip install -e .
 # the Kaggle file is already in data/raw/, so no download is needed
 make run             # full pipeline, about 6 minutes on 4 cores
 make test            # unit tests
-make shopee external # optional: check on real Shopee users (downloads ~4 MB)
 ```
 
 `make run` regenerates `data/processed/`, `models/`, `reports/figures/`, `reports/tables/` and `reports/results.json`.
@@ -174,4 +168,4 @@ sent. Everything is in [`docs/GENAI.md`](docs/GENAI.md): prompts, real outputs, 
 
 ## License
 
-Code: MIT ([`LICENSE`](LICENSE)). Data: the Kaggle file in `data/raw/` is redistributed unchanged under its CC BY-NC-SA 4.0 license, with credit to the author (Verma, 2021); see [`data/raw/LICENSE.md`](data/raw/LICENSE.md). The Shopee Code League files are not redistributed (`make shopee` downloads them).
+Code: MIT ([`LICENSE`](LICENSE)). Data: the Kaggle file in `data/raw/` is redistributed unchanged under its CC BY-NC-SA 4.0 license, with credit to the author (Verma, 2021); see [`data/raw/LICENSE.md`](data/raw/LICENSE.md).

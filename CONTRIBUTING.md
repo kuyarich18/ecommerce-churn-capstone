@@ -28,4 +28,3 @@ make lint     # ruff
 
 ## Data licenses
 The main dataset is CC BY-NC-SA 4.0 (`data/raw/LICENSE.md`): non-commercial use only, credit the author.
-The Shopee Code League files are not redistributed; download them with `make shopee`.

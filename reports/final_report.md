@@ -51,7 +51,7 @@ This PDF holds all my written answers. The code, notebooks, models, decks and de
 | Step | Required deliverable | In this report | In the repository |
 |---|---|---|---|
 | 1. Problem framing | Problem statement, task type, target metric | Section 1 (problem statement, framing table, success metrics) | `notebooks/01_problem_framing_and_data.ipynb` |
-| 2. Data | Dataset overview + data dictionary | Section 2 (source, Shopee/Lazada field mapping, overview, data dictionary, datasheet, data-quality scorecard, check on real Shopee users) | `data/raw/` (committed, CC BY-NC-SA), `reports/tables/data_dictionary.csv`, `notebooks/01_...`, `notebooks/06_external_shopee_check.ipynb`, `src/churn/external.py` |
+| 2. Data | Dataset overview + data dictionary | Section 2 (source, Shopee/Lazada field mapping, overview, data dictionary, datasheet, data-quality scorecard) | `data/raw/` (committed, CC BY-NC-SA), `reports/tables/data_dictionary.csv`, `notebooks/01_...` |
 | 3. Preprocessing, EDA, features | EDA + Feature Engineering Report, reproducible code, justifications | Section 3 (EDA + Feature Engineering Report: cleaning, scaling, encoding, binning, domain features, EDA, clustering tendency, feature importance, feature selection, PCA and t-SNE) | `notebooks/02_eda_feature_engineering.ipynb`, `src/churn/data.py`, `eda.py`, `features.py`, `selection.py` |
 | 4. Models | Trained models, metrics, model comparison | Section 4 (comparison table, significance test, choice) | `models/` (saved models, params, model card), `reports/tables/model_comparison.csv`, `model_significance.csv`, `reports/experiment_log.csv` (MLflow), `notebooks/03_modeling_and_evaluation.ipynb` |
 | 5. Ethics and bias | Bias & Fairness Analysis section in the final report | Section 5.1 (explainability), 5.2 (limitations), 5.3 (Bias & Fairness Analysis) and 5.4 (mitigation) | `notebooks/04_explainability_and_fairness.ipynb`, `src/churn/explain.py`, `fairness.py`, `models/final_model_gender_reweighed.joblib` |
@@ -74,9 +74,8 @@ This PDF holds all my written answers. The code, notebooks, models, decks and de
 * **What I did.** I treated this as a binary classification problem on 5,073 customer records with 19 behavior
   features. I trained and tuned seven models, from a simple baseline up to XGBoost and LightGBM.
 * **Is the stand-in data relevant to Shopee?** There's no public Shopee or Lazada churn data, so I mapped every field to
-  its marketplace equivalent and ran a side check on **73,539 real Shopee marketing emails from 7 markets** (Shopee Code
-  League 2020). The same idea holds there: how recently and how often a user did something predicts whether they do it
-  again (35% vs 4% open rate). It also showed that at-risk users are harder to reach by email.
+  its marketplace equivalent (Section 2). Recency, order frequency, cashback, vouchers and complaints are things any
+  Shopee or Lazada data team already tracks. The model would still need retraining on the platform's own data.
 * **I found a data leakage problem and fixed it.** 75% of the rows are near-copies of another customer. If you split
   the data randomly, the model has already "seen" most of the test customers and you get a ROC-AUC of **0.991**.
   When I kept the copies together (group split), the honest score is **0.94**. Everything in this report uses the honest split.
@@ -192,7 +191,7 @@ context below. Before using this model for real, it should be retrained on the p
 | Field in the data | Shopee / Lazada equivalent | How close |
 |---|---|---|
 | `Tenure` | Months since the account was created | Direct |
-| `DaySinceLastOrder`, `OrderCount` | Days since last checkout, checkouts in the last month (both in Shopee's own data, Section 2, "Checking relevance") | Direct |
+| `DaySinceLastOrder`, `OrderCount` | Days since last checkout, checkouts in the last month (standard fields in any marketplace's order data) | Direct |
 | `OrderAmountHikeFromlastYear` | Year-on-year change in the shopper's basket value | Direct |
 | `CashbackAmount` | Shopee Coins or LazCoins earned | Close |
 | `CouponUsed` | Platform, shop and campaign vouchers claimed (9.9, 11.11, 12.12, payday sales) | Close |
@@ -258,7 +257,7 @@ Following the "Datasheets for Datasets" idea (Gebru et al., 2021), this is what 
 | Where is it from? | Not stated. UPI payments and city tiers suggest an Indian online retailer |
 | What is one row? | One customer, with last-month behavior and a churn flag |
 | How was churn defined? | Not stated (Section 5.2 lists the risk this creates) |
-| Known biases | Near-copies of the same customers (75% of rows sit in near-duplicate groups); the stand-in customers are much more active than the average Shopee user (see below); categories match an electronics-heavy retailer, not a marketplace |
+| Known biases | Near-copies of the same customers (75% of rows sit in near-duplicate groups); categories match an electronics-heavy retailer, not a marketplace |
 | Personal data | No names or contact details. Gender and marital status are sensitive and only used to audit fairness |
 | License | CC BY-NC-SA 4.0 (non-commercial, credit the author, share alike). I redistribute it unchanged in `data/raw/` for coursework |
 | Maintenance | None. It's a static snapshot |
@@ -273,34 +272,8 @@ Following the "Datasheets for Datasets" idea (Gebru et al., 2021), this is what 
 | Validity | Values outside sensible ranges | No negatives; extreme values such as 127 km and 22 addresses | Fair, capped inside the pipeline |
 | Label quality | Near-duplicate groups with conflicting churn labels | 0 | Good |
 | Timeliness | Age of the data | About 5 years old, before TikTok Shop's growth in SEA | Poor for live use |
-| Relevance to SEA | Field mapping and the Shopee check below | All fields map; recency and frequency signals confirmed on Shopee users | Fair (stand-in, not Shopee data) |
+| Relevance to SEA | Field mapping above | All fields map to a marketplace equivalent | Fair (stand-in, not Shopee data) |
 
-### Checking relevance on real Shopee users (`src/churn/external.py`, `notebooks/06_external_shopee_check.ipynb`)
-There's no public Shopee churn data, but Shopee did release data for its **Shopee Code League 2020 Marketing Analytics**
-competition: **73,539 marketing emails** to users in **7 Shopee markets**, sent from July 16 to September 2, 2019, with
-the user's recent logins, checkouts and email opens. The target is whether the user opened the email. That isn't churn,
-so this is **supporting evidence, not a validation of my churn model**. I asked one question: on real Shopee users, do
-recency and frequency of past behavior predict the next action, as they do in my churn model?
-
-![shopee recency](figures/26_shopee_open_rate_by_recency.png)
-
-* **Recency works on Shopee too.** Users who opened an email in the last 7 days opened the next one 35% of the time.
-  After 31 to 90 days without opening, that falls to 4%. The users opening the most emails in the last 30 days (top
-  quarter) opened 43%, compared with 4% for the bottom quarter.
-* **The history of the same behavior is the strongest signal.** Trained on the earlier send dates and tested on the last
-  20%, a LightGBM with only country, age and subject line gets ROC-AUC 0.660. Adding checkout and login activity
-  gets 0.669. Adding the user's own email history lifts it to **0.884** (PR-AUC 0.647). For churn, the "same behavior"
-  is buying, and tenure and order history are among my model's top SHAP drivers.
-* **A caution for the campaign.** Users with no checkout on record open the fewest emails (14% vs 17% for recent buyers).
-  The shoppers most at risk are the hardest to reach by email, so my 30% voucher success rate may be optimistic for email
-  alone. In-app and push messages should be part of the plan.
-* **The stand-in customers are more active than Shopee's.** Median days since the last order is 3 in the stand-in data
-  vs 22 days since the last checkout on Shopee, and median orders last month is 2 vs 0. So a real Shopee base would
-  likely have more dormant users and a higher churn rate, and the model and threshold would need retraining.
-
-Data source: Kaggle mirror of the competition files (Khosasi, 2020). Its license points to the
-competition rules, which need a Kaggle login to read. I use the data only for this non-commercial check and don't
-redistribute it; `make shopee` downloads it.
 
 ---
 
@@ -540,7 +513,7 @@ action. For this customer, fixing the complaint first makes more sense than just
 | Risk | Evidence | What I did / what I recommend |
 |---|---|---|
 | **Data leakage from near-duplicates** | 75% of rows are in duplicate groups; naive CV makes PR-AUC look 0.16 better | Group-aware split and CV everywhere; I only report the honest scores |
-| **Not real Shopee or Lazada data** | No public SEA platform churn data exists; the Kaggle data is from an anonymous (probably Indian) retailer | I used it as a proxy, mapped every field to its Shopee/Lazada equivalent, and checked on 73.5k real Shopee users that the same recency and frequency signals matter (Section 2). The model must be retrained on the platform's own data before use |
+| **Not real Shopee or Lazada data** | No public SEA platform churn data exists; the Kaggle data is from an anonymous (probably Indian) retailer | I used it as a proxy, and mapped every field to its Shopee/Lazada equivalent (Section 2). The model must be retrained on the platform's own data before use |
 | **Overfitting** | Train PR-AUC 1.00 vs CV 0.790 vs test 0.802 | The gap between train and CV is big, but CV and test agree, so performance on new customers is stable. The learning curve (`23_learning_curve.png`) is still going up, so more data would help more than more tuning |
 | **Class imbalance** | 16.6% churn | Class weights, PR-AUC to pick the model, and a threshold based on money |
 | **Possible target leakage** | `DaySinceLastOrder` and `Complain` are "last month" values. If they were recorded *after* the customer churned, they would leak the answer | Check with the data owner that all features are recorded before the churn date |
@@ -642,7 +615,7 @@ Look at the marital-status table: forcing demographic parity makes the *selectio
 
 * Both decks follow one rule: **one message per slide**, written as the slide title, with one large chart.
 * Technical deck (for data science peers, 12 slides): `presentations/technical_deck.slides.html` (Jupyter/reveal.js slides, opens in any browser) and `presentations/technical_deck.pdf`. Source: `notebooks/05_technical_slides.ipynb`.
-* Business deck (for managers, non-technical, 12 slides): `presentations/business_deck.pptx`.
+* Business deck (for managers, non-technical, 11 slides): `presentations/business_deck.pptx`.
 * Both decks are also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Technical_Deck.pdf` and `..._Business_Deck.pptx`.
 
 ## 7. Repository and reproducibility
@@ -650,8 +623,8 @@ Repository: <https://github.com/kuyarich18/ecommerce-churn-capstone> (release **
 
 * **One command rebuilds everything.** The Kaggle file is in the repo (its CC BY-NC-SA 4.0 license allows sharing it for
   non-commercial use with credit), so `make run` rebuilds every figure, table, model and number in this report in about
-  6 minutes on a 4-core laptop, with no download. `make shopee external` adds the Shopee check.
-* **Tested.** `pytest` runs 17 unit tests on synthetic data with the real columns; GitHub Actions runs them and `ruff` on every push.
+  6 minutes on a 4-core laptop, with no download.
+* **Tested.** `pytest` runs 14 unit tests on synthetic data with the real columns; GitHub Actions runs them and `ruff` on every push.
 * **Open-source basics:** `src/`, `notebooks/`, `data/`, `models/`, `requirements.txt`, `pyproject.toml`, MIT license for the code,
   `CHANGELOG.md`, `CONTRIBUTING.md`, `CITATION.cff`, status badges and a commit history that follows the build step by step.
 
@@ -737,7 +710,6 @@ Kamiran, F., & Calders, T. (2012). Data preprocessing techniques for classificat
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In *Advances in Neural Information Processing Systems 30* (pp. 3146–3154). Curran Associates.
 
-Khosasi, S. (2020). *Preprocessed Shopee marketing data* [Data set; Shopee Code League 2020, Marketing Analytics]. Kaggle. https://www.kaggle.com/datasets/ilosvigil/shopee-marketing-data
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In *Advances in Neural Information Processing Systems 30* (pp. 4765–4774). Curran Associates.
 

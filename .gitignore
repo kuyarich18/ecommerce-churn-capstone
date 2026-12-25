@@ -7,7 +7,7 @@ __pycache__/
 .ruff_cache/
 # The main Kaggle file is committed (CC BY-NC-SA 4.0 allows it, see data/raw/LICENSE.md); zips are not
 data/raw/*.zip
-# Shopee Code League files are downloaded by `make shopee`, not committed (competition rules)
+# Downloaded extras are not committed
 data/external/*
 !data/external/.gitkeep
 presentations/src/node_modules/
