@@ -615,7 +615,7 @@ Look at the marital-status table: forcing demographic parity makes the *selectio
 
 * Both decks follow one rule: **one message per slide**, written as the slide title, with one large chart.
 * Technical deck (for data science peers, 12 slides): `presentations/technical_deck.slides.html` (Jupyter/reveal.js slides, opens in any browser) and `presentations/technical_deck.pdf`. Source: `notebooks/05_technical_slides.ipynb`.
-* Business deck (for managers, non-technical, 11 slides): `presentations/business_deck.pptx`.
+* Business deck (for managers, non-technical, 12 slides, structured as a Six Sigma DMAIC project): `presentations/business_deck.pptx`.
 * Both decks are also uploaded as `John_Richell_Rodriguez_Pillar_5_Capstone_Technical_Deck.pdf` and `..._Business_Deck.pptx`.
 
 ## 7. Repository and reproducibility

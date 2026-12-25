@@ -24,6 +24,7 @@ First submitted version for AIM Pillar 5 (Capstone).
 - Write-up in the author's own voice, in American English.
 - The money figures now state the campaign rule: scored monthly, at most one voucher per flagged customer a year.
 - Notebook 03 renamed to `03_modeling_and_evaluation.ipynb`.
+- Business deck restructured as a Six Sigma DMAIC project (12 slides).
 - Removed the optional Shopee Code League side check (its data license was unclear), so the project uses only the Kaggle dataset.
 
 ## [0.1.0] - 2026-12-18
