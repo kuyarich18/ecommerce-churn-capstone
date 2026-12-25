@@ -7,7 +7,7 @@ the product**: Claude writes a plain-English note for the retention team that sa
 send them. I judged both the way I judge any change I roll out. **Does it move the numbers we already track? Will people
 actually use it? What happens if it gets something wrong?**
 
-## 1. Where to check it (for assessors)
+## 1. Where to check it
 
 | What | Where |
 |---|---|
