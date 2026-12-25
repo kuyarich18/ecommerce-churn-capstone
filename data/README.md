@@ -12,7 +12,7 @@
 
 If you want a fresh copy anyway: `make data` (no Kaggle account needed for this public dataset).
 
-`data/processed/churn_clean.csv` (cleaned, de-duplicated) is produced by `python -m churn.run_pipeline`.
+`data/processed/churn_clean.csv` (cleaned, de-duplicated) is produced by `python -m churn.run_pipeline`. It is an adapted copy of the Kaggle file, shared under the same CC BY-NC-SA 4.0 license.
 The full data dictionary is in `reports/tables/data_dictionary.csv` and in the final report (Section 2),
 together with a datasheet and a data-quality scorecard.
 
